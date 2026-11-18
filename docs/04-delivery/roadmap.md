@@ -24,6 +24,7 @@
 | T11 | API Public Orders & Tracking | CR-0004 | 2026-10-30 | POST /api/orders/public & GET /api/orders/track/:orderNumber (rate-limited) di backend |
 | T12 | FE Multi-Channel & Real-Time Tracking | CR-0004 | 2026-10-30 | Checkout FE integrasi auto-record & direct WA, halaman /tracking fetch API order riil |
 | T13 | Panel Admin Real-Time SSE & Channel Filter | CR-0004 | 2026-10-30 | Panel menerima notifikasi live order baru dari web & filter channel penjualan |
+| T20 | Redesign storefront gold mewah | CR-0009 | 2026-11-18 | Primary gold #C9A227, hover #DFC15A, dim #A88624, tanpa aksen kuning/amber lama |
 
 Urutan: T1 -> T2 -> T3 -> T4 -> T5. T4 bisa paralel dengan T3. T2 punya keputusan user dulu: situs mau publik atau tetap maintenance (BUG-0005).
 

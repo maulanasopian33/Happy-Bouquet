@@ -1,6 +1,6 @@
 # HappyBouquet - STATE
 
-Diperbarui: 2026-11-05 | Versi app: 0.3.0-dev (CR-0008: Product Customization & Detail Panel Selesai) | Tahap: Selesai Penuh
+Diperbarui: 2026-11-18 | Versi app: 0.3.0-dev (CR-0009: Redesign Gold Mewah Storefront) | Tahap: Selesai Penuh
 
 > Bukan log. Timpa tiap sesi; pertahankan di bawah ~60 baris. Riwayat ada di register, CHANGELOG, dan git.
 
@@ -17,13 +17,15 @@ Diperbarui: 2026-11-05 | Versi app: 0.3.0-dev (CR-0008: Product Customization & 
 - 2026-11-05: CR-0007 selesai penuh: Full Dynamic CMS Suite (ongkir checkout, skema DP, rekening bank, counter pencapaian, testimoni, FAQ, dan halaman Tentang Kami dikelola dinamis dari Panel Admin 5 Tab).
 - 2026-11-05: CR-0008 selesai: Dynamic Product Customization Suite (Multi-Image Gallery, varian ukuran/tangkai + harga modifier, varian wrapping, stok aktual, rating & ulasan, dan spesifikasi flora & dimensi terintegrasi penuh dari Panel Admin ke Detail Produk FE).
 - 2026-11-05: Panel Admin `/products/:slug` diperbarui dengan preview ringkasan lengkap, tombol "Edit Lengkap", editor inline kustomisasi pada tab Pengaturan, dan state fallback jika produk tidak ditemukan.
+- 2026-11-18: Storefront diselaraskan ke palet gold mewah `#C9A227` dengan hover `#DFC15A` dan dim `#A88624` pada shell, home, katalog, PDP, modal, serta error state.
 
 ## Dokumen
 | Dokumen | Status | Versi | Diubah |
 |---|---|---|---|
-| 04-delivery/roadmap | Aktif, T1-T19 selesai penuh | 0.8.0 | 2026-11-05 |
+| 04-delivery/roadmap | Aktif, T1-T20 selesai penuh | 0.9.0 | 2026-11-18 |
 | 06-maintenance/CR-0008.md | Selesai / Arsip | 1.0 | 2026-11-05 |
-| 06-maintenance/register | 0 terbuka, 43 selesai | - | 2026-11-05 |
+| 06-maintenance/CR-0009.md | Selesai / Arsip | 1.0 | 2026-11-18 |
+| 06-maintenance/register | 0 terbuka, 44 selesai | - | 2026-11-18 |
 | CHANGELOG.md | Aktif | 0.3.0-dev | 2026-11-05 |
 
 ## Task
@@ -35,6 +37,7 @@ Diperbarui: 2026-11-05 | Versi app: 0.3.0-dev (CR-0008: Product Customization & 
 | T17 (CR-0006) | Selesai | Dynamic SEO, JSON-LD Schema, sitemap.xml, robots.txt, llms.txt |
 | T18 (CR-0007) | Selesai | Full Dynamic CMS (Ongkir, DP, Bank, Testimoni, Stats, FAQ, About) |
 | T19 (CR-0008) | Selesai | Product Customization Suite (Multi-Image, Varian, Stok, Spesifikasi & Panel Detail) |
+| T20 (CR-0009) | Selesai | Redesign storefront gold mewah global |
 
 ## Sesi terakhir (1-3 baris, ditimpa)
-- Sesi 2026-11-05: Penyesuaian halaman detail produk di panel `/products/:id` (termasuk ID 37) & edit produk selesai. Multi-image, varian, stok, spesifikasi flora & dimensi, rating, serta tombol navigasi Edit Lengkap terhubung sempurna. Test vitest 17/17 lulus, vue-tsc lulus. Ready for deploy.
+- Sesi 2026-11-18: Palet storefront diganti dari kuning/amber lama menjadi gold mewah global. Test vitest 20/20 lulus dan build Nuxt lulus.
