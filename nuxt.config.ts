@@ -25,7 +25,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'id' },
       meta: [
         { name: 'robots', content: 'index, follow' },
-        { name: 'theme-color', content: '#D4AF37' },
+        { name: 'theme-color', content: '#C9A227' },
       ]
     }
   },

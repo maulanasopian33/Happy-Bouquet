@@ -16,8 +16,8 @@
   --color-brand-subtle: rgba(225, 29, 72, 0.08);
 
   /* Accent */
-  --color-accent: #F59E0B;       /* Amber / Gold */
-  --color-accent-dark: #D97706;
+  --color-accent: #C9A227;       /* Metallic Gold */
+  --color-accent-dark: #A88624;
   --color-success: #10B981;
   --color-info: #3B82F6;
 
@@ -205,7 +205,7 @@ h1, h2, h3, h4 {
 }
 
 .text-gradient-gold {
-  background: linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%);
+  background: linear-gradient(135deg, #C9A227 0%, #DFC15A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -438,11 +438,11 @@ h1, h2, h3, h4 {
   --noir-surface: #131315;
   --noir-card: #1b1b1d;
   --noir-raised: #232429;
-  --noir-line: rgba(212, 175, 55, 0.18);
-  --noir-line-strong: rgba(212, 175, 55, 0.35);
-  --noir-gold: #d4af37;
-  --noir-gold-hover: #e9c349;
-  --noir-gold-dim: #c5a059;
+  --noir-line: rgba(201, 162, 39, 0.18);
+  --noir-line-strong: rgba(201, 162, 39, 0.35);
+  --noir-gold: #C9A227;
+  --noir-gold-hover: #DFC15A;
+  --noir-gold-dim: #A88624;
   --noir-champagne: #f4ede2;
   --noir-champagne-dim: #b8b2a3;
   --noir-font-body: 'Plus Jakarta Sans', 'Outfit', sans-serif;
@@ -488,7 +488,7 @@ h1, h2, h3, h4 {
 
 :is(.noir-home, .noir-shell) .btn-gold:hover {
   background: var(--noir-gold-hover);
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 0 20px rgba(201, 162, 39, 0.3);
 }
 
 :is(.noir-home, .noir-shell) .btn-noir {
