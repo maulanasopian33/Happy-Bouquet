@@ -175,6 +175,6 @@ const onImgError = (e: Event) => {
 
 :deep(.hero-bullet-active) {
   width: 24px;
-  background: #d4af37;
+  background: var(--noir-gold);
 }
 </style>

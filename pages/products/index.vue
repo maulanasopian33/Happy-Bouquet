@@ -1,28 +1,28 @@
 <template>
-  <div class="min-h-screen bg-[#0e0e10] text-[#e5e1e4] font-sans antialiased selection:bg-[#d4af37] selection:text-[#0e0e10] transition-colors duration-500 pb-20">
+  <div class="min-h-screen bg-[#0e0e10] text-[#e5e1e4] font-sans antialiased selection:bg-[var(--noir-gold)] selection:text-[#0e0e10] transition-colors duration-500 pb-20">
     
     <!-- ========================================================================= -->
     <!-- 1. TOP BREADCRUMB & EDITORIAL HEADER                                     -->
     <!-- ========================================================================= -->
     <section class="relative w-full px-4 sm:px-6 lg:px-12 pt-8 pb-10 overflow-hidden border-b border-[#4a4538]/25">
       <!-- Subtle Auric Ambient Glow -->
-      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[320px] bg-[#d4af37]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[320px] bg-[var(--noir-gold)]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div class="max-w-7xl mx-auto flex flex-col gap-6 relative z-10">
         <!-- Breadcrumb -->
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm text-[#b8b2a3] flex-wrap">
-          <NuxtLink to="/" class="hover:text-[#d4af37] transition-colors">Beranda</NuxtLink>
+          <NuxtLink to="/" class="hover:text-[var(--noir-gold)] transition-colors">Beranda</NuxtLink>
           <span class="opacity-40">/</span>
-          <span class="hover:text-[#d4af37] transition-colors cursor-pointer" @click="resetFilters">Katalog Koleksi</span>
+          <span class="hover:text-[var(--noir-gold)] transition-colors cursor-pointer" @click="resetFilters">Katalog Koleksi</span>
           <span class="opacity-40">/</span>
-          <span class="text-[#d4af37] font-semibold">Buket &amp; Rangkaian Mewah</span>
+          <span class="text-[var(--noir-gold)] font-semibold">Buket &amp; Rangkaian Mewah</span>
         </nav>
 
         <!-- Editorial Title & Narrative -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-1">
           <div class="max-w-3xl flex flex-col gap-3">
-            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[#242427] border border-[#d4af37]/30 text-[#d4af37] text-[11px] font-bold tracking-[0.2em] uppercase">
-              <span class="w-2 h-2 rounded-full bg-[#d4af37] animate-pulse"></span>
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[#242427] border border-[var(--noir-gold)]/30 text-[var(--noir-gold)] text-[11px] font-bold tracking-[0.2em] uppercase">
+              <span class="w-2 h-2 rounded-full bg-[var(--noir-gold)] animate-pulse"></span>
               Haute Botanique 2025
             </div>
 
@@ -38,14 +38,14 @@
           <!-- Quick Metatags / Counter Pill -->
           <div class="flex items-center gap-4 py-2.5 px-4 rounded-2xl bg-[#18181a] border border-[#4a4538]/30 text-[#b8b2a3] self-start lg:self-auto shrink-0 shadow-lg">
             <div class="flex flex-col text-right">
-              <span class="text-[10px] font-bold tracking-wider text-[#d4af37] uppercase">Kurasi Aktif</span>
+              <span class="text-[10px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Kurasi Aktif</span>
               <span class="font-serif text-xl sm:text-2xl text-[#e5e1e4] font-bold">
                 {{ filteredProducts.length }} <span class="text-xs text-[#ccc6bb] font-sans font-normal">Komposisi</span>
               </span>
             </div>
             <div class="w-px h-8 bg-[#353437]"></div>
-            <div class="flex items-center gap-2 text-[#d4af37]">
-              <Icon name="ph:seal-check-fill" class="w-5 h-5 text-[#d4af37]" />
+            <div class="flex items-center gap-2 text-[var(--noir-gold)]">
+              <Icon name="ph:seal-check-fill" class="w-5 h-5 text-[var(--noir-gold)]" />
               <span class="text-xs text-[#ccc6bb] leading-tight font-medium">100% Bunga Asli Segar</span>
             </div>
           </div>
@@ -59,8 +59,8 @@
             @click="setCategory(cat.id)"
             class="flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 border"
             :class="selectedCategory === cat.id
-              ? 'bg-[#d4af37] border-[#d4af37] text-[#131315] font-bold shadow-md shadow-[#d4af37]/20 scale-[1.02]'
-              : 'bg-[#18181a] border-[#4a4538]/40 text-[#ccc6bb] hover:border-[#d4af37]/50 hover:text-[#e5e1e4]'"
+              ? 'bg-[var(--noir-gold)] border-[var(--noir-gold)] text-[#131315] font-bold shadow-md shadow-[var(--noir-gold)]/20 scale-[1.02]'
+              : 'bg-[#18181a] border-[#4a4538]/40 text-[#ccc6bb] hover:border-[var(--noir-gold)]/50 hover:text-[#e5e1e4]'"
           >
             {{ cat.name }} <span class="opacity-70 text-[10px] ml-1">({{ cat.count }})</span>
           </button>
@@ -79,12 +79,12 @@
           <!-- Sidebar Header -->
           <div class="flex items-center justify-between pb-3 border-b border-[#4a4538]/30">
             <div class="flex items-center gap-2">
-              <Icon name="ph:sliders-horizontal-bold" class="text-[#d4af37] w-5 h-5" />
+              <Icon name="ph:sliders-horizontal-bold" class="text-[var(--noir-gold)] w-5 h-5" />
               <h3 class="font-serif text-base text-[#e5e1e4] font-semibold tracking-wide">Filter Koleksi</h3>
             </div>
             <button
               @click="resetFilters"
-              class="text-xs text-[#d4af37] hover:underline font-medium cursor-pointer"
+              class="text-xs text-[var(--noir-gold)] hover:underline font-medium cursor-pointer"
             >
               Reset Semua
             </button>
@@ -92,7 +92,7 @@
 
           <!-- Kecepatan Pengiriman -->
           <div class="flex flex-col gap-2.5 pb-4 border-b border-[#4a4538]/20">
-            <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Waktu Pengiriman</span>
+            <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Waktu Pengiriman</span>
             <label class="flex items-center justify-between text-xs text-[#ccc6bb] hover:text-[#e5e1e4] cursor-pointer select-none">
               <div class="flex items-center gap-2.5">
                 <input
@@ -100,7 +100,7 @@
                   name="delivery"
                   value="all"
                   v-model="deliveryFilter"
-                  class="w-3.5 h-3.5 text-[#d4af37] bg-[#1f1f21] border-[#4a4538] focus:ring-0"
+                  class="w-3.5 h-3.5 text-[var(--noir-gold)] bg-[#1f1f21] border-[#4a4538] focus:ring-0"
                 />
                 <span>Semua Jadwal</span>
               </div>
@@ -113,10 +113,10 @@
                   name="delivery"
                   value="sameday"
                   v-model="deliveryFilter"
-                  class="w-3.5 h-3.5 text-[#d4af37] bg-[#1f1f21] border-[#4a4538] focus:ring-0"
+                  class="w-3.5 h-3.5 text-[var(--noir-gold)] bg-[#1f1f21] border-[#4a4538] focus:ring-0"
                 />
                 <span class="flex items-center gap-1.5">
-                  <Icon name="ph:lightning-fill" class="text-[#d4af37] w-3.5 h-3.5" /> Kirim Hari Ini (Same Day)
+                  <Icon name="ph:lightning-fill" class="text-[var(--noir-gold)] w-3.5 h-3.5" /> Kirim Hari Ini (Same Day)
                 </span>
               </div>
               <span class="text-[11px] text-[#b8b2a3]">({{ samedayCount }})</span>
@@ -128,7 +128,7 @@
                   name="delivery"
                   value="preorder"
                   v-model="deliveryFilter"
-                  class="w-3.5 h-3.5 text-[#d4af37] bg-[#1f1f21] border-[#4a4538] focus:ring-0"
+                  class="w-3.5 h-3.5 text-[var(--noir-gold)] bg-[#1f1f21] border-[#4a4538] focus:ring-0"
                 />
                 <span class="flex items-center gap-1.5">
                   <Icon name="ph:calendar-blank-bold" class="text-[#b8b2a3] w-3.5 h-3.5" /> Terjadwal / Besok
@@ -140,7 +140,7 @@
 
           <!-- Jenis Bunga -->
           <div class="flex flex-col gap-2.5 pb-4 border-b border-[#4a4538]/20">
-            <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Jenis Bunga</span>
+            <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Jenis Bunga</span>
             <div class="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1 no-scrollbar text-xs">
               <label
                 v-for="flower in flowerOptions"
@@ -152,7 +152,7 @@
                     type="checkbox"
                     :value="flower.name"
                     v-model="selectedFlowers"
-                    class="w-3.5 h-3.5 rounded bg-[#1f1f21] border-[#4a4538] text-[#d4af37] focus:ring-0"
+                    class="w-3.5 h-3.5 rounded bg-[#1f1f21] border-[#4a4538] text-[var(--noir-gold)] focus:ring-0"
                   />
                   <span>{{ flower.name }}</span>
                 </div>
@@ -163,7 +163,7 @@
 
           <!-- Pilihan Acara / Momen -->
           <div class="flex flex-col gap-2.5 pb-4 border-b border-[#4a4538]/20">
-            <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Pilihan Acara / Momen</span>
+            <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Pilihan Acara / Momen</span>
             <div class="flex flex-col gap-2 max-h-44 overflow-y-auto pr-1 no-scrollbar text-xs">
               <label
                 v-for="occ in occasionOptions"
@@ -175,7 +175,7 @@
                     type="checkbox"
                     :value="occ.name"
                     v-model="selectedOccasions"
-                    class="w-3.5 h-3.5 rounded bg-[#1f1f21] border-[#4a4538] text-[#d4af37] focus:ring-0"
+                    class="w-3.5 h-3.5 rounded bg-[#1f1f21] border-[#4a4538] text-[var(--noir-gold)] focus:ring-0"
                   />
                   <span>{{ occ.name }}</span>
                 </div>
@@ -187,8 +187,8 @@
           <!-- Rentang Harga -->
           <div class="flex flex-col gap-3 pb-4 border-b border-[#4a4538]/20">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Rentang Harga</span>
-              <span v-if="priceMin || priceMax" @click="resetPriceRange" class="text-[10px] text-[#d4af37] hover:underline cursor-pointer">Reset</span>
+              <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Rentang Harga</span>
+              <span v-if="priceMin || priceMax" @click="resetPriceRange" class="text-[10px] text-[var(--noir-gold)] hover:underline cursor-pointer">Reset</span>
             </div>
 
             <!-- Quick Radio Chips -->
@@ -200,8 +200,8 @@
                 type="button"
                 class="px-2 py-1.5 rounded-lg text-[11px] border text-left transition-all truncate"
                 :class="activePriceRangeId === r.id
-                  ? 'bg-[#d4af37]/20 border-[#d4af37] text-[#d4af37] font-semibold'
-                  : 'bg-[#1f1f21] border-[#4a4538]/40 text-[#ccc6bb] hover:border-[#d4af37]/40'"
+                  ? 'bg-[var(--noir-gold)]/20 border-[var(--noir-gold)] text-[var(--noir-gold)] font-semibold'
+                  : 'bg-[#1f1f21] border-[#4a4538]/40 text-[#ccc6bb] hover:border-[var(--noir-gold)]/40'"
               >
                 {{ r.label }}
               </button>
@@ -216,7 +216,7 @@
                   v-model.number="priceMin"
                   @input="activePriceRangeId = ''"
                   placeholder="0"
-                  class="w-full px-2.5 py-1.5 rounded-lg bg-[#1f1f21] border border-[#4a4538]/50 text-xs text-[#e5e1e4] focus:outline-none focus:border-[#d4af37]"
+                  class="w-full px-2.5 py-1.5 rounded-lg bg-[#1f1f21] border border-[#4a4538]/50 text-xs text-[#e5e1e4] focus:outline-none focus:border-[var(--noir-gold)]"
                 />
               </div>
               <span class="text-[#4a4538] pt-4">-</span>
@@ -227,7 +227,7 @@
                   v-model.number="priceMax"
                   @input="activePriceRangeId = ''"
                   placeholder="3000000"
-                  class="w-full px-2.5 py-1.5 rounded-lg bg-[#1f1f21] border border-[#4a4538]/50 text-xs text-[#e5e1e4] focus:outline-none focus:border-[#d4af37]"
+                  class="w-full px-2.5 py-1.5 rounded-lg bg-[#1f1f21] border border-[#4a4538]/50 text-xs text-[#e5e1e4] focus:outline-none focus:border-[var(--noir-gold)]"
                 />
               </div>
             </div>
@@ -235,7 +235,7 @@
 
           <!-- Jenis Wadah & Kemasan -->
           <div class="flex flex-col gap-2 pb-4 border-b border-[#4a4538]/20">
-            <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Wadah &amp; Kemasan</span>
+            <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Wadah &amp; Kemasan</span>
             <div class="flex flex-col gap-2 text-xs">
               <label
                 v-for="pkg in packagingOptions"
@@ -246,7 +246,7 @@
                   type="checkbox"
                   :value="pkg"
                   v-model="selectedPackaging"
-                  class="w-3.5 h-3.5 rounded bg-[#1f1f21] border-[#4a4538] text-[#d4af37] focus:ring-0"
+                  class="w-3.5 h-3.5 rounded bg-[#1f1f21] border-[#4a4538] text-[var(--noir-gold)] focus:ring-0"
                 />
                 <span>{{ pkg }}</span>
               </label>
@@ -255,7 +255,7 @@
 
           <!-- Palet Warna Bunga -->
           <div class="flex flex-col gap-2.5 pb-2">
-            <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Palet Warna Utama</span>
+            <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Palet Warna Utama</span>
             <div class="flex flex-wrap gap-2">
               <button
                 v-for="color in colorOptions"
@@ -264,8 +264,8 @@
                 type="button"
                 class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] transition-all"
                 :class="selectedColors.includes(color.name)
-                  ? 'bg-[#d4af37]/20 border-[#d4af37] text-[#d4af37] font-semibold'
-                  : 'bg-[#1f1f21] border-[#4a4538]/40 text-[#ccc6bb] hover:border-[#d4af37]/30'"
+                  ? 'bg-[var(--noir-gold)]/20 border-[var(--noir-gold)] text-[var(--noir-gold)] font-semibold'
+                  : 'bg-[#1f1f21] border-[#4a4538]/40 text-[#ccc6bb] hover:border-[var(--noir-gold)]/30'"
               >
                 <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: color.hex }"></span>
                 <span>{{ color.name }}</span>
@@ -277,13 +277,13 @@
           <div class="flex flex-col gap-2 pt-2">
             <button
               @click="windowScrollToCatalog"
-              class="w-full py-2.5 rounded-xl bg-[#d4af37] hover:bg-[#ffe088] text-[#131315] font-bold text-xs uppercase tracking-wider transition-all shadow-md active:scale-98"
+              class="w-full py-2.5 rounded-xl bg-[var(--noir-gold)] hover:bg-[var(--noir-gold-hover)] text-[#131315] font-bold text-xs uppercase tracking-wider transition-all shadow-md active:scale-98"
             >
               Terapkan Filter ({{ filteredProducts.length }})
             </button>
             <button
               @click="resetFilters"
-              class="w-full py-2 rounded-xl bg-transparent border border-[#4a4538]/40 hover:border-[#d4af37]/50 text-[#ccc6bb] hover:text-[#e5e1e4] text-xs font-semibold uppercase tracking-wider transition-all"
+              class="w-full py-2 rounded-xl bg-transparent border border-[#4a4538]/40 hover:border-[var(--noir-gold)]/50 text-[#ccc6bb] hover:text-[#e5e1e4] text-xs font-semibold uppercase tracking-wider transition-all"
             >
               Reset ke Default
             </button>
@@ -303,12 +303,12 @@
                 type="text"
                 v-model="searchQuery"
                 placeholder="Cari mawar, peony, warna, atau momen..."
-                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#1f1f21] border border-[#4a4538]/40 text-xs sm:text-sm text-[#e5e1e4] placeholder:text-[#b8b2a3]/60 focus:outline-none focus:border-[#d4af37] transition-all"
+                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#1f1f21] border border-[#4a4538]/40 text-xs sm:text-sm text-[#e5e1e4] placeholder:text-[#b8b2a3]/60 focus:outline-none focus:border-[var(--noir-gold)] transition-all"
               />
               <button
                 v-if="searchQuery"
                 @click="searchQuery = ''"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-[#b8b2a3] hover:text-[#d4af37] transition-colors"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-[#b8b2a3] hover:text-[var(--noir-gold)] transition-colors"
               >
                 <Icon name="ph:x-circle-fill" class="w-4 h-4" />
               </button>
@@ -319,11 +319,11 @@
               <!-- Mobile Filter Trigger -->
               <button
                 @click="isMobileFilterOpen = true"
-                class="lg:hidden flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#1f1f21] border border-[#4a4538]/40 text-xs font-bold text-[#e5e1e4] hover:border-[#d4af37]/50 transition-colors"
+                class="lg:hidden flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#1f1f21] border border-[#4a4538]/40 text-xs font-bold text-[#e5e1e4] hover:border-[var(--noir-gold)]/50 transition-colors"
               >
-                <Icon name="ph:sliders-horizontal-bold" class="w-4 h-4 text-[#d4af37]" />
+                <Icon name="ph:sliders-horizontal-bold" class="w-4 h-4 text-[var(--noir-gold)]" />
                 <span>Filter</span>
-                <span v-if="activeFilterCount > 0" class="w-4 h-4 rounded-full bg-[#d4af37] text-[#131315] text-[10px] font-black flex items-center justify-center">
+                <span v-if="activeFilterCount > 0" class="w-4 h-4 rounded-full bg-[var(--noir-gold)] text-[#131315] text-[10px] font-black flex items-center justify-center">
                   {{ activeFilterCount }}
                 </span>
               </button>
@@ -332,7 +332,7 @@
               <div class="relative">
                 <select
                   v-model="sortBy"
-                  class="appearance-none bg-[#1f1f21] border border-[#4a4538]/40 text-xs font-semibold text-[#e5e1e4] rounded-xl pl-3.5 pr-8 py-2.5 cursor-pointer focus:outline-none focus:border-[#d4af37]"
+                  class="appearance-none bg-[#1f1f21] border border-[#4a4538]/40 text-xs font-semibold text-[#e5e1e4] rounded-xl pl-3.5 pr-8 py-2.5 cursor-pointer focus:outline-none focus:border-[var(--noir-gold)]"
                 >
                   <option value="curator">Pilihan Kurator (Terbaru)</option>
                   <option value="popular">Terpopuler &amp; Diminati</option>
@@ -349,7 +349,7 @@
                   @click="gridCols = 3"
                   :title="'Tampilan 3 Kolom'"
                   class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors"
-                  :class="gridCols === 3 ? 'bg-[#353437] text-[#d4af37] shadow-sm' : 'text-[#ccc6bb] hover:text-[#e5e1e4]'"
+                  :class="gridCols === 3 ? 'bg-[#353437] text-[var(--noir-gold)] shadow-sm' : 'text-[#ccc6bb] hover:text-[#e5e1e4]'"
                 >
                   <Icon name="ph:squares-four-fill" class="w-4 h-4" />
                 </button>
@@ -357,7 +357,7 @@
                   @click="gridCols = 4"
                   :title="'Tampilan 4 Kolom'"
                   class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors"
-                  :class="gridCols === 4 ? 'bg-[#353437] text-[#d4af37] shadow-sm' : 'text-[#ccc6bb] hover:text-[#e5e1e4]'"
+                  :class="gridCols === 4 ? 'bg-[#353437] text-[var(--noir-gold)] shadow-sm' : 'text-[#ccc6bb] hover:text-[#e5e1e4]'"
                 >
                   <Icon name="ph:grid-four-fill" class="w-4 h-4" />
                 </button>
@@ -370,44 +370,44 @@
           <div v-if="hasActiveFilters" class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-[#18181a] border border-[#4a4538]/25 text-xs">
             <span class="text-[#b8b2a3] font-medium mr-1">Filter Aktif:</span>
             
-            <span v-if="searchQuery" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[#d4af37]/40 text-[#d4af37]">
+            <span v-if="searchQuery" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[var(--noir-gold)]/40 text-[var(--noir-gold)]">
               Pencarian: "{{ searchQuery }}"
               <button @click="searchQuery = ''" class="hover:text-white"><Icon name="ph:x-bold" class="w-3 h-3" /></button>
             </span>
 
-            <span v-if="selectedCategory !== 'all'" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[#d4af37]/40 text-[#d4af37]">
+            <span v-if="selectedCategory !== 'all'" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[var(--noir-gold)]/40 text-[var(--noir-gold)]">
               Kategori: {{ selectedCategoryName }}
               <button @click="selectedCategory = 'all'" class="hover:text-white"><Icon name="ph:x-bold" class="w-3 h-3" /></button>
             </span>
 
-            <span v-if="deliveryFilter !== 'all'" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[#d4af37]/40 text-[#d4af37]">
+            <span v-if="deliveryFilter !== 'all'" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[var(--noir-gold)]/40 text-[var(--noir-gold)]">
               {{ deliveryFilter === 'sameday' ? 'Same Day' : 'Terjadwal' }}
               <button @click="deliveryFilter = 'all'" class="hover:text-white"><Icon name="ph:x-bold" class="w-3 h-3" /></button>
             </span>
 
-            <span v-for="fl in selectedFlowers" :key="fl" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[#d4af37]/40 text-[#d4af37]">
+            <span v-for="fl in selectedFlowers" :key="fl" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[var(--noir-gold)]/40 text-[var(--noir-gold)]">
               Bunga: {{ fl }}
               <button @click="removeFlower(fl)" class="hover:text-white"><Icon name="ph:x-bold" class="w-3 h-3" /></button>
             </span>
 
-            <span v-for="occ in selectedOccasions" :key="occ" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[#d4af37]/40 text-[#d4af37]">
+            <span v-for="occ in selectedOccasions" :key="occ" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[var(--noir-gold)]/40 text-[var(--noir-gold)]">
               Momen: {{ occ }}
               <button @click="removeOccasion(occ)" class="hover:text-white"><Icon name="ph:x-bold" class="w-3 h-3" /></button>
             </span>
 
-            <span v-if="priceMin || priceMax" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[#d4af37]/40 text-[#d4af37]">
+            <span v-if="priceMin || priceMax" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[var(--noir-gold)]/40 text-[var(--noir-gold)]">
               Harga: {{ priceMin ? formatShortRupiah(priceMin) : '0' }} - {{ priceMax ? formatShortRupiah(priceMax) : '∞' }}
               <button @click="resetPriceRange" class="hover:text-white"><Icon name="ph:x-bold" class="w-3 h-3" /></button>
             </span>
 
-            <span v-for="clr in selectedColors" :key="clr" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[#d4af37]/40 text-[#d4af37]">
+            <span v-for="clr in selectedColors" :key="clr" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1f1f21] border border-[var(--noir-gold)]/40 text-[var(--noir-gold)]">
               Warna: {{ clr }}
               <button @click="toggleColor(clr)" class="hover:text-white"><Icon name="ph:x-bold" class="w-3 h-3" /></button>
             </span>
 
             <button
               @click="resetFilters"
-              class="text-xs text-[#d4af37] hover:underline font-semibold ml-auto"
+              class="text-xs text-[var(--noir-gold)] hover:underline font-semibold ml-auto"
             >
               Hapus Semua
             </button>
@@ -419,7 +419,7 @@
             <!-- Curator Pick Mini Card -->
             <div
               v-if="curatorPick"
-              class="rounded-xl bg-[#18181a] border border-[#4a4538]/30 p-3.5 flex items-center gap-3.5 hover:border-[#d4af37]/40 transition-colors shadow-sm"
+              class="rounded-xl bg-[#18181a] border border-[#4a4538]/30 p-3.5 flex items-center gap-3.5 hover:border-[var(--noir-gold)]/40 transition-colors shadow-sm"
             >
               <div class="w-14 h-16 rounded-lg bg-[#242427] overflow-hidden shrink-0 relative">
                 <NuxtImg
@@ -431,17 +431,17 @@
                 />
               </div>
               <div class="flex-1 min-w-0">
-                <span class="text-[10px] font-bold text-[#d4af37] uppercase tracking-wider block">Pilihan Kurator</span>
-                <NuxtLink :to="`/products/${curatorPick.slug}`" class="text-xs font-semibold text-[#e5e1e4] hover:text-[#d4af37] transition-colors truncate block">
+                <span class="text-[10px] font-bold text-[var(--noir-gold)] uppercase tracking-wider block">Pilihan Kurator</span>
+                <NuxtLink :to="`/products/${curatorPick.slug}`" class="text-xs font-semibold text-[#e5e1e4] hover:text-[var(--noir-gold)] transition-colors truncate block">
                   {{ curatorPick.name }}
                 </NuxtLink>
-                <span class="text-xs font-serif text-[#d4af37] font-bold block mt-0.5">
+                <span class="text-xs font-serif text-[var(--noir-gold)] font-bold block mt-0.5">
                   {{ formatPrice(curatorPick.price) }}
                 </span>
               </div>
               <NuxtLink
                 :to="`/products/${curatorPick.slug}`"
-                class="w-8 h-8 rounded-full bg-[#1f1f21] border border-[#4a4538]/40 hover:border-[#d4af37] text-[#d4af37] flex items-center justify-center shrink-0 transition-colors"
+                class="w-8 h-8 rounded-full bg-[#1f1f21] border border-[#4a4538]/40 hover:border-[var(--noir-gold)] text-[var(--noir-gold)] flex items-center justify-center shrink-0 transition-colors"
                 title="Lihat Detail"
               >
                 <Icon name="ph:arrow-right-bold" class="w-4 h-4" />
@@ -452,7 +452,7 @@
             <ClientOnly>
               <div class="rounded-xl bg-[#18181a] border border-[#4a4538]/30 p-3.5 flex items-center justify-between gap-3 shadow-sm">
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-full bg-[#d4af37]/15 text-[#d4af37] flex items-center justify-center">
+                  <div class="w-10 h-10 rounded-full bg-[var(--noir-gold)]/15 text-[var(--noir-gold)] flex items-center justify-center">
                     <Icon name="ph:bag-simple-bold" class="w-5 h-5" />
                   </div>
                   <div class="flex flex-col">
@@ -464,7 +464,7 @@
                 </div>
                 <button
                   @click="cartStore.showCart(true)"
-                  class="px-3 py-1.5 rounded-lg bg-[#1f1f21] border border-[#d4af37]/40 hover:bg-[#d4af37] hover:text-[#131315] text-[#d4af37] text-xs font-bold uppercase tracking-wider transition-all"
+                  class="px-3 py-1.5 rounded-lg bg-[#1f1f21] border border-[var(--noir-gold)]/40 hover:bg-[var(--noir-gold)] hover:text-[#131315] text-[var(--noir-gold)] text-xs font-bold uppercase tracking-wider transition-all"
                 >
                   Lihat
                 </button>
@@ -480,9 +480,9 @@
             </ClientOnly>
 
             <!-- Bespoke Promo Banner -->
-            <div class="rounded-xl bg-gradient-to-r from-[#242427] to-[#1f1f21] border border-[#d4af37]/30 p-3.5 flex items-center justify-between gap-3 shadow-sm">
+            <div class="rounded-xl bg-gradient-to-r from-[#242427] to-[#1f1f21] border border-[var(--noir-gold)]/30 p-3.5 flex items-center justify-between gap-3 shadow-sm">
               <div class="flex flex-col min-w-0">
-                <span class="text-[10px] font-bold text-[#d4af37] uppercase tracking-wider flex items-center gap-1">
+                <span class="text-[10px] font-bold text-[var(--noir-gold)] uppercase tracking-wider flex items-center gap-1">
                   <Icon name="ph:sparkle-fill" class="w-3 h-3" /> Custom Atelier
                 </span>
                 <span class="text-xs text-[#e5e1e4] font-medium truncate">Ide buket khusus 100+ mawar?</span>
@@ -490,7 +490,7 @@
               <a
                 :href="waHref('Halo Florist HappyBouquet, saya ingin konsultasi desain buket custom bespoke')"
                 target="_blank"
-                class="px-3 py-1.5 rounded-lg bg-[#d4af37] hover:bg-[#ffe088] text-[#131315] text-xs font-bold uppercase tracking-wider shrink-0 transition-all flex items-center gap-1 shadow-sm"
+                class="px-3 py-1.5 rounded-lg bg-[var(--noir-gold)] hover:bg-[var(--noir-gold-hover)] text-[#131315] text-xs font-bold uppercase tracking-wider shrink-0 transition-all flex items-center gap-1 shadow-sm"
               >
                 <Icon name="ph:whatsapp-logo-fill" class="w-3.5 h-3.5" />
                 <span>Konsul</span>
@@ -519,7 +519,7 @@
             <article
               v-for="product in paginatedProducts"
               :key="product.id"
-              class="group relative flex flex-col rounded-xl bg-[#18181a] border border-[#4a4538]/25 overflow-hidden hover:bg-[#1f1f21] hover:border-[#d4af37]/50 transition-all duration-300 shadow-lg hover:shadow-2xl"
+              class="group relative flex flex-col rounded-xl bg-[#18181a] border border-[#4a4538]/25 overflow-hidden hover:bg-[#1f1f21] hover:border-[var(--noir-gold)]/50 transition-all duration-300 shadow-lg hover:shadow-2xl"
             >
               <!-- Card Image Area (Aspect Ratio 4/5) -->
               <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#242427]">
@@ -539,18 +539,18 @@
                 <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
                   <span
                     v-if="product.badge"
-                    class="px-2.5 py-1 rounded bg-[#d4af37] text-[#131315] text-[10px] font-black uppercase tracking-wider shadow-sm"
+                    class="px-2.5 py-1 rounded bg-[var(--noir-gold)] text-[#131315] text-[10px] font-black uppercase tracking-wider shadow-sm"
                   >
                     {{ product.badge }}
                   </span>
                   <span
                     v-else-if="product.is_featured"
-                    class="px-2.5 py-1 rounded bg-[#d4af37] text-[#131315] text-[10px] font-black uppercase tracking-wider shadow-sm"
+                    class="px-2.5 py-1 rounded bg-[var(--noir-gold)] text-[#131315] text-[10px] font-black uppercase tracking-wider shadow-sm"
                   >
                     Bestseller No. 1
                   </span>
                   <span
-                    class="px-2 py-0.5 rounded bg-[#0e0e10]/80 backdrop-blur text-[#d4af37] text-[10px] font-semibold uppercase tracking-wider border border-[#d4af37]/30"
+                    class="px-2 py-0.5 rounded bg-[#0e0e10]/80 backdrop-blur text-[var(--noir-gold)] text-[10px] font-semibold uppercase tracking-wider border border-[var(--noir-gold)]/30"
                   >
                     {{ product.type === 'preorder' ? 'Terjadwal' : 'Same Day' }}
                   </span>
@@ -561,8 +561,8 @@
                   <button
                     @click.prevent="toggleWishlist(product)"
                     :aria-label="wishlistStore.isWishlisted(product.id) ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'"
-                    class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0e0e10]/80 backdrop-blur text-[#ccc6bb] hover:text-[#d4af37] flex items-center justify-center transition-all z-10 hover:scale-110 active:scale-95"
-                    :class="{ '!text-[#d4af37]': wishlistStore.isWishlisted(product.id) }"
+                    class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0e0e10]/80 backdrop-blur text-[#ccc6bb] hover:text-[var(--noir-gold)] flex items-center justify-center transition-all z-10 hover:scale-110 active:scale-95"
+                    :class="{ '!text-[var(--noir-gold)]': wishlistStore.isWishlisted(product.id) }"
                   >
                     <Icon
                       :name="wishlistStore.isWishlisted(product.id) ? 'ph:heart-fill' : 'ph:heart-bold'"
@@ -584,8 +584,8 @@
                   <span class="px-2 py-0.5 rounded bg-[#242427]/90 backdrop-blur text-[#ccc6bb] text-[10px] font-medium border border-[#4a4538]/30 truncate max-w-[140px]">
                     {{ product.category || 'Atelier Collection' }}
                   </span>
-                  <span class="text-[#d4af37] font-semibold flex items-center gap-1 text-[11px] bg-[#0e0e10]/80 px-1.5 py-0.5 rounded">
-                    <Icon name="ph:star-fill" class="w-3.5 h-3.5 text-[#d4af37]" />
+                  <span class="text-[var(--noir-gold)] font-semibold flex items-center gap-1 text-[11px] bg-[#0e0e10]/80 px-1.5 py-0.5 rounded">
+                    <Icon name="ph:star-fill" class="w-3.5 h-3.5 text-[var(--noir-gold)]" />
                     <span>{{ (product.rating || 4.9).toFixed(1) }}</span>
                     <span class="text-[#b8b2a3] text-[10px]">({{ product.reviewCount || 120 }})</span>
                   </span>
@@ -602,10 +602,10 @@
               <!-- Card Body Area -->
               <div class="p-4 flex flex-col flex-1 justify-between gap-3">
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-[#d4af37] tracking-widest block">
+                  <span class="text-[10px] uppercase font-bold text-[var(--noir-gold)] tracking-widest block">
                     {{ product.subtitle || product.category || 'Grade A+ Fresh Flowers' }}
                   </span>
-                  <h2 class="font-serif text-base sm:text-lg text-[#e5e1e4] group-hover:text-[#d4af37] transition-colors line-clamp-1 mt-1 leading-snug">
+                  <h2 class="font-serif text-base sm:text-lg text-[#e5e1e4] group-hover:text-[var(--noir-gold)] transition-colors line-clamp-1 mt-1 leading-snug">
                     <NuxtLink :to="`/products/${product.slug}`">
                       {{ product.name }}
                     </NuxtLink>
@@ -621,7 +621,7 @@
                     <span v-if="product.strikePrice" class="text-[11px] text-[#b8b2a3] line-through">
                       {{ formatPrice(product.strikePrice) }}
                     </span>
-                    <span class="font-serif text-lg font-bold text-[#d4af37]">
+                    <span class="font-serif text-lg font-bold text-[var(--noir-gold)]">
                       {{ formatPrice(product.price) }}
                     </span>
                   </div>
@@ -629,7 +629,7 @@
                   <button
                     @click.stop="handleQuickAddToCart(product)"
                     :aria-label="`Tambah ${product.name} ke keranjang`"
-                    class="w-10 h-10 rounded-xl bg-[#d4af37] hover:bg-[#ffe088] text-[#131315] flex items-center justify-center transition-all active:scale-95 shadow-md hover:shadow-[#d4af37]/20 cursor-pointer"
+                    class="w-10 h-10 rounded-xl bg-[var(--noir-gold)] hover:bg-[var(--noir-gold-hover)] text-[#131315] flex items-center justify-center transition-all active:scale-95 shadow-md hover:shadow-[var(--noir-gold)]/20 cursor-pointer"
                     :title="'Tambah ke Keranjang'"
                   >
                     <Icon
@@ -647,7 +647,7 @@
             v-else
             class="w-full py-16 px-6 rounded-2xl bg-[#18181a] border border-[#4a4538]/30 flex flex-col items-center justify-center text-center gap-4"
           >
-            <div class="w-16 h-16 rounded-full bg-[#1f1f21] border border-[#d4af37]/30 text-[#d4af37] flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-[#1f1f21] border border-[var(--noir-gold)]/30 text-[var(--noir-gold)] flex items-center justify-center">
               <Icon name="ph:flower-lotus-bold" class="w-8 h-8" />
             </div>
             <h3 class="font-serif text-xl text-[#e5e1e4]">Tidak ada buket yang sesuai filter</h3>
@@ -656,7 +656,7 @@
             </p>
             <button
               @click="resetFilters"
-              class="px-6 py-2.5 rounded-full bg-[#d4af37] text-[#131315] font-bold text-xs uppercase tracking-wider hover:bg-[#ffe088] transition-all shadow-md mt-2"
+              class="px-6 py-2.5 rounded-full bg-[var(--noir-gold)] text-[#131315] font-bold text-xs uppercase tracking-wider hover:bg-[var(--noir-gold-hover)] transition-all shadow-md mt-2"
             >
               Reset Semua Filter
             </button>
@@ -668,7 +668,7 @@
             <div class="w-full max-w-xs flex flex-col gap-1.5 items-center">
               <div class="w-full h-1 bg-[#1f1f21] rounded-full overflow-hidden">
                 <div
-                  class="h-full bg-[#d4af37] transition-all duration-300"
+                  class="h-full bg-[var(--noir-gold)] transition-all duration-300"
                   :style="{ width: `${(currentPage / totalPages) * 100}%` }"
                 ></div>
               </div>
@@ -682,7 +682,7 @@
               <button
                 @click="goToPage(currentPage - 1)"
                 :disabled="currentPage === 1"
-                class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#18181a] border border-[#4a4538]/40 text-[#ccc6bb] hover:border-[#d4af37] hover:text-[#d4af37] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#18181a] border border-[#4a4538]/40 text-[#ccc6bb] hover:border-[var(--noir-gold)] hover:text-[var(--noir-gold)] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                 title="Halaman Sebelumnya"
               >
                 <Icon name="ph:caret-left-bold" class="w-4 h-4" />
@@ -694,8 +694,8 @@
                 @click="goToPage(page)"
                 class="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold transition-all border"
                 :class="currentPage === page
-                  ? 'bg-[#d4af37] border-[#d4af37] text-[#131315] shadow-md shadow-[#d4af37]/20'
-                  : 'bg-[#18181a] border-[#4a4538]/40 text-[#ccc6bb] hover:border-[#d4af37]/50 hover:text-[#e5e1e4]'"
+                  ? 'bg-[var(--noir-gold)] border-[var(--noir-gold)] text-[#131315] shadow-md shadow-[var(--noir-gold)]/20'
+                  : 'bg-[#18181a] border-[#4a4538]/40 text-[#ccc6bb] hover:border-[var(--noir-gold)]/50 hover:text-[#e5e1e4]'"
               >
                 {{ page }}
               </button>
@@ -703,7 +703,7 @@
               <button
                 @click="goToPage(currentPage + 1)"
                 :disabled="currentPage === totalPages"
-                class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#18181a] border border-[#4a4538]/40 text-[#ccc6bb] hover:border-[#d4af37] hover:text-[#d4af37] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#18181a] border border-[#4a4538]/40 text-[#ccc6bb] hover:border-[var(--noir-gold)] hover:text-[var(--noir-gold)] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                 title="Halaman Selanjutnya"
               >
                 <Icon name="ph:caret-right-bold" class="w-4 h-4" />
@@ -720,12 +720,12 @@
     <!-- ========================================================================= -->
     <section class="w-full px-4 sm:px-6 lg:px-12 py-16 bg-[#18181a] relative overflow-hidden border-t border-[#4a4538]/25 mt-10">
       <!-- Ambient Accent Graphic -->
-      <div class="absolute right-0 top-1/2 -translate-y-1/2 w-96 h-96 bg-[#d4af37]/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute right-0 top-1/2 -translate-y-1/2 w-96 h-96 bg-[var(--noir-gold)]/5 rounded-full blur-3xl pointer-events-none"></div>
       
       <div class="max-w-7xl mx-auto rounded-2xl bg-[#1f1f21] border border-[#4a4538]/40 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl relative z-10">
         <div class="flex flex-col gap-3 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#353437] text-[#d4af37] text-[11px] font-bold tracking-widest uppercase self-start">
-            <Icon name="ph:paint-brush-bold" class="w-4 h-4 text-[#d4af37]" />
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#353437] text-[var(--noir-gold)] text-[11px] font-bold tracking-widest uppercase self-start">
+            <Icon name="ph:paint-brush-bold" class="w-4 h-4 text-[var(--noir-gold)]" />
             Bespoke Floral Service
           </div>
 
@@ -739,13 +739,13 @@
 
           <div class="flex flex-wrap items-center gap-4 pt-3 text-xs text-[#ccc6bb]">
             <span class="flex items-center gap-1.5">
-              <Icon name="ph:check-circle-fill" class="w-4 h-4 text-[#d4af37]" /> Konsultasi Tema &amp; Palet Gratis
+              <Icon name="ph:check-circle-fill" class="w-4 h-4 text-[var(--noir-gold)]" /> Konsultasi Tema &amp; Palet Gratis
             </span>
             <span class="flex items-center gap-1.5">
-              <Icon name="ph:check-circle-fill" class="w-4 h-4 text-[#d4af37]" /> Foto &amp; Video Sebelum Pengiriman
+              <Icon name="ph:check-circle-fill" class="w-4 h-4 text-[var(--noir-gold)]" /> Foto &amp; Video Sebelum Pengiriman
             </span>
             <span class="flex items-center gap-1.5">
-              <Icon name="ph:check-circle-fill" class="w-4 h-4 text-[#d4af37]" /> Pengiriman Dedicated Kurir Mobil
+              <Icon name="ph:check-circle-fill" class="w-4 h-4 text-[var(--noir-gold)]" /> Pengiriman Dedicated Kurir Mobil
             </span>
           </div>
         </div>
@@ -754,7 +754,7 @@
           <a
             :href="waHref('Halo HappyBouquet, saya ingin konsultasi rangkaian bunga bespoke kustom')"
             target="_blank"
-            class="px-6 py-3.5 rounded-xl bg-[#d4af37] hover:bg-[#ffe088] text-[#131315] text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg"
+            class="px-6 py-3.5 rounded-xl bg-[var(--noir-gold)] hover:bg-[var(--noir-gold-hover)] text-[#131315] text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg"
           >
             <Icon name="ph:whatsapp-logo-fill" class="w-5 h-5" />
             <span>Konsultasi Florist VIP</span>
@@ -776,7 +776,7 @@
       <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         
         <div class="p-6 rounded-2xl bg-[#18181a] border border-[#4a4538]/25 flex flex-col gap-2.5">
-          <div class="w-10 h-10 rounded-full bg-[#d4af37]/15 text-[#d4af37] flex items-center justify-center mb-1">
+          <div class="w-10 h-10 rounded-full bg-[var(--noir-gold)]/15 text-[var(--noir-gold)] flex items-center justify-center mb-1">
             <Icon name="ph:flower-lotus-bold" class="w-5 h-5" />
           </div>
           <h3 class="font-serif text-lg text-[#e5e1e4] font-semibold">100% Tangkai Segar</h3>
@@ -786,7 +786,7 @@
         </div>
 
         <div class="p-6 rounded-2xl bg-[#18181a] border border-[#4a4538]/25 flex flex-col gap-2.5">
-          <div class="w-10 h-10 rounded-full bg-[#d4af37]/15 text-[#d4af37] flex items-center justify-center mb-1">
+          <div class="w-10 h-10 rounded-full bg-[var(--noir-gold)]/15 text-[var(--noir-gold)] flex items-center justify-center mb-1">
             <Icon name="ph:truck-bold" class="w-5 h-5" />
           </div>
           <h3 class="font-serif text-lg text-[#e5e1e4] font-semibold">Garansi Tiba Selamat</h3>
@@ -796,7 +796,7 @@
         </div>
 
         <div class="p-6 rounded-2xl bg-[#18181a] border border-[#4a4538]/25 flex flex-col gap-2.5">
-          <div class="w-10 h-10 rounded-full bg-[#d4af37]/15 text-[#d4af37] flex items-center justify-center mb-1">
+          <div class="w-10 h-10 rounded-full bg-[var(--noir-gold)]/15 text-[var(--noir-gold)] flex items-center justify-center mb-1">
             <Icon name="ph:scroll-bold" class="w-5 h-5" />
           </div>
           <h3 class="font-serif text-lg text-[#e5e1e4] font-semibold">Wax Seal &amp; Kaligrafi</h3>
@@ -806,7 +806,7 @@
         </div>
 
         <div class="p-6 rounded-2xl bg-[#18181a] border border-[#4a4538]/25 flex flex-col gap-2.5">
-          <div class="w-10 h-10 rounded-full bg-[#d4af37]/15 text-[#d4af37] flex items-center justify-center mb-1">
+          <div class="w-10 h-10 rounded-full bg-[var(--noir-gold)]/15 text-[var(--noir-gold)] flex items-center justify-center mb-1">
             <Icon name="ph:camera-bold" class="w-5 h-5" />
           </div>
           <h3 class="font-serif text-lg text-[#e5e1e4] font-semibold">Pratinjau Foto Asli</h3>
@@ -831,10 +831,10 @@
           <!-- Drawer Header -->
           <div class="px-5 py-4 border-b border-[#4a4538]/30 flex items-center justify-between bg-[#1f1f21]">
             <h2 class="text-xs font-bold uppercase tracking-widest text-[#e5e1e4] flex items-center gap-2">
-              <Icon name="ph:sliders-horizontal-bold" class="w-4 h-4 text-[#d4af37]" />
+              <Icon name="ph:sliders-horizontal-bold" class="w-4 h-4 text-[var(--noir-gold)]" />
               Filter Koleksi
             </h2>
-            <button @click="isMobileFilterOpen = false" class="w-8 h-8 rounded-full bg-[#242427] text-[#ccc6bb] hover:text-[#d4af37] flex items-center justify-center transition-colors">
+            <button @click="isMobileFilterOpen = false" class="w-8 h-8 rounded-full bg-[#242427] text-[#ccc6bb] hover:text-[var(--noir-gold)] flex items-center justify-center transition-colors">
               <Icon name="ph:x-bold" class="w-4 h-4" />
             </button>
           </div>
@@ -843,18 +843,18 @@
           <div class="flex-1 overflow-y-auto p-5 space-y-6 text-xs">
             <!-- Waktu Pengiriman -->
             <div class="space-y-2">
-              <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Waktu Pengiriman</span>
+              <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Waktu Pengiriman</span>
               <div class="flex flex-col gap-2">
                 <label class="flex items-center gap-2 text-[#ccc6bb]">
-                  <input type="radio" value="all" v-model="deliveryFilter" class="text-[#d4af37] bg-[#1f1f21] border-[#4a4538]" />
+                  <input type="radio" value="all" v-model="deliveryFilter" class="text-[var(--noir-gold)] bg-[#1f1f21] border-[#4a4538]" />
                   Semua Jadwal
                 </label>
                 <label class="flex items-center gap-2 text-[#ccc6bb]">
-                  <input type="radio" value="sameday" v-model="deliveryFilter" class="text-[#d4af37] bg-[#1f1f21] border-[#4a4538]" />
+                  <input type="radio" value="sameday" v-model="deliveryFilter" class="text-[var(--noir-gold)] bg-[#1f1f21] border-[#4a4538]" />
                   Kirim Hari Ini (Same Day)
                 </label>
                 <label class="flex items-center gap-2 text-[#ccc6bb]">
-                  <input type="radio" value="preorder" v-model="deliveryFilter" class="text-[#d4af37] bg-[#1f1f21] border-[#4a4538]" />
+                  <input type="radio" value="preorder" v-model="deliveryFilter" class="text-[var(--noir-gold)] bg-[#1f1f21] border-[#4a4538]" />
                   Terjadwal / Besok
                 </label>
               </div>
@@ -862,7 +862,7 @@
 
             <!-- Rentang Harga -->
             <div class="space-y-2">
-              <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Rentang Harga</span>
+              <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Rentang Harga</span>
               <div class="grid grid-cols-2 gap-2">
                 <input
                   type="number"
@@ -881,10 +881,10 @@
 
             <!-- Jenis Bunga -->
             <div class="space-y-2">
-              <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Jenis Bunga</span>
+              <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Jenis Bunga</span>
               <div class="flex flex-col gap-1.5 max-h-40 overflow-y-auto pr-1">
                 <label v-for="fl in flowerOptions" :key="fl.name" class="flex items-center gap-2 text-[#ccc6bb]">
-                  <input type="checkbox" :value="fl.name" v-model="selectedFlowers" class="text-[#d4af37] rounded bg-[#1f1f21] border-[#4a4538]" />
+                  <input type="checkbox" :value="fl.name" v-model="selectedFlowers" class="text-[var(--noir-gold)] rounded bg-[#1f1f21] border-[#4a4538]" />
                   <span>{{ fl.name }}</span>
                 </label>
               </div>
@@ -892,10 +892,10 @@
 
             <!-- Momen -->
             <div class="space-y-2">
-              <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Momen &amp; Acara</span>
+              <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Momen &amp; Acara</span>
               <div class="flex flex-col gap-1.5 max-h-36 overflow-y-auto pr-1">
                 <label v-for="occ in occasionOptions" :key="occ.name" class="flex items-center gap-2 text-[#ccc6bb]">
-                  <input type="checkbox" :value="occ.name" v-model="selectedOccasions" class="text-[#d4af37] rounded bg-[#1f1f21] border-[#4a4538]" />
+                  <input type="checkbox" :value="occ.name" v-model="selectedOccasions" class="text-[var(--noir-gold)] rounded bg-[#1f1f21] border-[#4a4538]" />
                   <span>{{ occ.name }}</span>
                 </label>
               </div>
@@ -903,7 +903,7 @@
 
             <!-- Palet Warna -->
             <div class="space-y-2">
-              <span class="text-[11px] font-bold tracking-wider text-[#d4af37] uppercase">Warna Bunga</span>
+              <span class="text-[11px] font-bold tracking-wider text-[var(--noir-gold)] uppercase">Warna Bunga</span>
               <div class="flex flex-wrap gap-1.5">
                 <button
                   v-for="color in colorOptions"
@@ -911,7 +911,7 @@
                   @click="toggleColor(color.name)"
                   type="button"
                   class="flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px]"
-                  :class="selectedColors.includes(color.name) ? 'bg-[#d4af37]/20 border-[#d4af37] text-[#d4af37]' : 'border-[#4a4538]/40 text-[#ccc6bb]'"
+                  :class="selectedColors.includes(color.name) ? 'bg-[var(--noir-gold)]/20 border-[var(--noir-gold)] text-[var(--noir-gold)]' : 'border-[#4a4538]/40 text-[#ccc6bb]'"
                 >
                   <span class="w-2 h-2 rounded-full" :style="{ backgroundColor: color.hex }"></span>
                   <span>{{ color.name }}</span>
@@ -927,7 +927,7 @@
             </button>
             <button
               @click="isMobileFilterOpen = false"
-              class="flex-1 py-2.5 rounded-xl bg-[#d4af37] text-[#131315] font-bold text-xs uppercase tracking-wider"
+              class="flex-1 py-2.5 rounded-xl bg-[var(--noir-gold)] text-[#131315] font-bold text-xs uppercase tracking-wider"
             >
               Terapkan ({{ filteredProducts.length }})
             </button>
@@ -1109,7 +1109,7 @@ const packagingOptions = [
 // Color Options
 const colorOptions = [
   { name: 'Merah Crimson', hex: '#8B0000' },
-  { name: 'Champagne & Gold', hex: '#D4AF37' },
+  { name: 'Champagne & Gold', hex: 'var(--noir-gold)' },
   { name: 'Pink Pastel', hex: '#FFB6C1' },
   { name: 'Putih Murni', hex: '#F5F5F5' },
   { name: 'Kuning Vibrant', hex: '#FFD700' }

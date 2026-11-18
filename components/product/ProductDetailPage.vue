@@ -2,19 +2,19 @@
   <div class="space-y-12">
     <!-- ======= LOADING / ERROR STATES ======= -->
     <div v-if="loading" class="flex flex-col items-center justify-center py-32 space-y-4 text-center">
-      <div class="w-12 h-12 border-4 border-[#353437] border-t-[#d4af37] rounded-full animate-spin"></div>
+      <div class="w-12 h-12 border-4 border-[#353437] border-t-[var(--noir-gold)] rounded-full animate-spin"></div>
       <p class="text-sm font-bold text-[#b8b2a3] uppercase tracking-widest font-sans">Menyiapkan Detail Mahakarya...</p>
     </div>
 
     <div v-else-if="error" class="p-10 rounded-2xl bg-[#18181a] border border-[#4a4538]/40 text-center space-y-6 max-w-2xl mx-auto shadow-2xl">
-      <div class="w-20 h-20 bg-[#d4af37]/10 rounded-full flex items-center justify-center mx-auto text-[#d4af37]">
+      <div class="w-20 h-20 bg-[var(--noir-gold)]/10 rounded-full flex items-center justify-center mx-auto text-[var(--noir-gold)]">
         <Icon name="ph:warning-circle-bold" class="w-10 h-10" />
       </div>
       <div class="space-y-2">
         <h2 class="text-2xl font-serif font-bold text-[#e5e1e4]">Produk Tidak Ditemukan</h2>
         <p class="text-[#b8b2a3] text-sm">{{ error }}</p>
       </div>
-      <NuxtLink to="/products" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#d4af37] text-[#0e0e10] font-bold text-sm tracking-wider uppercase hover:bg-[#e9c349] transition-all">
+      <NuxtLink to="/products" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--noir-gold)] text-[#0e0e10] font-bold text-sm tracking-wider uppercase hover:bg-[var(--noir-gold-hover)] transition-all">
         Kembali ke Katalog
       </NuxtLink>
     </div>
@@ -32,7 +32,7 @@
             <!-- Main Stage with Ambient Underglow -->
             <div class="relative w-full rounded-2xl overflow-hidden bg-[#18181a] shadow-2xl border border-[#353437]/50">
               <!-- Ambient gold background glow -->
-              <div class="absolute -top-16 -left-16 w-64 h-64 bg-[#d4af37]/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div class="absolute -top-16 -left-16 w-64 h-64 bg-[var(--noir-gold)]/10 rounded-full blur-3xl pointer-events-none"></div>
               <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-[#d3ad65]/10 rounded-full blur-3xl pointer-events-none"></div>
 
               <!-- Featured Main Image -->
@@ -48,12 +48,12 @@
 
                 <!-- Editorial Badges Floating -->
                 <div class="absolute top-4 left-4 flex flex-col gap-2 z-10">
-                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0e0e10]/90 backdrop-blur-md text-[#d4af37] text-[11px] font-bold tracking-widest uppercase shadow-md border border-[#d4af37]/20">
-                    <Icon name="ph:seal-check-fill" class="w-3.5 h-3.5 text-[#d4af37]" />
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0e0e10]/90 backdrop-blur-md text-[var(--noir-gold)] text-[11px] font-bold tracking-widest uppercase shadow-md border border-[var(--noir-gold)]/20">
+                    <Icon name="ph:seal-check-fill" class="w-3.5 h-3.5 text-[var(--noir-gold)]" />
                     100% Bunga Segar Pilihan
                   </span>
                   <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0e0e10]/90 backdrop-blur-md text-[#e5e1e4] text-[11px] font-bold tracking-widest uppercase shadow-md border border-[#353437]">
-                    <Icon name="ph:bolt-fill" class="w-3.5 h-3.5 text-[#d4af37]" />
+                    <Icon name="ph:bolt-fill" class="w-3.5 h-3.5 text-[var(--noir-gold)]" />
                     {{ product.type === 'preorder' ? `Preorder ${product.preorderDuration || '-'} Hari` : 'Same Day Delivery Jakarta' }}
                   </span>
                 </div>
@@ -64,7 +64,7 @@
                     <button
                       @click="toggleWishlist"
                       class="w-10 h-10 rounded-full backdrop-blur-md flex items-center justify-center shadow-lg transition-all active:scale-95 border"
-                      :class="isWishlisted ? 'bg-[#d4af37] text-[#0e0e10] border-[#d4af37]' : 'bg-[#0e0e10]/80 text-[#ccc6bb] hover:text-[#d4af37] hover:bg-[#1f1f21] border-[#353437]'"
+                      :class="isWishlisted ? 'bg-[var(--noir-gold)] text-[#0e0e10] border-[var(--noir-gold)]' : 'bg-[#0e0e10]/80 text-[#ccc6bb] hover:text-[var(--noir-gold)] hover:bg-[#1f1f21] border-[#353437]'"
                       :title="isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'"
                       aria-label="Wishlist"
                     >
@@ -79,7 +79,7 @@
 
                   <button
                     @click="shareProduct"
-                    class="w-10 h-10 rounded-full bg-[#0e0e10]/80 backdrop-blur-md text-[#ccc6bb] hover:text-[#d4af37] hover:bg-[#1f1f21] transition-all flex items-center justify-center shadow-lg border border-[#353437] active:scale-95"
+                    class="w-10 h-10 rounded-full bg-[#0e0e10]/80 backdrop-blur-md text-[#ccc6bb] hover:text-[var(--noir-gold)] hover:bg-[#1f1f21] transition-all flex items-center justify-center shadow-lg border border-[#353437] active:scale-95"
                     title="Bagikan Buket"
                     aria-label="Bagikan"
                   >
@@ -88,12 +88,12 @@
                 </div>
 
                 <!-- Certified Wax Seal Motif Overlay -->
-                <div class="absolute bottom-4 right-4 p-2.5 rounded-full bg-[#0e0e10]/90 backdrop-blur-md flex items-center gap-2 shadow-xl border border-[#d4af37]/30">
-                  <div class="w-8 h-8 rounded-full bg-[#d4af37]/20 flex items-center justify-center">
-                    <Icon name="ph:flower-lotus-fill" class="w-4.5 h-4.5 text-[#d4af37]" />
+                <div class="absolute bottom-4 right-4 p-2.5 rounded-full bg-[#0e0e10]/90 backdrop-blur-md flex items-center gap-2 shadow-xl border border-[var(--noir-gold)]/30">
+                  <div class="w-8 h-8 rounded-full bg-[var(--noir-gold)]/20 flex items-center justify-center">
+                    <Icon name="ph:flower-lotus-fill" class="w-4.5 h-4.5 text-[var(--noir-gold)]" />
                   </div>
                   <div class="flex flex-col pr-1">
-                    <span class="text-[10px] text-[#d4af37] tracking-wider uppercase leading-tight font-bold">Master Florist</span>
+                    <span class="text-[10px] text-[var(--noir-gold)] tracking-wider uppercase leading-tight font-bold">Master Florist</span>
                     <span class="text-[11px] text-[#b8b2a3] leading-none">Handcrafted Series</span>
                   </div>
                 </div>
@@ -106,7 +106,7 @@
                 v-for="(imgSrc, idx) in galleryImages"
                 :key="idx"
                 class="relative aspect-square rounded-xl overflow-hidden bg-[#1f1f21] p-0.5 transition-all focus:outline-none border-2"
-                :class="activeThumbIdx === idx ? 'border-[#d4af37] opacity-100 shadow-[0_0_12px_rgba(212,175,55,0.3)]' : 'border-transparent opacity-65 hover:opacity-100'"
+                :class="activeThumbIdx === idx ? 'border-[var(--noir-gold)] opacity-100 shadow-[0_0_12px_rgba(201,162,39,0.3)]' : 'border-transparent opacity-65 hover:opacity-100'"
                 @click="activeThumbIdx = idx"
               >
                 <NuxtImg
@@ -117,24 +117,24 @@
                   height="150"
                   @error="onImgError"
                 />
-                <div v-if="activeThumbIdx === idx" class="absolute inset-0 bg-[#d4af37]/10 rounded-lg pointer-events-none"></div>
+                <div v-if="activeThumbIdx === idx" class="absolute inset-0 bg-[var(--noir-gold)]/10 rounded-lg pointer-events-none"></div>
               </button>
             </div>
 
             <!-- Florist Guarantee Pill Box -->
             <div class="grid grid-cols-3 gap-3 p-4 rounded-xl bg-[#18181a] border border-[#353437]/60 shadow-sm text-center">
               <div class="flex flex-col items-center text-center gap-1">
-                <Icon name="ph:seal-check-fill" class="w-5.5 h-5.5 text-[#d4af37]" />
+                <Icon name="ph:seal-check-fill" class="w-5.5 h-5.5 text-[var(--noir-gold)]" />
                 <span class="text-xs font-semibold text-[#e5e1e4]">100% Bunga Segar</span>
                 <span class="text-[11px] text-[#b8b2a3]">Grade AAA Ekuador</span>
               </div>
               <div class="flex flex-col items-center text-center gap-1 border-x border-[#353437]/40 px-1">
-                <Icon name="ph:camera-fill" class="w-5.5 h-5.5 text-[#d4af37]" />
+                <Icon name="ph:camera-fill" class="w-5.5 h-5.5 text-[var(--noir-gold)]" />
                 <span class="text-xs font-semibold text-[#e5e1e4]">Foto Real-Time</span>
                 <span class="text-[11px] text-[#b8b2a3]">Preview WA Sebelum Kirim</span>
               </div>
               <div class="flex flex-col items-center text-center gap-1">
-                <Icon name="ph:shield-check-fill" class="w-5.5 h-5.5 text-[#d4af37]" />
+                <Icon name="ph:shield-check-fill" class="w-5.5 h-5.5 text-[var(--noir-gold)]" />
                 <span class="text-xs font-semibold text-[#e5e1e4]">Garansi Sampai</span>
                 <span class="text-[11px] text-[#b8b2a3]">Ganti Baru Jika Rusak</span>
               </div>
@@ -149,7 +149,7 @@
             <!-- Header Info & Rating Tier -->
             <div class="flex flex-col gap-2">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-1 rounded bg-[#d4af37]/15 text-[#d4af37] text-[11px] font-bold tracking-widest uppercase border border-[#d4af37]/30">
+                <span class="px-2.5 py-1 rounded bg-[var(--noir-gold)]/15 text-[var(--noir-gold)] text-[11px] font-bold tracking-widest uppercase border border-[var(--noir-gold)]/30">
                   Bestseller No. 1
                 </span>
                 <span v-if="product.category" class="px-2.5 py-1 rounded bg-[#1f1f21] text-[#ccc6bb] text-[11px] tracking-wider uppercase border border-[#353437]">
@@ -170,17 +170,17 @@
               <!-- Social Proof & Review Counters -->
               <div class="flex items-center gap-4 py-1 text-xs">
                 <div class="flex items-center gap-1.5">
-                  <div class="flex text-[#d4af37]">
+                  <div class="flex text-[var(--noir-gold)]">
                     <Icon v-for="s in 5" :key="s" name="ph:star-fill" class="w-4 h-4" />
                   </div>
                   <span class="font-bold text-[#e5e1e4]">{{ (product.rating || 4.9).toFixed(1) }}</span>
-                  <button @click="switchTab('tab-reviews')" class="text-[#b8b2a3] underline hover:text-[#d4af37] transition-colors">
+                  <button @click="switchTab('tab-reviews')" class="text-[#b8b2a3] underline hover:text-[var(--noir-gold)] transition-colors">
                     ({{ (product.reviewCount || 128).toLocaleString('id-ID') }} Ulasan Terverifikasi)
                   </button>
                 </div>
                 <span class="text-[#353437]">•</span>
                 <span class="text-[#b8b2a3] flex items-center gap-1">
-                  <Icon name="ph:flower-lotus-bold" class="w-3.5 h-3.5 text-[#d4af37]" />
+                  <Icon name="ph:flower-lotus-bold" class="w-3.5 h-3.5 text-[var(--noir-gold)]" />
                   5.400+ Buket Terkirim
                 </span>
               </div>
@@ -190,7 +190,7 @@
             <div class="p-4 rounded-xl bg-[#1f1f21] border border-[#4a4538]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
               <div class="flex flex-col">
                 <div class="flex items-baseline gap-3">
-                  <span class="text-3xl sm:text-4xl font-serif text-[#d4af37] font-bold tracking-tight">
+                  <span class="text-3xl sm:text-4xl font-serif text-[var(--noir-gold)] font-bold tracking-tight">
                     {{ formatCurrency(calculatedTotalUnit) }}
                   </span>
                   <span v-if="calculatedOriginalTotalUnit" class="text-sm sm:text-base text-[#b8b2a3]/60 line-through">
@@ -198,7 +198,7 @@
                   </span>
                 </div>
                 <div class="flex items-center gap-2 mt-1 flex-wrap">
-                  <span v-if="discountBadge" class="px-2 py-0.5 rounded bg-[#d3ad65]/20 text-[#f1c97d] text-[11px] uppercase font-bold border border-[#d3ad65]/30">
+                  <span v-if="discountBadge" class="px-2 py-0.5 rounded bg-[#d3ad65]/20 text-[var(--noir-gold-hover)] text-[11px] uppercase font-bold border border-[#d3ad65]/30">
                     {{ discountBadge }}
                   </span>
                   <span class="text-xs text-[#b8b2a3]">Sudah Termasuk PPN 11%</span>
@@ -218,7 +218,7 @@
               </div>
 
               <div class="text-left sm:text-right flex sm:flex-col items-start sm:items-end justify-between">
-                <span class="text-xs text-[#d4af37] uppercase tracking-widest font-bold flex items-center gap-1">
+                <span class="text-xs text-[var(--noir-gold)] uppercase tracking-widest font-bold flex items-center gap-1">
                   <Icon name="ph:truck-fill" class="w-4 h-4" /> Gratis Ongkir
                 </span>
                 <span class="text-[11px] text-[#b8b2a3]">Area Jabodetabek</span>
@@ -232,7 +232,7 @@
               <div class="flex flex-col gap-2.5">
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-bold text-[#e5e1e4] uppercase tracking-wider">
-                    1. Jumlah Tangkai Mawar: <span class="text-[#d4af37] font-normal">{{ selectedSize.label }}</span>
+                    1. Jumlah Tangkai Mawar: <span class="text-[var(--noir-gold)] font-normal">{{ selectedSize.label }}</span>
                   </span>
                   <span class="text-[#b8b2a3]">{{ selectedSize.diameter }}</span>
                 </div>
@@ -243,11 +243,11 @@
                     :key="size.id"
                     type="button"
                     class="p-3 rounded-xl text-left transition-all border"
-                    :class="selectedSize.id === size.id ? 'bg-[#353437] border-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'bg-[#1f1f21] border-[#353437] hover:bg-[#242427]'"
+                    :class="selectedSize.id === size.id ? 'bg-[#353437] border-[var(--noir-gold)] shadow-[0_0_10px_rgba(201,162,39,0.2)]' : 'bg-[#1f1f21] border-[#353437] hover:bg-[#242427]'"
                     @click="selectedSize = size"
                   >
                     <div class="font-semibold text-xs text-[#e5e1e4]">{{ size.stems }}</div>
-                    <div class="text-[#d4af37] text-xs font-bold">{{ size.name }}</div>
+                    <div class="text-[var(--noir-gold)] text-xs font-bold">{{ size.name }}</div>
                     <div class="text-[10px] text-[#b8b2a3] mt-0.5">{{ size.priceModifierText }}</div>
                   </button>
                 </div>
@@ -257,7 +257,7 @@
               <div class="flex flex-col gap-2.5">
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-bold text-[#e5e1e4] uppercase tracking-wider">
-                    2. Warna Kertas Wrapping: <span class="text-[#d4af37] font-normal">{{ selectedWrapping.name }}</span>
+                    2. Warna Kertas Wrapping: <span class="text-[var(--noir-gold)] font-normal">{{ selectedWrapping.name }}</span>
                   </span>
                   <span class="text-[#b8b2a3]">Matte Korean Film</span>
                 </div>
@@ -268,7 +268,7 @@
                     :key="wrap.name"
                     type="button"
                     class="flex items-center gap-2 p-2 rounded-lg transition-all text-left border"
-                    :class="selectedWrapping.name === wrap.name ? 'bg-[#353437] border-[#d4af37]' : 'bg-[#1f1f21] border-[#353437] hover:bg-[#242427]'"
+                    :class="selectedWrapping.name === wrap.name ? 'bg-[#353437] border-[var(--noir-gold)]' : 'bg-[#1f1f21] border-[#353437] hover:bg-[#242427]'"
                     @click="selectedWrapping = wrap"
                   >
                     <span class="w-5 h-5 rounded-full shadow-inner border border-white/20 shrink-0" :style="{ backgroundColor: wrap.color }"></span>
@@ -284,15 +284,15 @@
                 </span>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#1f1f21] border border-[#353437] cursor-default opacity-90">
-                    <input type="checkbox" checked disabled class="rounded text-[#d4af37] focus:ring-0 bg-[#0e0e10] border-[#4a4538]" />
+                    <input type="checkbox" checked disabled class="rounded text-[var(--noir-gold)] focus:ring-0 bg-[#0e0e10] border-[#4a4538]" />
                     <div class="flex flex-col">
                       <span class="text-xs text-[#e5e1e4] leading-tight font-medium">Wax Seal & Card</span>
-                      <span class="text-[10px] text-[#d4af37] font-bold">GRATIS</span>
+                      <span class="text-[10px] text-[var(--noir-gold)] font-bold">GRATIS</span>
                     </div>
                   </label>
 
                   <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#1f1f21] border border-[#353437] hover:bg-[#242427] cursor-pointer transition-colors">
-                    <input v-model="addons.led" type="checkbox" class="rounded text-[#d4af37] focus:ring-0 bg-[#0e0e10] border-[#4a4538]" />
+                    <input v-model="addons.led" type="checkbox" class="rounded text-[var(--noir-gold)] focus:ring-0 bg-[#0e0e10] border-[#4a4538]" />
                     <div class="flex flex-col">
                       <span class="text-xs text-[#e5e1e4] leading-tight font-medium">Lampu LED Peri</span>
                       <span class="text-[10px] text-[#b8b2a3]">+Rp 25.000</span>
@@ -300,7 +300,7 @@
                   </label>
 
                   <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#1f1f21] border border-[#353437] hover:bg-[#242427] cursor-pointer transition-colors">
-                    <input v-model="addons.choco" type="checkbox" class="rounded text-[#d4af37] focus:ring-0 bg-[#0e0e10] border-[#4a4538]" />
+                    <input v-model="addons.choco" type="checkbox" class="rounded text-[var(--noir-gold)] focus:ring-0 bg-[#0e0e10] border-[#4a4538]" />
                     <div class="flex flex-col">
                       <span class="text-xs text-[#e5e1e4] leading-tight font-medium">Cokelat Belgia</span>
                       <span class="text-[10px] text-[#b8b2a3]">+Rp 65.000</span>
@@ -313,7 +313,7 @@
               <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-bold text-[#e5e1e4] uppercase tracking-wider flex items-center gap-1.5">
-                    <Icon name="ph:note-pencil-bold" class="w-4 h-4 text-[#d4af37]" />
+                    <Icon name="ph:note-pencil-bold" class="w-4 h-4 text-[var(--noir-gold)]" />
                     4. Kartu Ucapan Personalisasi (Gratis)
                   </span>
                   <span class="text-[#b8b2a3] font-mono">{{ greetingCardText.length }}/200 karakter</span>
@@ -322,12 +322,12 @@
                   v-model="greetingCardText"
                   maxlength="200"
                   rows="3"
-                  class="w-full p-3 rounded-lg bg-[#0e0e10] border border-[#353437] text-[#e5e1e4] placeholder-[#b8b2a3]/40 text-xs focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all resize-none font-sans"
+                  class="w-full p-3 rounded-lg bg-[#0e0e10] border border-[#353437] text-[#e5e1e4] placeholder-[#b8b2a3]/40 text-xs focus:outline-none focus:border-[var(--noir-gold)] focus:ring-1 focus:ring-[var(--noir-gold)] transition-all resize-none font-sans"
                   placeholder="Tulis pesan penuh kasih untuk penerima... Contoh: 'Happy Anniversary my love, terima kasih telah menjadi rumah tempatku berlabuh.'"
                 ></textarea>
                 <div class="flex items-center justify-between text-[11px] text-[#b8b2a3]">
                   <span>Ditulis tangan indah oleh kaligrafer kami dengan tinta emas & segel lilin</span>
-                  <span class="text-[#d4af37] flex items-center gap-1 shrink-0">
+                  <span class="text-[var(--noir-gold)] flex items-center gap-1 shrink-0">
                     <Icon name="ph:lock-fill" class="w-3.5 h-3.5" /> Privasi Terjaga
                   </span>
                 </div>
@@ -343,7 +343,7 @@
                     v-model="deliveryDate"
                     type="date"
                     :min="minDateString"
-                    class="w-full p-2.5 rounded-lg bg-[#1f1f21] border border-[#353437] text-[#e5e1e4] text-xs focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] cursor-pointer"
+                    class="w-full p-2.5 rounded-lg bg-[#1f1f21] border border-[#353437] text-[#e5e1e4] text-xs focus:outline-none focus:border-[var(--noir-gold)] focus:ring-1 focus:ring-[var(--noir-gold)] cursor-pointer"
                   />
                 </div>
                 <div class="flex flex-col gap-1.5">
@@ -352,7 +352,7 @@
                   </label>
                   <select
                     v-model="deliverySlot"
-                    class="w-full p-2.5 rounded-lg bg-[#1f1f21] border border-[#353437] text-[#e5e1e4] text-xs focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] cursor-pointer"
+                    class="w-full p-2.5 rounded-lg bg-[#1f1f21] border border-[#353437] text-[#e5e1e4] text-xs focus:outline-none focus:border-[var(--noir-gold)] focus:ring-1 focus:ring-[var(--noir-gold)] cursor-pointer"
                   >
                     <option value="Pagi (09:00 - 12:00 WIB)">Pagi (09:00 - 12:00 WIB)</option>
                     <option value="Siang (13:00 - 16:00 WIB)">Siang (13:00 - 16:00 WIB)</option>
@@ -393,7 +393,7 @@
                 <button
                   type="button"
                   @click="handleInstantBuy"
-                  class="flex-1 py-3.5 px-6 rounded-xl bg-[#d4af37] hover:bg-[#e9c349] text-[#0e0e10] font-sans text-sm font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.98] cursor-pointer"
+                  class="flex-1 py-3.5 px-6 rounded-xl bg-[var(--noir-gold)] hover:bg-[var(--noir-gold-hover)] text-[#0e0e10] font-sans text-sm font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.98] cursor-pointer"
                 >
                   <Icon name="ph:lightning-fill" class="w-5 h-5 text-[#0e0e10]" />
                   Beli Sekarang (Instant Checkout)
@@ -405,7 +405,7 @@
                 <button
                   type="button"
                   @click="handleAddToCart"
-                  class="py-3 px-4 rounded-xl bg-[#1f1f21] hover:bg-[#242427] text-[#d4af37] border border-[#d4af37]/40 text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  class="py-3 px-4 rounded-xl bg-[#1f1f21] hover:bg-[#242427] text-[var(--noir-gold)] border border-[var(--noir-gold)]/40 text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Icon name="ph:shopping-bag-bold" class="w-4.5 h-4.5" />
                   Tambah ke Keranjang
@@ -436,7 +436,7 @@
                     @click="trackChannelOutbound(ch.name, product.id)"
                     class="px-3 py-1.5 rounded-lg bg-[#1f1f21] hover:bg-[#242427] text-[#e5e1e4] text-xs font-semibold flex items-center gap-1.5 border border-[#353437] transition-colors"
                   >
-                    <Icon :name="ch.icon" class="w-4 h-4 text-[#d4af37]" />
+                    <Icon :name="ch.icon" class="w-4 h-4 text-[var(--noir-gold)]" />
                     {{ ch.name }}
                   </a>
                 </div>
@@ -446,7 +446,7 @@
             <!-- Payment Badges Assurance -->
             <div class="flex items-center justify-between p-3 rounded-lg bg-[#0e0e10] border border-[#353437]/40 text-[#b8b2a3] text-xs">
               <span class="flex items-center gap-1.5">
-                <Icon name="ph:shield-check-fill" class="w-4 h-4 text-[#d4af37]" />
+                <Icon name="ph:shield-check-fill" class="w-4 h-4 text-[var(--noir-gold)]" />
                 Enkripsi Pembayaran 256-bit
               </span>
               <div class="flex items-center gap-1.5 text-[11px] font-semibold text-[#ccc6bb]">
@@ -472,7 +472,7 @@
               :key="tab.id"
               type="button"
               class="pb-3 border-b-2 font-semibold whitespace-nowrap transition-colors cursor-pointer"
-              :class="activeTabId === tab.id ? 'text-[#d4af37] border-[#d4af37]' : 'text-[#b8b2a3] hover:text-[#e5e1e4] border-transparent font-medium'"
+              :class="activeTabId === tab.id ? 'text-[var(--noir-gold)] border-[var(--noir-gold)]' : 'text-[#b8b2a3] hover:text-[#e5e1e4] border-transparent font-medium'"
               @click="activeTabId = tab.id"
             >
               {{ tab.label }}
@@ -482,7 +482,7 @@
           <!-- Tab Content 1: Kisah & Filosofi Rangkaian -->
           <div v-show="activeTabId === 'tab-story'" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fade-in">
             <div class="lg:col-span-7 flex flex-col gap-4">
-              <span class="text-xs text-[#d4af37] tracking-widest uppercase font-bold">The Botanical Narrative</span>
+              <span class="text-xs text-[var(--noir-gold)] tracking-widest uppercase font-bold">The Botanical Narrative</span>
               <h2 class="font-serif text-2xl sm:text-3xl text-[#e5e1e4] leading-tight">
                 Kemewahan Mawar Dataran Tinggi yang Bersemi Abadi
               </h2>
@@ -494,15 +494,15 @@
               </p>
               <div class="grid grid-cols-3 gap-4 pt-4">
                 <div class="p-3.5 rounded-xl bg-[#1f1f21] border border-[#353437] text-center">
-                  <span class="font-serif text-xl sm:text-2xl text-[#d4af37] font-bold">2.800m</span>
+                  <span class="font-serif text-xl sm:text-2xl text-[var(--noir-gold)] font-bold">2.800m</span>
                   <p class="text-[11px] text-[#b8b2a3] mt-0.5">Elevasi Dataran Tinggi</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-[#1f1f21] border border-[#353437] text-center">
-                  <span class="font-serif text-xl sm:text-2xl text-[#d4af37] font-bold">8.5 cm</span>
+                  <span class="font-serif text-xl sm:text-2xl text-[var(--noir-gold)] font-bold">8.5 cm</span>
                   <p class="text-[11px] text-[#b8b2a3] mt-0.5">Rata-rata Diameter Kelopak</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-[#1f1f21] border border-[#353437] text-center">
-                  <span class="font-serif text-xl sm:text-2xl text-[#d4af37] font-bold">7 Hari</span>
+                  <span class="font-serif text-xl sm:text-2xl text-[var(--noir-gold)] font-bold">7 Hari</span>
                   <p class="text-[11px] text-[#b8b2a3] mt-0.5">Garansi Kesegaran Air</p>
                 </div>
               </div>
@@ -524,7 +524,7 @@
           <div v-show="activeTabId === 'tab-specs'" class="grid grid-cols-1 md:grid-cols-2 gap-8 animate-fade-in">
             <div class="p-6 rounded-2xl bg-[#18181a] border border-[#353437] flex flex-col gap-4 shadow-md">
               <h3 class="font-serif text-lg text-[#e5e1e4] flex items-center gap-2 font-bold">
-                <Icon name="ph:flower-lotus-fill" class="w-5 h-5 text-[#d4af37]" /> Komposisi Flora & Dedaunan
+                <Icon name="ph:flower-lotus-fill" class="w-5 h-5 text-[var(--noir-gold)]" /> Komposisi Flora & Dedaunan
               </h3>
               <ul class="flex flex-col gap-3 text-xs text-[#b8b2a3]">
                 <li
@@ -540,7 +540,7 @@
 
             <div class="p-6 rounded-2xl bg-[#18181a] border border-[#353437] flex flex-col gap-4 shadow-md">
               <h3 class="font-serif text-lg text-[#e5e1e4] flex items-center gap-2 font-bold">
-                <Icon name="ph:ruler-bold" class="w-5 h-5 text-[#d4af37]" /> Dimensi & Material Packaging
+                <Icon name="ph:ruler-bold" class="w-5 h-5 text-[var(--noir-gold)]" /> Dimensi & Material Packaging
               </h3>
               <ul class="flex flex-col gap-3 text-xs text-[#b8b2a3]">
                 <li
@@ -562,7 +562,7 @@
               :key="cIdx"
               class="p-6 rounded-2xl bg-[#1f1f21] border border-[#353437] flex flex-col gap-3 shadow-md"
             >
-              <div class="w-10 h-10 rounded-full bg-[#d4af37]/20 text-[#d4af37] flex items-center justify-center font-bold text-sm">
+              <div class="w-10 h-10 rounded-full bg-[var(--noir-gold)]/20 text-[var(--noir-gold)] flex items-center justify-center font-bold text-sm">
                 {{ care.step || cIdx + 1 }}
               </div>
               <h4 class="font-serif text-base text-[#e5e1e4] font-bold">{{ care.title }}</h4>
@@ -576,8 +576,8 @@
           <div v-show="activeTabId === 'tab-reviews'" class="flex flex-col gap-6 animate-fade-in" id="reviews">
             <div class="p-6 rounded-2xl bg-[#18181a] border border-[#353437] grid grid-cols-1 md:grid-cols-12 gap-6 items-center shadow-md">
               <div class="md:col-span-4 flex flex-col items-center justify-center text-center p-4 border-b md:border-b-0 md:border-r border-[#353437]/40">
-                <span class="font-serif text-5xl text-[#d4af37] font-bold">{{ (product.rating || 4.9).toFixed(1) }}</span>
-                <div class="flex text-[#d4af37] my-2">
+                <span class="font-serif text-5xl text-[var(--noir-gold)] font-bold">{{ (product.rating || 4.9).toFixed(1) }}</span>
+                <div class="flex text-[var(--noir-gold)] my-2">
                   <Icon v-for="s in 5" :key="s" name="ph:star-fill" class="w-5 h-5" />
                 </div>
                 <span class="text-xs text-[#b8b2a3]">Berdasarkan {{ (product.reviewCount || 128).toLocaleString('id-ID') }} ulasan pembeli</span>
@@ -587,21 +587,21 @@
                 <div class="flex items-center gap-3 text-xs">
                   <span class="w-16 text-[#e5e1e4]">5 Bintang</span>
                   <div class="flex-1 h-2 rounded-full bg-[#353437] overflow-hidden">
-                    <div class="h-full bg-[#d4af37] rounded-full" style="width: 94%;"></div>
+                    <div class="h-full bg-[var(--noir-gold)] rounded-full" style="width: 94%;"></div>
                   </div>
                   <span class="w-10 text-right text-[#b8b2a3]">94%</span>
                 </div>
                 <div class="flex items-center gap-3 text-xs">
                   <span class="w-16 text-[#e5e1e4]">4 Bintang</span>
                   <div class="flex-1 h-2 rounded-full bg-[#353437] overflow-hidden">
-                    <div class="h-full bg-[#d4af37] rounded-full" style="width: 5%;"></div>
+                    <div class="h-full bg-[var(--noir-gold)] rounded-full" style="width: 5%;"></div>
                   </div>
                   <span class="w-10 text-right text-[#b8b2a3]">5%</span>
                 </div>
                 <div class="flex items-center gap-3 text-xs">
                   <span class="w-16 text-[#e5e1e4]">3 Bintang</span>
                   <div class="flex-1 h-2 rounded-full bg-[#353437] overflow-hidden">
-                    <div class="h-full bg-[#d4af37] rounded-full" style="width: 1%;"></div>
+                    <div class="h-full bg-[var(--noir-gold)] rounded-full" style="width: 1%;"></div>
                   </div>
                   <span class="w-10 text-right text-[#b8b2a3]">1%</span>
                 </div>
@@ -613,7 +613,7 @@
               <div class="p-5 rounded-xl bg-[#1f1f21] border border-[#353437] flex flex-col gap-3 shadow-sm">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-[#d4af37]/20 text-[#d4af37] font-bold flex items-center justify-center text-xs">
+                    <div class="w-10 h-10 rounded-full bg-[var(--noir-gold)]/20 text-[var(--noir-gold)] font-bold flex items-center justify-center text-xs">
                       AR
                     </div>
                     <div class="flex flex-col">
@@ -621,7 +621,7 @@
                       <span class="text-[11px] text-[#b8b2a3]">Pembelian Terverifikasi • Jakarta Selatan</span>
                     </div>
                   </div>
-                  <div class="flex text-[#d4af37]">
+                  <div class="flex text-[var(--noir-gold)]">
                     <Icon v-for="s in 5" :key="s" name="ph:star-fill" class="w-3.5 h-3.5" />
                   </div>
                 </div>
@@ -634,7 +634,7 @@
               <div class="p-5 rounded-xl bg-[#1f1f21] border border-[#353437] flex flex-col gap-3 shadow-sm">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-[#d4af37]/20 text-[#d4af37] font-bold flex items-center justify-center text-xs">
+                    <div class="w-10 h-10 rounded-full bg-[var(--noir-gold)]/20 text-[var(--noir-gold)] font-bold flex items-center justify-center text-xs">
                       DS
                     </div>
                     <div class="flex flex-col">
@@ -642,7 +642,7 @@
                       <span class="text-[11px] text-[#b8b2a3]">Pembelian Terverifikasi • BSD City</span>
                     </div>
                   </div>
-                  <div class="flex text-[#d4af37]">
+                  <div class="flex text-[var(--noir-gold)]">
                     <Icon v-for="s in 5" :key="s" name="ph:star-fill" class="w-3.5 h-3.5" />
                   </div>
                 </div>
@@ -664,10 +664,10 @@
         <div class="flex flex-col gap-8">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="flex flex-col gap-1">
-              <span class="text-xs text-[#d4af37] tracking-widest uppercase font-bold">Koleksi Terkait</span>
+              <span class="text-xs text-[var(--noir-gold)] tracking-widest uppercase font-bold">Koleksi Terkait</span>
               <h2 class="font-serif text-2xl sm:text-3xl text-[#e5e1e4]">Mahakarya Pilihan Lainnya</h2>
             </div>
-            <NuxtLink to="/products" class="text-xs text-[#d4af37] hover:text-[#f1c97d] font-bold flex items-center gap-1 transition-colors">
+            <NuxtLink to="/products" class="text-xs text-[var(--noir-gold)] hover:text-[var(--noir-gold-hover)] font-bold flex items-center gap-1 transition-colors">
               Lihat Semua Koleksi Buket
               <Icon name="ph:arrow-right-bold" class="w-4 h-4" />
             </NuxtLink>
@@ -678,7 +678,7 @@
             <div
               v-for="rel in related.slice(0, 4)"
               :key="rel.id"
-              class="group flex flex-col rounded-2xl bg-[#1f1f21] border border-[#353437]/50 overflow-hidden transition-all duration-300 hover:border-[#d4af37]/60 hover:shadow-2xl hover:-translate-y-1"
+              class="group flex flex-col rounded-2xl bg-[#1f1f21] border border-[#353437]/50 overflow-hidden transition-all duration-300 hover:border-[var(--noir-gold)]/60 hover:shadow-2xl hover:-translate-y-1"
             >
               <NuxtLink :to="`/products/${rel.slug}`" class="relative aspect-[4/5] w-full overflow-hidden bg-[#18181a]">
                 <NuxtImg
@@ -689,7 +689,7 @@
                   height="500"
                   @error="onImgError"
                 />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0e0e10]/90 backdrop-blur-md text-[#d4af37] text-[10px] uppercase font-bold border border-[#d4af37]/20">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0e0e10]/90 backdrop-blur-md text-[var(--noir-gold)] text-[10px] uppercase font-bold border border-[var(--noir-gold)]/20">
                   {{ rel.category || 'Kurasi' }}
                 </span>
               </NuxtLink>
@@ -698,25 +698,25 @@
                 <div class="flex flex-col gap-1">
                   <div class="flex items-center justify-between text-xs text-[#b8b2a3]">
                     <span>{{ rel.category || 'Buket Bunga' }}</span>
-                    <div class="flex items-center text-[#d4af37] gap-0.5">
+                    <div class="flex items-center text-[var(--noir-gold)] gap-0.5">
                       <Icon name="ph:star-fill" class="w-3.5 h-3.5" />
                       <span>4.9</span>
                     </div>
                   </div>
                   <NuxtLink :to="`/products/${rel.slug}`">
-                    <h4 class="font-serif text-base text-[#e5e1e4] group-hover:text-[#d4af37] transition-colors line-clamp-1">
+                    <h4 class="font-serif text-base text-[#e5e1e4] group-hover:text-[var(--noir-gold)] transition-colors line-clamp-1">
                       {{ rel.name }}
                     </h4>
                   </NuxtLink>
                 </div>
 
                 <div class="flex items-baseline justify-between mt-2 pt-2 border-t border-[#353437]/30">
-                  <span class="font-serif text-base text-[#d4af37] font-bold">
+                  <span class="font-serif text-base text-[var(--noir-gold)] font-bold">
                     {{ formatCurrency(rel.price) }}
                   </span>
                   <NuxtLink
                     :to="`/products/${rel.slug}`"
-                    class="p-2 rounded-full bg-[#353437] hover:bg-[#d4af37] hover:text-[#0e0e10] text-[#e5e1e4] transition-colors"
+                    class="p-2 rounded-full bg-[#353437] hover:bg-[var(--noir-gold)] hover:text-[#0e0e10] text-[#e5e1e4] transition-colors"
                     title="Lihat Detail"
                   >
                     <Icon name="ph:arrow-right-bold" class="w-4 h-4" />
@@ -732,7 +732,7 @@
       <transition name="fade">
         <div
           v-if="toastMessage"
-          class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-[#d4af37] text-[#0e0e10] font-bold text-xs shadow-2xl flex items-center gap-2 border border-white/20"
+          class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-[var(--noir-gold)] text-[#0e0e10] font-bold text-xs shadow-2xl flex items-center gap-2 border border-white/20"
         >
           <Icon name="ph:check-circle-fill" class="w-4 h-4 text-[#0e0e10]" />
           {{ toastMessage }}
@@ -823,7 +823,7 @@ const defaultWrappings = [
   { name: 'Classic Matte Noir', color: '#171719' },
   { name: 'Pure Pearl White', color: '#ebe7df' },
   { name: 'Emerald Forest', color: '#1b3b2b' },
-  { name: 'Royal Champagne Gold', color: '#c5a059' },
+  { name: 'Royal Champagne Gold', color: 'var(--noir-gold-dim)' },
 ]
 
 const wrappingOptions = computed(() => {
@@ -831,7 +831,7 @@ const wrappingOptions = computed(() => {
   if (Array.isArray(custom) && custom.length > 0) {
     return custom.map((w: any) => ({
       name: w.name || 'Warna Custom',
-      color: w.color || '#d4af37'
+      color: w.color || 'var(--noir-gold)'
     }))
   }
   return defaultWrappings
