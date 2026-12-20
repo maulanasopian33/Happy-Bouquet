@@ -383,6 +383,7 @@
                     type="button"
                     class="w-10 h-10 rounded-lg flex items-center justify-center hover:bg-[#242427] text-[#e5e1e4] transition-colors"
                     @click="quantity++"
+                    :disabled="quantity >= maxQuantity"
                     aria-label="Tambah kuantitas"
                   >
                     <Icon name="ph:plus-bold" class="w-4 h-4" />
@@ -396,7 +397,7 @@
                   class="flex-1 py-3.5 px-6 rounded-xl bg-[var(--noir-gold)] hover:bg-[var(--noir-gold-hover)] text-[#0e0e10] font-sans text-sm font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.98] cursor-pointer"
                 >
                   <Icon name="ph:lightning-fill" class="w-5 h-5 text-[#0e0e10]" />
-                  Beli Sekarang (Instant Checkout)
+                  Beli Sekarang
                 </button>
               </div>
 
@@ -866,12 +867,14 @@ const addOnsTotal = computed(() => {
 // 5. Kartu Ucapan & Jadwal Kirim
 const greetingCardText = ref('')
 const today = new Date()
-const minDateString = today.toISOString().split('T')[0]
+today.setDate(today.getDate() + 1)
+const minDateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
 const deliveryDate = ref(minDateString)
 const deliverySlot = ref('Siang (13:00 - 16:00 WIB)')
 
 // 6. Quantity Counter
 const quantity = ref(1)
+const maxQuantity = computed(() => Math.max(1, Number(props.product?.stock || 1)))
 
 // 7. Kalkulasi Harga
 const baseProductPrice = computed(() => Number(props.product?.price || 0))
@@ -1011,6 +1014,7 @@ const shareProduct = async () => {
 // 13. Cart Action Helpers
 const buildCartPayload = () => {
   if (!props.product) return null
+  const safeQuantity = Math.min(quantity.value, maxQuantity.value)
   const selectedAddons: string[] = ['Wax Seal & Greeting Card']
   if (addons.value.led) selectedAddons.push('Lampu LED Peri')
   if (addons.value.choco) selectedAddons.push('Cokelat Belgia')
@@ -1020,7 +1024,8 @@ const buildCartPayload = () => {
     name: props.product.name,
     price: calculatedTotalUnit.value,
     image: currentMainImage.value,
-    quantity: quantity.value,
+    quantity: safeQuantity,
+    stock: maxQuantity.value,
     variants: {
       'Tangkai/Ukuran': selectedSize.value.label,
       'Kertas Wrapping': selectedWrapping.value.name,

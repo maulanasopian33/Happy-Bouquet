@@ -19,6 +19,9 @@ Diperbarui: 2026-11-18 | Versi app: 0.3.0-dev (CR-0009: Redesign Gold Mewah Stor
 - 2026-11-05: Panel Admin `/products/:slug` diperbarui dengan preview ringkasan lengkap, tombol "Edit Lengkap", editor inline kustomisasi pada tab Pengaturan, dan state fallback jika produk tidak ditemukan.
 - 2026-11-18: Storefront diselaraskan ke palet gold mewah `#C9A227` dengan hover `#DFC15A` dan dim `#A88624` pada shell, home, katalog, PDP, modal, serta error state.
 
+## Audit UX terbaru
+- 2026-12-20: CR-0010 menyederhanakan pencarian mobile, PDP, keranjang, dan checkout. Aturan jadwal H+1, batas stok, langkah checkout, validasi inline, serta konfirmasi pesanan diterapkan.
+
 ## Dokumen
 | Dokumen | Status | Versi | Diubah |
 |---|---|---|---|
@@ -40,4 +43,4 @@ Diperbarui: 2026-11-18 | Versi app: 0.3.0-dev (CR-0009: Redesign Gold Mewah Stor
 | T20 (CR-0009) | Selesai | Redesign storefront gold mewah global |
 
 ## Sesi terakhir (1-3 baris, ditimpa)
-- Sesi 2026-11-18: Palet storefront diganti dari kuning/amber lama menjadi gold mewah global. Test vitest 20/20 lulus dan build Nuxt lulus.
+- Sesi 2026-12-20: Implementasi CR-0010 untuk penyederhanaan alur belanja lintas usia.

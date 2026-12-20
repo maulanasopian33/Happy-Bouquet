@@ -10,6 +10,20 @@
           Satu langkah lagi menuju kebahagiaan. Informasi Anda terjaga dengan aman bersama kami.
         </p>
       </div>
+      <ol v-if="!orderResult" class="mt-8 max-w-xl mx-auto grid grid-cols-3" aria-label="Tahapan checkout">
+        <li v-for="step in checkoutSteps" :key="step.number" class="relative flex flex-col items-center">
+          <span
+            class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-black border-2 transition-colors"
+            :class="activeStep >= step.number ? 'bg-rose-600 border-rose-600 text-white' : 'bg-(--bg-main) border-(--border-color) text-muted'"
+          >
+            {{ step.number }}
+          </span>
+          <span class="mt-2 text-[11px] sm:text-xs font-bold" :class="activeStep === step.number ? 'text-rose-600' : 'text-muted'">
+            {{ step.label }}
+          </span>
+          <span v-if="step.number < 3" class="absolute top-4 left-[calc(50%+18px)] w-[calc(100%-36px)] h-0.5" :class="activeStep > step.number ? 'bg-rose-600' : 'bg-(--border-color)'" />
+        </li>
+      </ol>
     </div>
 
     <!-- ======= MAIN CONTENT ======= -->
@@ -17,10 +31,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         
         <!-- LEFT COLUMN: Forms (7 cols) -->
-        <div class="lg:col-span-7 xl:col-span-8 space-y-10 reveal">
+        <div :class="orderResult ? 'lg:col-span-12' : 'lg:col-span-7 xl:col-span-8'" class="space-y-10 reveal">
           
           <!-- Contact Information -->
-          <div class="card-premium p-8 md:p-10 space-y-8 relative overflow-hidden group">
+          <div v-if="activeStep === 1" class="card-premium p-6 md:p-8 space-y-6 relative overflow-hidden group">
             <Icon name="ph:user-circle-fill" class="absolute -top-6 -right-6 w-32 h-32 text-rose-500/5 rotate-12" />
             <div class="flex items-center gap-4 relative z-10 border-b border-(--border-color) pb-4">
               <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/30 flex items-center justify-center text-rose-600">
@@ -36,15 +50,17 @@
                   type="email" 
                   id="email-address" 
                   v-model="form.email" 
+                  :aria-invalid="Boolean(stepErrors.email)"
                   class="w-full bg-(--bg-section) border-(--border-color) focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 rounded-2xl p-4 text-sm font-medium transition-all outline-hidden"
                   placeholder="name@example.com"
                 >
+                <p v-if="stepErrors.email" class="text-xs text-rose-600 font-bold">{{ stepErrors.email }}</p>
               </div>
             </div>
           </div>
 
           <!-- Shipping Information -->
-          <div class="card-premium p-8 md:p-10 space-y-8 relative overflow-hidden group">
+          <div v-if="activeStep === 1" class="card-premium p-6 md:p-8 space-y-6 relative overflow-hidden group">
             <Icon name="ph:map-pin-fill" class="absolute -top-6 -right-6 w-32 h-32 text-rose-500/5 rotate-12" />
             <div class="flex items-center gap-4 relative z-10 border-b border-(--border-color) pb-4">
               <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/30 flex items-center justify-center text-rose-600">
@@ -60,8 +76,10 @@
                   type="text" 
                   id="first-name" 
                   v-model="form.name" 
+                  :aria-invalid="Boolean(stepErrors.name)"
                   class="w-full bg-(--bg-section) border-(--border-color) focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 rounded-2xl p-4 text-sm font-medium transition-all outline-hidden"
                 >
+                <p v-if="stepErrors.name" class="text-xs text-rose-600 font-bold">{{ stepErrors.name }}</p>
               </div>
               <div class="space-y-2">
                 <label for="phone" class="block text-xs font-black text-primary uppercase tracking-widest pl-1">Nomor Telepon</label>
@@ -69,9 +87,11 @@
                   type="text" 
                   id="phone" 
                   v-model="form.phone" 
+                  :aria-invalid="Boolean(stepErrors.phone)"
                   class="w-full bg-(--bg-section) border-(--border-color) focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 rounded-2xl p-4 text-sm font-medium transition-all outline-hidden"
                   placeholder="08123xxxx"
                 >
+                <p v-if="stepErrors.phone" class="text-xs text-rose-600 font-bold">{{ stepErrors.phone }}</p>
               </div>
               <div class="md:col-span-2 space-y-2">
                 <label for="address" class="block text-xs font-black text-primary uppercase tracking-widest pl-1">Alamat Lengkap</label>
@@ -79,9 +99,11 @@
                   id="address" 
                   v-model="form.address" 
                   rows="3" 
+                  :aria-invalid="Boolean(stepErrors.address)"
                   class="w-full bg-(--bg-section) border-(--border-color) focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 rounded-2xl p-4 text-sm font-medium transition-all outline-hidden resize-none"
                   placeholder="Nama Jalan, Blok, No Rumah, Kec/Kab..."
                 ></textarea>
+                <p v-if="stepErrors.address" class="text-xs text-rose-600 font-bold">{{ stepErrors.address }}</p>
               </div>
               <div class="md:col-span-2 space-y-2">
                 <label for="pickup-date" class="block text-xs font-black text-primary uppercase tracking-widest pl-1">Jadwal Pengiriman</label>
@@ -90,14 +112,16 @@
                   id="pickup-date" 
                   v-model="form.pickupDate" 
                   :min="minDate" 
+                  :aria-invalid="Boolean(stepErrors.pickupDate)"
                   class="w-full bg-(--bg-section) border-(--border-color) focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 rounded-2xl p-4 text-sm font-medium transition-all outline-hidden"
                 >
+                <p v-if="stepErrors.pickupDate" class="text-xs text-rose-600 font-bold">{{ stepErrors.pickupDate }}</p>
               </div>
             </div>
           </div>
 
           <!-- Shipping Method -->
-          <div class="card-premium p-8 md:p-10 space-y-8">
+          <div v-if="activeStep === 2" class="card-premium p-6 md:p-8 space-y-6">
             <h2 class="text-xl font-black text-primary tracking-tight border-b border-(--border-color) pb-4">Opsi Pengiriman</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <label 
@@ -124,10 +148,11 @@
                 <Icon name="ph:truck-fill" class="absolute -bottom-2 -right-2 w-12 h-12 opacity-5 pointer-events-none" />
               </label>
             </div>
+            <p v-if="stepErrors.shipping" class="text-xs text-rose-600 font-bold">{{ stepErrors.shipping }}</p>
           </div>
 
           <!-- Payment Method -->
-          <div class="card-premium p-8 md:p-10 space-y-8">
+          <div v-if="activeStep === 2" class="card-premium p-6 md:p-8 space-y-6">
             <h2 class="text-xl font-black text-primary tracking-tight border-b border-(--border-color) pb-4">Mode Pembayaran</h2>
             <div class="grid grid-cols-1 gap-4">
               <label 
@@ -154,11 +179,52 @@
                 </div>
               </label>
             </div>
+            <p v-if="stepErrors.payment" class="text-xs text-rose-600 font-bold">{{ stepErrors.payment }}</p>
+          </div>
+
+          <!-- Step 3: Confirmation -->
+          <div v-if="activeStep === 3 && !orderResult" class="card-premium p-6 md:p-8 space-y-6">
+            <h2 class="text-xl font-black text-primary tracking-tight border-b border-(--border-color) pb-4">Periksa Pesanan</h2>
+            <dl class="space-y-4 text-sm">
+              <div class="flex justify-between gap-4"><dt class="text-muted">Nama penerima</dt><dd class="font-bold text-primary text-right">{{ form.name }}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-muted">Nomor telepon</dt><dd class="font-bold text-primary text-right">{{ form.phone }}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-muted">Alamat</dt><dd class="font-bold text-primary text-right max-w-xs">{{ form.address }}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-muted">Jadwal</dt><dd class="font-bold text-primary text-right">{{ form.pickupDate }}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-muted">Pengiriman</dt><dd class="font-bold text-primary text-right">{{ selectedShipping?.name }}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-muted">Pembayaran</dt><dd class="font-bold text-primary text-right">{{ selectedPayment?.name }}</dd></div>
+            </dl>
+            <p class="text-xs text-muted leading-relaxed">Dengan melanjutkan, pesanan akan dibuka di WhatsApp untuk konfirmasi akhir bersama HappyBouquet.</p>
+          </div>
+
+          <div v-if="orderResult" class="card-premium p-8 md:p-10 text-center space-y-5">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <Icon name="ph:check-bold" class="w-8 h-8" />
+            </div>
+            <h2 class="text-2xl font-black text-primary">Pesanan Siap Dikonsultasikan</h2>
+            <p v-if="orderResult.orderNumber" class="text-sm text-secondary">
+              Nomor pesanan: <strong class="text-primary">{{ orderResult.orderNumber }}</strong>
+            </p>
+            <p v-else class="text-sm text-secondary">
+              Pesanan dibuka di WhatsApp, tetapi belum dapat disimpan ke sistem. Simpan ringkasan pesanan Anda sebelum menutup percakapan.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+              <NuxtLink v-if="orderResult.orderNumber" :to="`/tracking?order=${orderResult.orderNumber}`" class="btn-premium px-6 py-3.5">Lacak Pesanan</NuxtLink>
+              <NuxtLink to="/products" class="btn-premium-outline px-6 py-3.5">Lanjut Belanja</NuxtLink>
+            </div>
+          </div>
+
+          <div v-if="activeStep < 3 && !orderResult" class="flex items-center justify-between gap-3">
+            <button v-if="activeStep > 1" type="button" @click="previousStep" class="btn-premium-outline px-6 py-3.5">Kembali</button>
+            <span v-else />
+            <button type="button" @click="nextStep" class="btn-premium px-6 py-3.5">Lanjutkan</button>
+          </div>
+          <div v-if="activeStep === 3 && !orderResult" class="flex items-center justify-between gap-3">
+            <button type="button" @click="previousStep" class="btn-premium-outline px-6 py-3.5">Kembali</button>
           </div>
         </div>
 
         <!-- RIGHT COLUMN: Order Summary (5 cols) -->
-        <aside class="lg:col-span-5 xl:col-span-4 space-y-8 lg:sticky lg:top-28 reveal">
+        <aside v-if="!orderResult" class="lg:col-span-5 xl:col-span-4 space-y-8 lg:sticky lg:top-28 reveal">
           <div class="card-premium p-8 md:p-10 space-y-8">
             <h2 class="text-xl font-black text-primary tracking-tight border-b border-(--border-color) pb-4">Pesanan Anda</h2>
             
@@ -220,7 +286,8 @@
 
             <div class="pt-4">
               <button 
-                @click="placeOrder" 
+                v-if="activeStep === 3 && !orderResult"
+                @click="placeOrder"
                 :disabled="isSubmitting"
                 class="btn-premium w-full flex items-center justify-center gap-3 py-4.5 rounded-2xl shadow-xl shadow-rose-500/30 disabled:opacity-60 disabled:cursor-not-allowed"
               >
@@ -265,6 +332,14 @@ const form = ref({
 
 // State untuk proses submit
 const isSubmitting = ref(false)
+const activeStep = ref(1)
+const stepErrors = ref<Record<string, string>>({})
+const orderResult = ref<{ orderNumber: string } | null>(null)
+const checkoutSteps = [
+  { number: 1, label: 'Data Penerima' },
+  { number: 2, label: 'Pengiriman & Bayar' },
+  { number: 3, label: 'Konfirmasi' },
+]
 
 const selectedShipping = ref<any>(null)
 const selectedPayment = ref<any>(null)
@@ -288,10 +363,48 @@ const formatCurrency = (value: number) => {
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(value)
 }
 
+const validateStep = (step: number) => {
+  stepErrors.value = {}
+
+  if (step === 1) {
+    if (!form.value.name.trim()) stepErrors.value.name = 'Nama penerima wajib diisi.'
+    if (!/^(\+62|62|0)[0-9]{8,13}$/.test(form.value.phone.replace(/[\s-]/g, ''))) {
+      stepErrors.value.phone = 'Masukkan nomor telepon Indonesia yang valid.'
+    }
+    if (!form.value.address.trim()) stepErrors.value.address = 'Alamat lengkap wajib diisi.'
+    if (!form.value.pickupDate) {
+      stepErrors.value.pickupDate = 'Pilih jadwal pengiriman.'
+    } else if (form.value.pickupDate < minDate.value) {
+      stepErrors.value.pickupDate = 'Pesanan bunga paling cepat dijadwalkan besok.'
+    }
+    if (form.value.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.value.email)) {
+      stepErrors.value.email = 'Format email tidak valid.'
+    }
+  }
+
+  if (step === 2) {
+    if (!selectedShipping.value) stepErrors.value.shipping = 'Pilih metode pengiriman.'
+    if (!selectedPayment.value) stepErrors.value.payment = 'Pilih metode pembayaran.'
+  }
+
+  return Object.keys(stepErrors.value).length === 0
+}
+
+const nextStep = () => {
+  if (!validateStep(activeStep.value)) return
+  activeStep.value = Math.min(activeStep.value + 1, 3)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+const previousStep = () => {
+  stepErrors.value = {}
+  activeStep.value = Math.max(activeStep.value - 1, 1)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
 const placeOrder = async () => {
-  // Validasi sederhana
-  if (!form.value.email || !form.value.name || !form.value.phone || !form.value.address || !form.value.pickupDate) {
-    alert('Harap lengkapi semua informasi pengiriman dan kontak.')
+  if (!validateStep(1) || !validateStep(2)) {
+    activeStep.value = Object.keys(stepErrors.value).some((key) => ['name', 'phone', 'address', 'pickupDate', 'email'].includes(key)) ? 1 : 2
     return
   }
 
@@ -323,8 +436,7 @@ const placeOrder = async () => {
     })
     orderNumber = res?.data?.order_number || ''
   } catch {
-    // Gagal simpan ke API — checkout tetap lanjut via WA, tidak blokir pelanggan
-    // shortcut: order tidak tersimpan di DB jika API down, monitor via log API
+    // WhatsApp tetap dapat digunakan meskipun API sementara tidak tersimpan.
   }
 
   const lines = [
@@ -356,14 +468,9 @@ const placeOrder = async () => {
 
   window.open(waHref(lines.join('\n')), '_blank')
 
+  orderResult.value = { orderNumber }
   cart.clearCart()
   isSubmitting.value = false
-  // Arahkan ke tracking jika dapat nomor pesanan, jika tidak ke beranda
-  if (orderNumber) {
-    router.push(`/tracking?order=${orderNumber}`)
-  } else {
-    router.push('/')
-  }
 }
 
 // Minimal H+1 untuk pesanan bunga

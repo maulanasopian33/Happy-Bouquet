@@ -30,12 +30,17 @@
         <div 
           v-if="cart.isOpen" 
           class="fixed top-0 right-0 bottom-0 z-101 w-full max-w-lg bg-(--bg-main) shadow-2xl flex flex-col border-l border-(--border-color) transition-colors duration-500"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cart-title"
+          tabindex="-1"
+          ref="cartPanel"
         >
           <!-- ======= DRAWER HEADER ======= -->
           <div class="px-6 py-8 flex items-center justify-between bg-(--bg-card) border-b border-(--border-color) relative overflow-hidden">
             <Icon name="ph:shopping-cart-fill" class="absolute -bottom-4 -right-4 w-24 h-24 text-rose-500/5 rotate-12" />
             <div class="relative">
-              <h3 class="text-2xl font-black text-primary tracking-tight">Keranjang Belanja</h3>
+              <h3 id="cart-title" class="text-2xl font-black text-primary tracking-tight">Keranjang Belanja</h3>
               <p class="text-xs font-black text-rose-600 uppercase tracking-widest mt-1">
                 {{ cart.totalItems }} Item Terpilih
               </p>
@@ -43,6 +48,7 @@
             <button 
               @click="cart.showCart(false)"
               class="w-10 h-10 rounded-full flex items-center justify-center bg-(--bg-section) text-secondary hover:text-rose-600 hover:rotate-90 transition-all duration-500"
+              aria-label="Tutup keranjang"
             >
               <Icon name="ph:x-bold" class="w-5 h-5" />
             </button>
@@ -72,6 +78,7 @@
                         <button 
                           @click="cart.removeItem(item.cartItemId!)"
                           class="p-1 text-muted hover:text-rose-600 transition-colors"
+                          :aria-label="`Hapus ${item.name} dari keranjang`"
                         >
                           <Icon name="ph:trash-bold" class="w-4 h-4" />
                         </button>
@@ -96,6 +103,8 @@
                         <button 
                           @click="cart.decrease(item.cartItemId!)"
                           class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-rose-900 text-rose-600 transition-all"
+                          :disabled="item.quantity <= 1"
+                          :aria-label="`Kurangi jumlah ${item.name}`"
                         >
                           <Icon name="ph:minus-bold" class="w-3 h-3" />
                         </button>
@@ -103,6 +112,8 @@
                         <button 
                           @click="cart.increase(item.cartItemId!)"
                           class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-rose-900 text-rose-600 transition-all"
+                          :disabled="item.quantity >= (item.stock || 99)"
+                          :aria-label="`Tambah jumlah ${item.name}`"
                         >
                           <Icon name="ph:plus-bold" class="w-3 h-3" />
                         </button>
@@ -181,9 +192,10 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const cart = useCartStore()
+const cartPanel = ref<HTMLElement | null>(null)
 
 const formatCurrency = (value: number) => {
   if (typeof value !== 'number') return ''
@@ -197,6 +209,12 @@ const formatCurrency = (value: number) => {
 const handleKeydown = (e: KeyboardEvent) => {
   if (e.key === 'Escape' && cart.isOpen) cart.showCart(false)
 }
+
+watch(() => cart.isOpen, async (open) => {
+  if (!open) return
+  await nextTick()
+  cartPanel.value?.focus()
+})
 
 // Menutup modal dengan tombol Escape
 onMounted(() => {

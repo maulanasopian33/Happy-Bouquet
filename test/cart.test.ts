@@ -68,4 +68,19 @@ describe('useCartStore', () => {
     cart.addItem(productB)
     expect(cart.totalPrice).toBe(150_000 * 2 + 200_000)
   })
+
+  it('kuantitas tidak melebihi stok produk', () => {
+    const cart = useCartStore()
+    cart.addItem({ ...productA, quantity: 2, stock: 3 })
+    const id = cart.items[0].cartItemId!
+
+    cart.increase(id)
+    cart.increase(id)
+    cart.increase(id)
+
+    expect(cart.items[0].quantity).toBe(3)
+
+    cart.addItem({ ...productA, quantity: 5, stock: 3 })
+    expect(cart.items[0].quantity).toBe(3)
+  })
 })

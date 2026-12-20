@@ -8,6 +8,7 @@ export interface CartItem  {
   price: number
   image: string
   quantity: number
+  stock?: number
   variants?: Record<string, string>
   cartItemId?: string // Unique ID for cart item including variants
 }
@@ -43,7 +44,8 @@ export const useCartStore = defineStore('cart', () => {
     const exist = items.value.find((i) => i.cartItemId === cartItemId)
 
     if (exist) {
-      exist.quantity += product.quantity || 1
+      const maximum = Math.max(1, exist.stock || product.stock || 99)
+      exist.quantity = Math.min(exist.quantity + (product.quantity || 1), maximum)
     } else {
       items.value.push({
         ...product,
@@ -77,7 +79,10 @@ export const useCartStore = defineStore('cart', () => {
 
   const increase = (cartItemId: string) => {
     const item = items.value.find((i) => i.cartItemId === cartItemId)
-    if (item) item.quantity++
+    if (item) {
+      const maximum = Math.max(1, item.stock || 99)
+      item.quantity = Math.min(item.quantity + 1, maximum)
+    }
   }
 
   const decrease = (cartItemId: string) => {
