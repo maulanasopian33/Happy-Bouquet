@@ -6,11 +6,9 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: ["@/assets/css/main.css"],
   modules: ['@pinia/nuxt', "@nuxt/icon", '@nuxtjs/google-fonts', '@nuxt/image'],
-  // Font self-host (CR-0001 + BUG-0021): PJS untuk noir, Outfit+Playfair untuk sisanya
-  googlefonts: {
+  googleFonts: {
     families: {
-      'Plus Jakarta Sans': [300, 400, 500, 600, 700],
-      'Outfit': [300, 400, 500, 600, 700, 800],
+      'Plus Jakarta Sans': [400, 500, 600, 700, 800],
       'Playfair Display': { weights: [600, 700, 800], italics: [600] },
     },
     download: true,
@@ -25,7 +23,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'id' },
       meta: [
         { name: 'robots', content: 'index, follow' },
-        { name: 'theme-color', content: '#C9A227' },
+        { name: 'theme-color', content: '#181818' },
       ]
     }
   },
@@ -52,7 +50,7 @@ export default defineNuxtConfig({
     // Cache 1 jam; cukup fresh untuk e-commerce dengan update ringan.
     '/products': { swr: 3600 },
     '/products/**': { swr: 3600 },
-    '/category': { swr: 3600 },
+    '/category/**': { swr: 3600 },
 
     // Halaman statis — hampir tidak pernah berubah.
     // Cache 7 hari; ideal untuk konten legal & brand.
@@ -70,6 +68,8 @@ export default defineNuxtConfig({
     '/api/**': { cache: false },
     '/checkout/**': { cache: false },
     '/account/**': { cache: false },
+    '/checkout': { cache: false },
+    '/lacak-pesanan': { cache: false },
     '/tracking': { cache: false },
     '/maintenance': { cache: false },
 

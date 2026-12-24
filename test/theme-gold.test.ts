@@ -1,32 +1,26 @@
 import { describe, expect, it } from 'vitest'
-import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { readFileSync } from 'node:fs'
 
-describe('palet gold mewah storefront', () => {
-  const css = readFileSync(resolve(process.cwd(), 'assets/css/main.css'), 'utf8')
+const css = readFileSync('assets/css/main.css', 'utf8')
+const color = (token: string) => css.match(new RegExp('--hb-' + token + ':\\s*(#[a-f0-9]{6})', 'i'))?.[1]
+function luminance(hex: string) {
+  return [1, 3, 5].reduce((sum, i, index) => {
+    const x = parseInt(hex.slice(i, i + 2), 16) / 255
+    return sum + [0.2126, 0.7152, 0.0722][index] * (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)
+  }, 0)
+}
 
-  const sourceFiles = (directory: string): string[] =>
-    readdirSync(directory).flatMap((entry) => {
-      const path = resolve(directory, entry)
-      if (statSync(path).isDirectory()) {
-        if (['node_modules', '.nuxt', '.output', 'test'].includes(entry)) return []
-        return sourceFiles(path)
+describe('Obsidian, Lotus Gold dan Warm Ivory', () => {
+  it('mengunci warna identitas dan ukuran kontrol', () => {
+    expect(['obsidian', 'gold', 'gold-text', 'ivory'].map(color)).toEqual(['#181818','#d4af37','#85600e','#faf8f4'])
+    expect(css).toMatch(/--hb-tap-target:\s*48px/)
+  })
+  it('menjaga kontras teks pada permukaan terang dan gelap', () => {
+    for (const surface of ['#ffffff', color('ivory')!, color('linen')!]) {
+      for (const text of ['gold-text', 'ink', 'muted', 'subtle']) {
+        expect((luminance(surface) + .05) / (luminance(color(text)!) + .05)).toBeGreaterThanOrEqual(4.5)
       }
-      return /\.(vue|css|ts)$/.test(entry) ? [path] : []
-    })
-
-  it('menggunakan gold mewah sebagai primary, hover, dan dim', () => {
-    expect(css).toContain('--noir-gold: #C9A227')
-    expect(css).toContain('--noir-gold-hover: #DFC15A')
-    expect(css).toContain('--noir-gold-dim: #A88624')
-  })
-
-  it('tidak mempertahankan amber sebagai primary accent global', () => {
-    expect(css).not.toContain('--color-accent: #F59E0B')
-  })
-
-  it('tidak ada hex kuning/amber lama pada sumber storefront', () => {
-    const source = sourceFiles(process.cwd()).map((path) => readFileSync(path, 'utf8')).join('\n')
-    expect(source).not.toMatch(/#(?:d4af37|D4AF37|e9c349|E9C349|ffe088|FFE088|c5a059|C5A059|F59E0B|FCD34D|EAB308)/)
+    }
+    expect((luminance(color('gold')!) + .05) / (luminance(color('obsidian')!) + .05)).toBeGreaterThanOrEqual(4.5)
   })
 })
