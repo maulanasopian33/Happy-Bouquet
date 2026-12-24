@@ -9,6 +9,10 @@ export interface CartItem  {
   image: string
   quantity: number
   stock?: number
+  leadDays?: number
+  greeting?: string
+  date?: string
+  slot?: string
   variants?: Record<string, string>
   cartItemId?: string // Unique ID for cart item including variants
 }
@@ -37,24 +41,23 @@ export const useCartStore = defineStore('cart', () => {
     isOpen.value = open
   }
 
+  const quantityFor = (id: number) => items.value.reduce((qty, item) => qty + (item.id === id ? item.quantity : 0), 0)
+  const canIncrease = (item: CartItem) => quantityFor(item.id) < (item.stock ?? 99)
+
   const addItem = (product: CartItem) => {
-    // Buat ID unik berdasarkan produk dan variannya
-    const cartItemId = product.id + '-' + Object.values(product.variants || {}).join('-')
-
-    const exist = items.value.find((i) => i.cartItemId === cartItemId)
-
+    const left = (product.stock ?? 99) - quantityFor(product.id)
+    if (left <= 0) return
+    const quantity = Math.min(Math.max(1, product.quantity || 1), left)
+    const details = [product.variants || {}, product.greeting, product.date, product.slot]
+    const cartItemId = product.id + '-' + (Object.keys(product.variants || {}).length || product.greeting || product.date || product.slot ? JSON.stringify(details) : '')
+    const exist = items.value.find(i => i.cartItemId === cartItemId)
     if (exist) {
-      const maximum = Math.max(1, exist.stock || product.stock || 99)
-      exist.quantity = Math.min(exist.quantity + (product.quantity || 1), maximum)
+      exist.quantity += quantity
+      exist.stock = product.stock
+      exist.price = Number(product.price)
     } else {
-      items.value.push({
-        ...product,
-        price: Number(product.price), // Pastikan harga adalah angka
-        cartItemId: cartItemId,
-        quantity: product.quantity || 1
-      })
+      items.value.push({ ...product, price:Number(product.price), cartItemId, quantity })
     }
-
     showCart(true)
 
     // Telemetri E-Commerce: Catat event add_to_cart untuk funnel analisis (CR-0005)
@@ -65,7 +68,7 @@ export const useCartStore = defineStore('cart', () => {
           product_id: product.id,
           name: product.name,
           price: product.price,
-          quantity: product.quantity || 1,
+          quantity,
         })
       } catch {
         // Silent catch untuk test environment
@@ -79,10 +82,7 @@ export const useCartStore = defineStore('cart', () => {
 
   const increase = (cartItemId: string) => {
     const item = items.value.find((i) => i.cartItemId === cartItemId)
-    if (item) {
-      const maximum = Math.max(1, item.stock || 99)
-      item.quantity = Math.min(item.quantity + 1, maximum)
-    }
+    if (item && canIncrease(item)) item.quantity++
   }
 
   const decrease = (cartItemId: string) => {
@@ -102,6 +102,8 @@ export const useCartStore = defineStore('cart', () => {
     formattedTotalPrice,
     showCart,
     addItem,
+    quantityFor,
+    canIncrease,
     removeItem,
     increase,
     decrease,
