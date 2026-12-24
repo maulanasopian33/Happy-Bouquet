@@ -114,7 +114,6 @@
   .skeleton { background:linear-gradient(100deg,var(--hb-linen) 30%,white,var(--hb-linen) 70%) 0 0 / 240% 100%; animation:shimmer 1.6s infinite; border-radius:18px }
   .bottom-action { position:sticky; bottom:var(--nav-height); background:white; padding:12px; border:1px solid var(--hb-border); border-radius:18px; z-index:30; box-shadow:var(--hb-shadow-soft) }
   @media(min-width:640px) {
-    :root { --nav-height:0px }
     .wrap { width:min(1280px,calc(100% - 4rem)) }
     .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
   }
@@ -123,6 +122,7 @@
     .bottom-action { position:static; border:0; padding:0; box-shadow:none }
   }
 }
+@media(min-width:640px) { :root { --nav-height:0px } }
 @keyframes shimmer { to { background-position:-240% 0 } }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important }

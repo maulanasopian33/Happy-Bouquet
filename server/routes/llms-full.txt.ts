@@ -19,14 +19,14 @@ export default defineEventHandler(async (event) => {
         const slug = p.slug || (p.name ? p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') : `product-${p.id}`)
         const priceNum = Number(p.price) || 0
         const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(priceNum)
-        const typeText = Number(p.stock) <= 0 ? 'Stok habis' : p.type === 'preorder' ? `Preorder (${p.preorder_duration || p.preorderDuration || 2} hari pengerjaan handmade)` : 'Ready Stock / Siap Kirim'
-        const category = typeof p.category === 'object' && p.category !== null ? (p.category.NAME || p.category.name) : (p.category || 'Buket Pita Satin')
+        const typeText = Number(p.stock) <= 0 ? 'Stok habis' : p.type === 'preorder' ? `Preorder (${p.preorder_duration || p.preorderDuration || 1} hari pengerjaan handmade)` : 'Ready Stock / Siap Kirim'
+        const category = typeof p.category === 'object' && p.category !== null ? (p.category.NAME || p.category.name) : (p.category || 'Koleksi')
 
         return `### [${p.name}](${siteUrl}/products/${slug})
 - **Harga**: ${formattedPrice}
 - **Kategori**: ${category}
 - **Ketersediaan**: ${typeText}
-- **Deskripsi**: ${p.description || p.name}
+- **Deskripsi**: ${/^(sadasd|test)$/i.test(p.description?.trim()) ? p.name : p.description || p.name}
 `
       }).join('\n')
     } else {

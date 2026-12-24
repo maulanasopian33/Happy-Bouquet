@@ -20,8 +20,6 @@ export interface PaymentMethodConfig {
 
 export interface BankAccount {
   bank_name: string
-  account_number: string
-  account_holder: string
   is_active?: boolean
 }
 
@@ -117,9 +115,17 @@ function list<T>(value: unknown): T[] {
   return Array.isArray(parsed) ? parsed.filter(x => x && typeof x === 'object') : []
 }
 
+// Hanya nama kanal yang diperlukan untuk konfirmasi manual.
+function storefrontSettings(response: {data:StoreSettings}) {
+  const store = response.data || {} as StoreSettings
+  const banks = list<BankAccount>(store.store_bank_accounts)
+    .map(({bank_name,is_active}) => ({bank_name,is_active}))
+  return { data:{...store, store_bank_accounts:banks} }
+}
+
 export const useStoreSettings = () => {
   const config = useRuntimeConfig()
-  const { data, error, refresh } = useFetch<{data: StoreSettings}>(config.public.apiUrl + '/settings', { key:'store-settings' })
+  const { data, error, refresh } = useFetch(config.public.apiUrl + '/settings', { key:'store-settings', transform: storefrontSettings })
   const settings = computed(() => {
     const raw = data.value?.data
     const valid = Object.fromEntries(Object.entries(raw || {}).filter(([,v]) => v != null && v !== ''))

@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { setActivePinia, createPinia } from 'pinia'
+import { setActivePinia, createPinia, shouldHydrate } from 'pinia'
 import { useCartStore } from '../stores/cart'
+import { useWishlistStore } from '../stores/wishlist'
+import { toRaw } from 'vue'
 
 const productA = { id: 1, name: 'Buket Mawar', price: 150_000, image: 'a.jpg' }
 const productB = { id: 2, name: 'Buket Tulip', price: 200_000, image: 'b.jpg' }
@@ -60,6 +62,11 @@ describe('useCartStore', () => {
     expect(cart.items).toHaveLength(0)
     expect(cart.totalItems).toBe(0)
     expect(cart.totalPrice).toBe(0)
+  })
+
+  it('melindungi isi perangkat dari status kosong server', () => {
+    expect(shouldHydrate(toRaw(useCartStore()).items)).toBe(false)
+    expect(shouldHydrate(toRaw(useWishlistStore()).items)).toBe(false)
   })
 
   it('menghormati stok nol dan membatasi stok lintas varian', () => {
