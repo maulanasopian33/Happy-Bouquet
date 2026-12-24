@@ -9,6 +9,7 @@ const query = (key:string) => String(route.query[key] || '')
 const search = ref(query('q'))
 const minimum = ref(query('min'))
 const maximum = ref(query('max'))
+const availability = ref(query('stock'))
 const selected = computed(() => query('cat'))
 const sort = computed(() => query('sort'))
 const page = computed(() => Math.max(1,Math.floor(Number(query('page'))) || 1))
@@ -16,6 +17,8 @@ const categories = computed(() => [...new Set((data.value || []).filter(p => p.s
 const results = computed(() => {
   const items = (data.value || []).filter(p =>
     (!selected.value || selected.value==='all' || normalized(p.category || '') === normalized(selected.value)) &&
+    (query('stock')!=='ready' || (p.stock>0 && p.type!=='preorder')) &&
+    (query('stock')!=='preorder' || (p.stock>0 && p.type==='preorder')) &&
     normalized([p.name,p.category,p.description].join(' ')).includes(normalized(query('q'))) &&
     (!query('min') || p.price >= Number(query('min'))) && (!query('max') || p.price <= Number(query('max'))))
   if (sort.value==='asc') items.sort((a,b) => a.price-b.price)
@@ -24,6 +27,7 @@ const results = computed(() => {
   return items
 })
 watch(() => route.query, () => {
+  availability.value=query('stock')
   search.value=query('q')
   minimum.value=query('min')
   maximum.value=query('max')
@@ -32,7 +36,7 @@ function update(values: Record<string,string|undefined>) {
   router.push({query:{...route.query,page:undefined,...values}})
 }
 function submit() {
-  update({q:search.value.trim() || undefined,min:minimum.value!=='' ? String(minimum.value) : undefined,max:maximum.value!=='' ? String(maximum.value) : undefined})
+  update({stock:availability.value || undefined,q:search.value.trim() || undefined,min:minimum.value!=='' ? String(minimum.value) : undefined,max:maximum.value!=='' ? String(maximum.value) : undefined})
   if (search.value.trim()) trackAction('search', { query:search.value.trim() })
 }
 </script>
@@ -46,15 +50,16 @@ function submit() {
     </div>
     <form class="my-5 grid sm:grid-cols-[1fr_auto] gap-3" @submit.prevent="submit">
       <div class="flex gap-2">
-        <input v-model="search" type="search" class="input" placeholder="Cari nama atau jenis buket" aria-label="Cari produk" @search="submit"/>
+        <input v-model="search" type="search" class="input" placeholder="Cari buket atau hadiah" aria-label="Cari produk" @search="submit"/>
         <button class="btn shrink-0"><Icon name="ph:magnifying-glass-bold"/>Cari</button>
       </div>
       <select class="input sm:max-w-60" aria-label="Urutkan produk" :value="sort" @change="update({sort:($event.target as HTMLSelectElement).value || undefined})">
         <option value="">Urutan katalog</option><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option>
       </select>
       <details class="sm:col-span-2">
-        <summary class="font-semibold content-center text-sm text-bronze">Filter harga {{ query('min') || query('max') ? '• aktif' : '' }}</summary>
-        <div class="grid gap-3 sm:grid-cols-[1fr_1fr_auto] items-end">
+        <summary class="font-semibold content-center text-sm text-bronze">Harga dan ketersediaan {{ query('stock') || query('min') || query('max') ? '• aktif' : '' }}</summary>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] items-end">
+          <label class="field">Ketersediaan<select v-model="availability" class="input"><option value="">Semua produk</option><option value="ready">Stok tersedia</option><option value="preorder">Pre-order</option></select></label>
           <label class="field">Harga minimum<input v-model="minimum" class="input" inputmode="numeric" type="number" min="0"/></label>
           <label class="field">Harga maksimum<input v-model="maximum" class="input" inputmode="numeric" type="number" :min="minimum || 0"/></label>
           <button class="btn btn-outline">Terapkan</button>

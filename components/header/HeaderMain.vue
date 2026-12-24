@@ -2,6 +2,7 @@
 const cart = useCartStore()
 const route = useRoute()
 const open = ref(false)
+const menuOpen = ref(false)
 const query = ref('')
 const links = [
   ['/', 'Beranda'], ['/products', 'Katalog'], ['/tracking', 'Lacak Pesanan'], ['/faq', 'Bantuan & FAQ']
@@ -14,7 +15,7 @@ function search() {
   open.value = false
   navigateTo({ path:'/products', query:{ q:query.value.trim() } })
 }
-watch(() => route.fullPath, () => { open.value = false })
+watch(() => route.fullPath, () => { open.value = false; menuOpen.value = false })
 </script>
 <template>
   <header class="site-header">
@@ -29,6 +30,7 @@ watch(() => route.fullPath, () => { open.value = false })
         <NuxtLink v-for="[href,label] in links" :key="href" :to="href" class="nav-item" :class="{chosen:active(href)}">{{ label }}</NuxtLink>
       </nav>
       <div class="flex items-center">
+        <button class="icon-btn hidden sm:flex lg:hidden" aria-label="Menu navigasi" @click="menuOpen=true"><Icon name="ph:list-bold"/></button>
         <button aria-label="Cari produk" class="icon-btn" @click="query = String(route.query.q || ''); open = true"><Icon name="ph:magnifying-glass-bold"/></button>
         <NuxtLink to="/wishlist" aria-label="Favorit" class="icon-btn"><Icon name="ph:heart"/></NuxtLink>
         <NuxtLink to="/account" aria-label="Akun" class="icon-btn hidden sm:flex"><Icon name="ph:user"/></NuxtLink>
@@ -38,6 +40,11 @@ watch(() => route.fullPath, () => { open.value = false })
         </button>
       </div>
     </div>
+    <StoreDialog v-if="menuOpen" title="Menu" @close="menuOpen=false">
+      <nav class="flow">
+        <NuxtLink v-for="[href,label] in links" :key="href" :to="href" class="nav-item" :class="{chosen:active(href)}" @click="menuOpen=false">{{ label }}</NuxtLink>
+      </nav>
+    </StoreDialog>
     <StoreDialog v-if="open" title="Cari buket dan hadiah" @close="open=false">
       <form class="flow" @submit.prevent="search">
         <input v-model="query" autofocus class="input" aria-label="Nama atau jenis buket" placeholder="Nama atau jenis buket" type="search"/>

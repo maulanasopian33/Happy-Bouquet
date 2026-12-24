@@ -15,10 +15,11 @@ const sending = ref(false)
 const result = ref<{number:string, url:string, total:number}>()
 const notice = ref('')
 const errors = ref<Record<string,string>>({})
-const minDate = computed(() => earliestDate(Math.max(1,...cart.items.map(item => {
+const leadDays = computed(() => Math.max(1,...cart.items.map(item => {
   const p = products.value?.find(p => p.id===item.id)
   return p?.type==='preorder' ? Number(p.preorderDuration) || 1 : item.leadDays || 1
-}))))
+})))
+const minDate = computed(() => earliestDate(leadDays.value))
 const initial = cart.items.find(i => i.date || i.slot)
 const form = reactive({ name:'', phone:'', address:'', date:initial?.date || '', slot:initial?.slot || '' })
 const courier = ref<number>()
@@ -45,7 +46,8 @@ function validate() {
   if (form.name.trim().length<2) issues.name='Masukkan nama minimal dua karakter.'
   if (!validPhone(form.phone)) issues.phone='Masukkan nomor WhatsApp Indonesia yang valid.'
   if (web.value && !form.address.trim()) issues.address='Masukkan alamat lengkap untuk pengiriman.'
-  if (web.value && (!form.date || form.date<minDate.value)) issues.date='Pilih tanggal mulai ' + minDate.value + '.'
+  const earliest = earliestDate(leadDays.value)
+  if (web.value && (!form.date || form.date<earliest)) issues.date='Pilih tanggal mulai ' + earliest + '.'
   if (web.value && !form.slot) issues.slot='Pilih waktu pengiriman.'
   errors.value=issues
   if (Object.keys(issues).length) {
@@ -78,7 +80,8 @@ async function submit() {
     if (problem) { notice.value=problem; return }
     const payload = orderPayload(cart.items,{
       ...form, channel:channel.value, shipping:shipping.value, payment:payment.value,
-      address:web.value ? form.address : '', date:web.value ? form.date : '', slot:web.value ? form.slot : '', bank:web.value ? bank.value : ''
+      address:web.value ? form.address : '', date:web.value || form.date>=earliestDate(leadDays.value) ? form.date : '',
+      bank:web.value ? bank.value : ''
     })
     if (payload.notes.length>1000) {
       notice.value='Rincian pesanan melebihi 1.000 karakter. Persingkat pesan kartu atau pisahkan pesanan.'
@@ -153,7 +156,9 @@ async function submit() {
             </template>
             <div v-else class="notice flow">
               <strong>Pratinjau pesan</strong><p>Halo HappyBouquet, saya ingin mengonfirmasi pesanan berikut.</p>
-              <p v-for="(line,i) in lines" :key="i">{{ line }}</p><p>Subtotal {{ money(total) }}</p>
+              <p v-for="(line,i) in lines" :key="i">{{ line }}</p><p v-if="form.date && form.date>=minDate">Jadwal {{ form.date }} {{ form.slot }}</p>
+              <p v-else>Jadwal mulai {{ minDate }} {{ form.slot }}</p>
+              <p>Subtotal {{ money(total) }}</p>
             </div>
           </template>
           <template v-if="web && step===2">
@@ -173,6 +178,7 @@ async function submit() {
             <button type="button" class="link" @click="reloadSettings()">Coba lagi</button> atau pilih Pesan via WA.
           </div>
           <div v-if="notice" role="alert" class="error-text">{{ notice }} <a class="link" :href="waHref('Halo, saya butuh bantuan checkout.')" target="_blank" rel="noopener">Hubungi admin</a></div>
+          <p v-if="web && step===3" class="between lg:hidden">Estimasi total <strong class="price">{{ money(total) }}</strong></p>
           <div class="row">
             <button v-if="step>1" type="button" class="btn btn-outline" @click="step--;notice=''">Kembali</button>
             <button class="btn grow" :class="{'btn-wa':!web}" :disabled="sending || (step>1 && webBlocked)">
