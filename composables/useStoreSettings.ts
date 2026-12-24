@@ -99,182 +99,60 @@ export interface StoreSettings {
   page_privacy_content?: string
 }
 
-export const DEFAULT_SHIPPING_OPTIONS: ShippingOption[] = [
-  { id: 1, name: 'Pengiriman Standar', description: 'Estimasi tiba dalam 3-5 hari kerja.', cost: 15000, is_active: true, eta: '3-5 hari' },
-  { id: 2, name: 'Pengiriman Express', description: 'Priority shipping, tiba dalam 1-2 hari.', cost: 30000, is_active: true, eta: '1-2 hari' },
-]
-
-export const DEFAULT_PAYMENT_METHODS: PaymentMethodConfig[] = [
-  { id: 'full_payment', name: 'Lunas Sekarang', rate: 1.0, is_active: true, hint: 'Pembayaran penuh instan' },
-  { id: 'dp_70', name: 'Angsuran DP 70%', rate: 0.7, is_active: true, hint: 'Cicil Sekarang, Lunas Kemudian' },
-  { id: 'dp_50', name: 'Angsuran DP 50%', rate: 0.5, is_active: true, hint: 'Cicil Sekarang, Lunas Kemudian' },
-  { id: 'cod', name: 'Bayar Di Tempat (COD)', rate: 0, is_active: true, hint: 'Bayar saat buket diterima' },
-]
-
-export const DEFAULT_BANK_ACCOUNTS: BankAccount[] = [
-  { bank_name: 'BCA', account_number: '8831234567', account_holder: 'PT Happy Bouquet Indonesia', is_active: true },
-  { bank_name: 'Mandiri', account_number: '1370012345678', account_holder: 'PT Happy Bouquet Indonesia', is_active: true },
-  { bank_name: 'QRIS', account_number: 'QRIS All Payment', account_holder: 'HappyBouquet Atelier', is_active: true },
-]
-
-export const DEFAULT_TRUST_STATS: TrustStat[] = [
-  { value: '500+', label: 'Pelanggan Puas', icon: 'ph:flowers-bold' },
-  { value: '4.9★', label: 'Rating Rata-rata', icon: 'ph:star-fill' },
-  { value: '2h', label: 'Estimasi Kirim', icon: 'ph:clock-fill' },
-]
-
-export const DEFAULT_TRUST_BADGES: TrustBadge[] = [
-  { icon: 'ph:flower-bold', title: '100% Bunga Segar Pilihan', text: 'Dipilih & dirancang ulang tiap hari.' },
-  { icon: 'ph:bolt-bold', title: 'Kirim Hari Ini (Same Day)', text: 'Order sebelum 14:00 WIB, garansi sampai hari ini.' },
-  { icon: 'ph:envelope-bold', title: 'Gratis Kartu Ucapan', text: 'Kartu custom tanpa biaya tambahan.' },
-  { icon: 'ph:shield-check-bold', title: 'Garansi 100% Ganti Baru', text: 'Bunga layu saat diterima? Kami ganti baru.' },
-]
-
-export const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
-  { text: 'Buket mawarnya luar biasa segar dan harum tahan sampai 6 hari di vas! Kartu wax seal-nya premium banget, istri saya sampai terharu.', name: 'Raka Aditya', location: 'Kebayoran Baru, Jakarta Selatan', initials: 'RA', tag: 'Anniversary ke-5' },
-  { text: 'Pesan jam 10 pagi minta dikirim jam 13.00 ke Balairung UI, beneran sampai tepat waktu dengan bunga yang mekar sempurna. Kurir sangat sopan!', name: 'Siti Nurhaliza', location: 'Depok, Jawa Barat', initials: 'SN', tag: 'Wisuda Adik' },
-  { text: 'Florist-nya ramah diajak konsultasi via WhatsApp. Warnanya disesuaikan sama dress wisuda pacar saya. Hasilnya artistik, bukan bunga pasaran.', name: 'Dedi Setiawan', location: 'Bandung Wetan, Bandung', initials: 'DS', tag: 'Custom Gift Box' },
-]
-
-export const DEFAULT_FAQS: FaqItem[] = [
-  { q: 'Bagaimana cara merawat bunga agar tetap segar?', a: 'Potong batang miring 45 derajat setiap 2 hari, gunakan air bersih sejuk, dan hindari sinar matahari langsung atau hembusan AC secara konstan. Kami sertakan satu sachet nutrisi bunga gratis di setiap kemasan.' },
-  { q: 'Apakah bisa meminta waktu pengiriman spesifik?', a: 'Bisa. Sampaikan slot waktu yang diinginkan saat pemesanan, atau hubungi Concierge WhatsApp kami untuk pengiriman di waktu menit-presisi pada event mendesak.' },
-  { q: 'Bagaimana prosedur klaim garansi jika bunga layu saat diterima?', a: 'Kirimkan foto buket saat pertama tiba melalui WhatsApp dalam 3 jam setelah paket diterima. Tim kami akan merangkai buket pengganti dan mengirimkannya tanpa biaya.' },
-  { q: 'Metode pembayaran apa saja yang didukung?', a: 'Kami menerima Transfer Bank (BCA, Mandiri), QRIS (GoPay, OVO, Dana, ShopeePay), serta COD (Bayar di Tempat) untuk area tertentu.' },
-]
-
-export const DEFAULT_BRAND_STORY: BrandStory = {
-  title: 'Lebih dari Sekadar Buket Bunga.',
-  subtitle: 'Seni di Balik Setiap Kelopak',
-  story_p1: 'Didirikan pada tahun 2020 di jantung kota Jakarta, HappyBouquet lahir dari keinginan untuk mengubah cara kita merayakan momen penting. Kami percaya bahwa setiap bunga memiliki bahasa unik, dan tugas kami adalah merangkainya menjadi sebuah puisi visual yang tak terlupakan.',
-  story_p2: 'Kami bekerja sama langsung dengan kebun bunga lokal dan internasional terbaik untuk memastikan hanya bunga peraih penghargaan yang sampai di depan pintu Anda.',
-  years_experience: '4+'
-}
-
-export const DEFAULT_BRAND_VALUES: BrandValue[] = [
-  { title: 'Kesegaran Mutlak', icon: 'ph:leaf-fill', desc: 'Hanya bunga segar dari kebun terbaik yang kami pilih untuk setiap pesanan Anda.' },
-  { title: 'Desain Artisanal', icon: 'ph:paint-brush-broad-fill', desc: 'Rangkaian kami bukan hasil masal, melainkan kurasi seni dari para florist ahli.' },
-  { title: 'Tepat di Hati', icon: 'ph:heart-fill', desc: 'Setiap pengiriman adalah misi untuk menyampaikan emosi dan senyuman.' },
-]
-
-export const STORE_SETTINGS_FALLBACK: StoreSettings = {
+const fallback: StoreSettings = {
   brand_name: 'HappyBouquet',
-  whatsapp_number: '6281234567890',
-  email: 'hello@happybouquet.id',
-  address: 'Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan 12190',
+  whatsapp_number: '6285150573089',
+  email: 'sales@happybouquet.web.id',
+  address: 'Kp Cibeber 4, Cibeber II, Kec. Leuwiliang, Kabupaten Bogor, Jawa Barat 16640',
   hours: 'Buka Setiap Hari: 08:00 - 21:00 WIB',
-  instagram_url: 'https://instagram.com/happybouquet.id',
-  tiktok_url: 'https://tiktok.com/@happybouquet.id',
-  shopee_url: '',
-  tiktok_shop_url: '',
-  // Default Fallback SEO
-  seo_meta_title: 'HappyBouquet — Toko Buket Bunga Mewah & Rangkaian Segar Jakarta',
-  seo_meta_description: 'Toko bunga artisan Jakarta. Spesialis buket mawar Ekuador, bloom box velvet, buket wisuda & pesanan custom. Kirim hari ini (Same Day) bergaransi bunga tiba segar.',
-  seo_meta_keywords: 'buket bunga jakarta, toko bunga jakarta selatan, florist jakarta, buket mawar ekuador, buket wisuda same day, bloom box velvet, wedding bouquet, hampers bunga',
-  seo_canonical_url: 'https://happybouquet.web.id',
-  seo_og_image: 'https://happybouquet.web.id/default.png',
-  seo_google_verification: '',
-  seo_bing_verification: '',
-  seo_robots_directive: 'index, follow',
-  seo_llms_summary: 'HappyBouquet adalah florist artisan buket bunga segar mewah di Jakarta dengan pengiriman Same Day dan garansi 100% bunga segar tiba selamat.',
-  // Fallbacks Dynamic Content (JSON stringified)
-  shipping_options: JSON.stringify(DEFAULT_SHIPPING_OPTIONS),
-  payment_methods_config: JSON.stringify(DEFAULT_PAYMENT_METHODS),
-  store_bank_accounts: JSON.stringify(DEFAULT_BANK_ACCOUNTS),
-  home_trust_stats: JSON.stringify(DEFAULT_TRUST_STATS),
-  home_trust_badges: JSON.stringify(DEFAULT_TRUST_BADGES),
-  home_testimonials: JSON.stringify(DEFAULT_TESTIMONIALS),
-  store_faqs: JSON.stringify(DEFAULT_FAQS),
-  about_brand_story: JSON.stringify(DEFAULT_BRAND_STORY),
-  about_values: JSON.stringify(DEFAULT_BRAND_VALUES),
+  instagram_url: 'https://www.instagram.com/happybouquet_24/',
+  tiktok_url: 'https://www.tiktok.com/@happybouquet_24',
+  shopee_url: '', tiktok_shop_url: ''
 }
 
-export const formatWaDisplay = (n: string): string => {
-  const m = n.match(/^(\d{2})(\d{3})(\d{3})(\d+)$/)
-  return m ? `+${m[1]} ${m[2]}-${m[3]}-${m[4]}` : `+${n}`
-}
+export const formatWaDisplay = (n: string) => n.replace(/^(\d{2})(\d{3})(\d{4})(\d+)$/, '+$1 $2-$3-$4')
 
-function safeParse<T>(val: any, fallback: T): T {
-  if (!val) return fallback
-  if (typeof val === 'object') return val
-  try {
-    const parsed = JSON.parse(val)
-    return parsed && typeof parsed === 'object' ? parsed : fallback
-  } catch {
-    return fallback
-  }
+function list<T>(value: unknown): T[] {
+  const parsed = safeJsonParse(value)
+  return Array.isArray(parsed) ? parsed.filter(x => x && typeof x === 'object') : []
 }
 
 export const useStoreSettings = () => {
   const config = useRuntimeConfig()
-
-  const { data } = useAsyncData<StoreSettings>('store-settings', async () => {
-    try {
-      const res: any = await $fetch(`${config.public.apiUrl}/settings`)
-      return { ...STORE_SETTINGS_FALLBACK, ...(res?.data || {}) }
-    } catch {
-      return { ...STORE_SETTINGS_FALLBACK }
-    }
+  const { data, error, refresh } = useFetch<{data: StoreSettings}>(config.public.apiUrl + '/settings', { key:'store-settings' })
+  const settings = computed(() => {
+    const raw = data.value?.data
+    const valid = Object.fromEntries(Object.entries(raw || {}).filter(([,v]) => v != null && v !== ''))
+    const s = { ...fallback, ...valid } as StoreSettings
+    if (!/leuwiliang/i.test(s.address)) s.address = fallback.address
+    s.whatsapp_number = s.whatsapp_number.replace(/\D/g, '').replace(/^0/, '62') || fallback.whatsapp_number
+    return s
   })
-
-  const settings = computed(() => data.value ?? STORE_SETTINGS_FALLBACK)
-
-  const waHref = (text?: string) => {
-    const base = `https://wa.me/${settings.value.whatsapp_number}`
-    return text ? `${base}?text=${encodeURIComponent(text)}` : base
-  }
-
-  // Parsed Dynamic Data
-  const shippingOptions = computed<ShippingOption[]>(() => {
-    const list = safeParse<ShippingOption[]>(settings.value.shipping_options, DEFAULT_SHIPPING_OPTIONS)
-    return Array.isArray(list) ? list.filter(s => s.is_active !== false) : DEFAULT_SHIPPING_OPTIONS
+  const waHref = (text?: string) => 'https://wa.me/' + settings.value.whatsapp_number + (text ? '?text=' + encodeURIComponent(text) : '')
+  const shippingOptions = computed(() => list<ShippingOption>(settings.value.shipping_options)
+    .filter(s => s.is_active !== false && s.name && s.cost != null && Number(s.cost) >= 0)
+    .map(s => ({ ...s, cost:Number(s.cost) })))
+  const paymentMethods = computed(() => {
+    const raw = settings.value.payment_methods_config
+    if (!raw) return [{ id:'full_payment', name:'Pembayaran penuh', rate:1 }]
+    return list<PaymentMethodConfig>(raw)
+      .filter(p => p.is_active !== false && p.id && p.name && p.rate > 0 && p.rate <= 1)
+      .map(p => ({ ...p, rate:Number(p.rate) }))
   })
-
-  const paymentMethods = computed<PaymentMethodConfig[]>(() => {
-    const list = safeParse<PaymentMethodConfig[]>(settings.value.payment_methods_config, DEFAULT_PAYMENT_METHODS)
-    return Array.isArray(list) ? list.filter(p => p.is_active !== false) : DEFAULT_PAYMENT_METHODS
+  const bankAccounts = computed(() => list<BankAccount>(settings.value.store_bank_accounts)
+    .filter(b => b.is_active !== false && b.bank_name).map(b => b.bank_name))
+  const faqs = computed(() => {
+    const items = list<FaqItem>(settings.value.store_faqs).filter(f => f.q && f.a && !/same day|kirim hari ini/i.test(f.a))
+    return [
+      { q:'Kapan pesanan saya bisa dikirim?', a:'Pilih jadwal mulai besok. Untuk produk pre-order, waktu persiapan mengikuti keterangan produk. Admin akan mengonfirmasi slot melalui WhatsApp.' },
+      { q:'Apakah saya boleh menambahkan kartu ucapan?', a:'Ya. Tulis pesan di halaman produk. Kartu ucapan dan segel emas sudah termasuk dalam pesanan.' },
+      ...items
+    ]
   })
-
-  const bankAccounts = computed<BankAccount[]>(() => {
-    const list = safeParse<BankAccount[]>(settings.value.store_bank_accounts, DEFAULT_BANK_ACCOUNTS)
-    return Array.isArray(list) ? list.filter(b => b.is_active !== false) : DEFAULT_BANK_ACCOUNTS
+  const brandStory = computed<BrandStory | null>(() => {
+    const story = safeJsonParse(settings.value.about_brand_story)
+    return story?.story_p1 && !/jakarta/i.test(JSON.stringify(story)) ? story : null
   })
-
-  const trustStats = computed<TrustStat[]>(() =>
-    safeParse<TrustStat[]>(settings.value.home_trust_stats, DEFAULT_TRUST_STATS)
-  )
-
-  const trustBadges = computed<TrustBadge[]>(() =>
-    safeParse<TrustBadge[]>(settings.value.home_trust_badges, DEFAULT_TRUST_BADGES)
-  )
-
-  const testimonials = computed<TestimonialItem[]>(() =>
-    safeParse<TestimonialItem[]>(settings.value.home_testimonials, DEFAULT_TESTIMONIALS)
-  )
-
-  const faqs = computed<FaqItem[]>(() =>
-    safeParse<FaqItem[]>(settings.value.store_faqs, DEFAULT_FAQS)
-  )
-
-  const brandStory = computed<BrandStory>(() =>
-    safeParse<BrandStory>(settings.value.about_brand_story, DEFAULT_BRAND_STORY)
-  )
-
-  const brandValues = computed<BrandValue[]>(() =>
-    safeParse<BrandValue[]>(settings.value.about_values, DEFAULT_BRAND_VALUES)
-  )
-
-  return {
-    settings,
-    waHref,
-    shippingOptions,
-    paymentMethods,
-    bankAccounts,
-    trustStats,
-    trustBadges,
-    testimonials,
-    faqs,
-    brandStory,
-    brandValues,
-  }
+  const brandValues = computed(() => list<BrandValue>(settings.value.about_values))
+  return { settings, waHref, shippingOptions, paymentMethods, bankAccounts, faqs, brandStory, brandValues, error, refresh }
 }

@@ -1,55 +1,54 @@
-<template>
-  <section id="home" class="hero-gradient py-16 px-4">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
-                        Bouquet Indah untuk<br/>
-                        <span class="text-pink-600">Momen Istimewa</span>
-                    </h1>
-                    <p class="text-lg text-gray-600">
-                        Rangkaian bunga segar pilihan terbaik untuk mengekspresikan perasaan Anda. Dibuat dengan penuh cinta dan perhatian detail.
-                    </p>
-                    <div class="flex flex-wrap gap-4">
-                        <button class="bg-pink-600 text-white px-8 py-3 rounded-full hover:bg-pink-700 transition shadow-lg hover:shadow-xl">
-                            Shop Now
-                        </button>
-                        <button class="border-2 border-pink-600 text-pink-600 px-8 py-3 rounded-full hover:bg-pink-50 transition">
-                            Custom Order
-                        </button>
-                    </div>
-                    <div class="flex items-center space-x-8 pt-4">
-                        <div>
-                            <p class="text-3xl font-bold text-gray-900">500+</p>
-                            <p class="text-gray-600">Happy Customers</p>
-                        </div>
-                        <div>
-                            <p class="text-3xl font-bold text-gray-900">100+</p>
-                            <p class="text-gray-600">Bouquet Designs</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="relative">
-                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
-                        <NuxtImg src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=600&h=700&fit=crop" alt="Bouquet" class="w-full h-[500px] object-cover" width="600" height="700" @error="onImgError">
-                        <div class="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
-                            <p class="text-sm text-gray-600">⭐ 4.9/5 Rating</p>
-                            <p class="text-lg font-semibold text-gray-900">Premium Quality</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</template>
-
-<script lang="ts" setup>
-const onImgError = (e: Event) => {
-  const t = e.target as HTMLImageElement | null
-  if (t?.src && !t.src.endsWith('/default.png')) t.src = '/default.png'
-}
+<script setup lang="ts">
+const apiUrl = useRuntimeConfig().public.apiUrl
+const { data } = useFetch<{data: {imageUrl:string, title:string, order:number, link:string}[]}>(apiUrl + '/banners')
+const { waHref } = useStoreSettings()
+const { trackChannelOutbound } = useAnalytics()
+const failed = ref(false)
+const banner = computed(() => failed.value ? undefined : data.value?.data?.filter(b => b.imageUrl).sort((a,b) => a.order-b.order)[0])
+const destination = computed(() => /^\/(?!\/)/.test(banner.value?.link || '') ? banner.value!.link : '/products')
 </script>
-
-<style>
-
+<template>
+  <section class="hero">
+    <div class="relative z-10">
+      <div class="overline"><Icon name="ph:flower-lotus" class="text-xl"/> HappyBouquet • Leuwiliang</div>
+      <h1 class="display mt-4 mb-5">Hadiah istimewa untuk <em>setiap momen</em> berharga</h1>
+      <p class="max-w-[47ch]">Dari buket bunga dan uang hingga hampers, pilih hadiah untuk wisuda, ulang tahun, atau orang tersayang.</p>
+      <div class="row mt-7">
+        <NuxtLink to="/products" class="btn btn-gold">Lihat koleksi <Icon name="ph:arrow-right-bold"/></NuxtLink>
+        <a class="btn chat" :href="waHref('Halo HappyBouquet, saya ingin memesan buket.')" target="_blank" rel="noopener" @click="trackChannelOutbound('WhatsApp')">
+          <Icon name="ph:whatsapp-logo"/>Pesan via WA
+        </a>
+      </div>
+    </div>
+    <div class="visual">
+      <span class="ornament" aria-hidden="true"></span>
+      <NuxtLink :to="destination" class="relative block">
+        <img :src="banner ? resolveImageUrl(banner.imageUrl,apiUrl) : '/buket-pilihan.png'"
+          :alt="banner?.title || 'Koleksi buket warna pastel dengan pita satin'" width="360" height="450" fetchpriority="high" @error="failed=true"/>
+      </NuxtLink>
+    </div>
+  </section>
+</template>
+<style scoped>
+.hero { background:linear-gradient(125deg,#181818,#26241f 62%,#332a14); color:var(--hb-ivory); border-radius:24px; padding:32px clamp(24px,5vw,72px); display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center; position:relative; overflow:hidden; border:1px solid rgb(212 175 55 / 30%) }
+.hero p { color:var(--hb-border); line-height:1.7 }
+.overline { display:flex; gap:8px; align-items:center; color:var(--hb-gold-light); text-transform:uppercase; font-size:.75rem; letter-spacing:.13em; font-weight:700 }
+em { color:var(--hb-gold-light); font-weight:600 }
+.chat { background:transparent; border-color:rgb(246 226 145 / 55%) }
+.chat:hover { background:var(--hb-obsidian) }
+.visual { position:relative; margin:auto; width:min(100%,326px) }
+.visual img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:48% 48% 18px 18px; outline:1px solid var(--hb-gold); outline-offset:7px }
+.ornament,.ornament::before,.ornament::after { position:absolute; inset:-28% -40%; content:''; border-radius:50%; border:1px solid rgb(212 175 55 / 24%); transform:rotate(-35deg) }
+.ornament::before { inset:6%; transform:rotate(50deg) }
+.ornament::after { inset:-7%; transform:rotate(75deg) }
+@media(max-width:820px) {
+  .hero { grid-template-columns:1fr; gap:36px; text-align:center }
+  .overline,.row { justify-content:center }
+  p,h1 { margin-inline:auto }
+  .visual { width:min(70%,240px) }
+  .hero { padding-inline:18px }
+  .btn { font-size:.875rem; padding-inline:12px }
+  .ornament { inset:-10% -40% }
+}
+@media(max-width:378px) { .row { gap:8px } .btn { padding-inline:8px } }
 </style>
