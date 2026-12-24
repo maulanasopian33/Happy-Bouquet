@@ -32,7 +32,7 @@ function update(values: Record<string,string|undefined>) {
   router.push({query:{...route.query,page:undefined,...values}})
 }
 function submit() {
-  update({q:search.value.trim() || undefined,min:minimum.value || undefined,max:maximum.value || undefined})
+  update({q:search.value.trim() || undefined,min:minimum.value!=='' ? String(minimum.value) : undefined,max:maximum.value!=='' ? String(maximum.value) : undefined})
   if (search.value.trim()) trackAction('search', { query:search.value.trim() })
 }
 </script>
@@ -47,7 +47,7 @@ function submit() {
     <form class="my-5 grid sm:grid-cols-[1fr_auto] gap-3" @submit.prevent="submit">
       <div class="flex gap-2">
         <input v-model="search" type="search" class="input" placeholder="Cari nama atau jenis buket" aria-label="Cari produk" @search="submit"/>
-        <button class="btn"><Icon name="ph:magnifying-glass-bold"/>Cari</button>
+        <button class="btn shrink-0"><Icon name="ph:magnifying-glass-bold"/>Cari</button>
       </div>
       <select class="input sm:max-w-60" aria-label="Urutkan produk" :value="sort" @change="update({sort:($event.target as HTMLSelectElement).value || undefined})">
         <option value="">Urutan katalog</option><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option>

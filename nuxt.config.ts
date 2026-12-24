@@ -9,7 +9,7 @@ export default defineNuxtConfig({
   googleFonts: {
     families: {
       'Plus Jakarta Sans': [400, 500, 600, 700, 800],
-      'Playfair Display': { weights: [600, 700, 800], italics: [600] },
+      'Playfair Display': { wght: [700], ital: [600] },
     },
     download: true,
   },
