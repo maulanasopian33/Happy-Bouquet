@@ -5,7 +5,7 @@ Baca hanya bagian "Terbuka" saat memulai sesi. Pindahkan baris selesai ke "Seles
 Sumber: audit menyeluruh 2026-10-19 & 2026-10-30. Detail analisis: `docs/04-delivery/roadmap.md`.
 
 ## Terbuka
-*Tidak ada isu terbuka saat ini.*
+- CR-0012 · Redesign storefront sesuai panduan dan kontrak API, T22.
 
 ## Selesai
 | ID | Tanggal | Ringkasan | Versi | Commit/PR |
