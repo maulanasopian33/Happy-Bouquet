@@ -24,17 +24,17 @@ export default defineEventHandler((event) => {
 
 ## Katalog & Produk Utama
 - [Katalog Lengkap Produk](${siteUrl}/products): Seluruh koleksi buket pita satin, buket uang, buket snack, dan gift set.
-- [Buket Pita Satin](${siteUrl}/products?cat=Buket+Pita+Satin): Koleksi bunga pita satin abadi dengan beragam pilihan warna pastel dan elegan.
+- [Buket Pita Satin](${siteUrl}/products?cat=Buket+Bunga): Koleksi bunga pita satin abadi dengan beragam pilihan warna pastel dan elegan.
 - [Buket Uang (Money Bouquet)](${siteUrl}/products?cat=Buket+Uang): Rangkaian uang kertas eksklusif untuk hadiah pernikahan, ulang tahun, dan perayaan.
 - [Buket Snack & Makanan](${siteUrl}/products?cat=Buket+Snack): Rangkaian camilan favorit yang disusun estetis untuk hadiah kelulusan atau ulang tahun.
 - [Buket Wisuda & Kelulusan](${siteUrl}/products?cat=Wisuda): Buket kustom selebrasi akademik dengan pilihan boneka wisuda dan selempang nama.
 - [Kalender Kustom & Gift Set](${siteUrl}/products?cat=Kalender+Kustom): Kalender cetak kustom dan produk hadiah buatan tangan.
 
 ## Lokasi Studio & Kontak
-- **Alamat Workshop**: Desa Cibeber, Kecamatan Leuwiliang, Kabupaten Bogor, Jawa Barat, Indonesia (Kode Pos: 16640).
+- **Alamat Workshop**: Kp Cibeber 4, Cibeber II, Kec. Leuwiliang, Kabupaten Bogor, Jawa Barat 16640.
 - **Google Maps**: [Lokasi Happy Bouquet Studio di Google Maps](https://maps.app.goo.gl/QmFJN6TWHLfzxVVh8)
 - **Konsultasi & Pesanan Kustom (WhatsApp)**: Hubungi Admin via WhatsApp di https://wa.me/6285150573089 untuk konsultasi desain, request jumlah tangkai, atau pesanan darurat.
-- **Jam Operasional**: Senin – Sabtu, pukul 08:00 – 17:00 WIB.
+- **Jam Operasional**: Setiap hari pukul 08:00 – 21:00 WIB.
 
 ## Tautan Dokumen Pendukung
 - [Katalog Lengkap (Versi Detail untuk AI)](${siteUrl}/llms-full.txt): Spesifikasi teknis produk, varian warna, dan panduan kustomisasi mendalam.

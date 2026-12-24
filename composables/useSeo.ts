@@ -39,11 +39,11 @@ export const useSeo = (options: SeoOptions = {}) => {
     if (options.title) {
       return `${options.title} — ${settings.value.brand_name || 'HappyBouquet'}`
     }
-    return settings.value.seo_meta_title || `${settings.value.brand_name || 'HappyBouquet'} — Toko Buket Bunga Mewah Jakarta`
+    return settings.value.seo_meta_title || `${settings.value.brand_name || 'HappyBouquet'} — Buket & Hadiah di Leuwiliang, Bogor`
   })
 
   const pageDescription = computed(() => {
-    return options.description || settings.value.seo_meta_description || 'Toko buket bunga artisan Jakarta. Rangkaian bunga segar, mawar impor Ekuador, buket wisuda, dan bloom box mewah dengan pengiriman hari ini (Same Day).'
+    return options.description || settings.value.seo_meta_description || 'Temukan buket bunga, uang, snack, dan hampers dari HappyBouquet di Leuwiliang, Bogor.'
   })
 
   const pageImage = computed(() => {
@@ -52,15 +52,17 @@ export const useSeo = (options: SeoOptions = {}) => {
   })
 
   const pageKeywords = computed(() => {
-    return options.keywords || settings.value.seo_meta_keywords || 'buket bunga jakarta, florist jakarta, buket mawar ekuador, buket wisuda, bloom box, gift flowers'
+    return options.keywords || settings.value.seo_meta_keywords || 'buket bunga, buket uang, buket snack, hampers, florist Leuwiliang Bogor'
   })
 
+  const config = useRuntimeConfig()
   const robotsDirective = computed(() => {
+    if (config.public.maintenance.enabled) return 'noindex, nofollow'
     return options.robots || settings.value.seo_robots_directive || 'index, follow'
   })
 
   // Injeksi Meta Tags Standar & Open Graph / Twitter Card
-  useHead({
+  useHead(() => ({
     title: pageTitle,
     link: [
       { rel: 'canonical', href: currentUrl }
@@ -87,131 +89,122 @@ export const useSeo = (options: SeoOptions = {}) => {
       ...(settings.value.seo_google_verification ? [{ name: 'google-site-verification', content: settings.value.seo_google_verification }] : []),
       ...(settings.value.seo_bing_verification ? [{ name: 'msvalidate.01', content: settings.value.seo_bing_verification }] : [])
     ]
-  })
+  }))
 
   // Injeksi Schema.org JSON-LD
-  const schemas: any[] = []
+  useHead(() => {
+    const schemas: any[] = []
 
-  // 1. Schema LocalBusiness / Florist & Organization (Homepage / Global)
-  if (route.path === '/') {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': ['Florist', 'LocalBusiness', 'Organization'],
-      '@id': `${baseUrl.value}/#organization`,
-      name: settings.value.brand_name || 'HappyBouquet',
-      url: baseUrl.value,
-      logo: `${baseUrl.value}/icon.png`,
-      image: pageImage.value,
-      telephone: `+${settings.value.whatsapp_number}`,
-      email: settings.value.email,
-      priceRange: 'Rp 150.000 - Rp 3.500.000',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: settings.value.address || 'Jl. Senopati No. 42',
-        addressLocality: 'Jakarta Selatan',
-        addressRegion: 'DKI Jakarta',
-        postalCode: '12190',
-        addressCountry: 'ID'
-      },
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '08:00',
-          closes: '21:00'
-        }
-      ],
-      sameAs: [
-        settings.value.instagram_url,
-        settings.value.tiktok_url
-      ].filter(Boolean)
-    })
-  }
+    // 1. Schema LocalBusiness / Florist & Organization (Homepage / Global)
+    if (route.path === '/') {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': ['Florist', 'LocalBusiness', 'Organization'],
+        '@id': `${baseUrl.value}/#organization`,
+        name: settings.value.brand_name || 'HappyBouquet',
+        url: baseUrl.value,
+        logo: `${baseUrl.value}/icon.png`,
+        image: pageImage.value,
+        telephone: `+${settings.value.whatsapp_number}`,
+        email: settings.value.email,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: settings.value.address,
+          addressLocality: 'Leuwiliang',
+          addressRegion: 'Jawa Barat',
+          postalCode: '16640',
+          addressCountry: 'ID'
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: '08:00',
+            closes: '21:00'
+          }
+        ],
+        sameAs: [
+          settings.value.instagram_url,
+          settings.value.tiktok_url
+        ].filter(Boolean)
+      })
+    }
 
-  // 2. Schema Product (Halaman Detail Produk)
-  if (options.product) {
-    const prod = options.product
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: prod.name,
-      image: prod.image || pageImage.value,
-      description: prod.description || pageDescription.value,
-      sku: prod.sku || `HB-${prod.name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()}`,
-      brand: {
-        '@type': 'Brand',
-        name: settings.value.brand_name || 'HappyBouquet'
-      },
-      category: prod.category || 'Buket Bunga',
-      offers: {
-        '@type': 'Offer',
-        url: currentUrl.value,
-        priceCurrency: 'IDR',
-        price: prod.price,
-        priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        itemCondition: 'https://schema.org/NewCondition',
-        availability: prod.availability === 'OutOfStock' ? 'https://schema.org/OutOfStock' : (prod.availability === 'PreOrder' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock'),
-        seller: {
-          '@type': 'Organization',
+    // 2. Schema Product (Halaman Detail Produk)
+    if (options.product) {
+      const prod = options.product
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: prod.name,
+        image: prod.image || pageImage.value,
+        description: prod.description || pageDescription.value,
+        sku: prod.sku || `HB-${prod.name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()}`,
+        brand: {
+          '@type': 'Brand',
           name: settings.value.brand_name || 'HappyBouquet'
-        }
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: (prod.rating || 4.9).toString(),
-        reviewCount: (prod.reviewCount || 128).toString(),
-        bestRating: '5',
-        worstRating: '1'
-      }
-    })
-  }
+        },
+        category: prod.category,
+        offers: {
+          '@type': 'Offer',
+          url: currentUrl.value,
+          priceCurrency: 'IDR',
+          price: prod.price,
+          itemCondition: 'https://schema.org/NewCondition',
+          availability: prod.availability === 'OutOfStock' ? 'https://schema.org/OutOfStock' : (prod.availability === 'PreOrder' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock'),
+          seller: {
+            '@type': 'Organization',
+            name: settings.value.brand_name || 'HappyBouquet'
+          }
+        },
+        aggregateRating: prod.reviewCount && prod.rating ? {
+          '@type': 'AggregateRating',
+          ratingValue: prod.rating.toString(),
+          reviewCount: prod.reviewCount.toString(),
+          bestRating: '5',
+          worstRating: '1'
+        } : undefined
+      })
+    }
 
-  // 3. Schema Breadcrumbs
-  if (options.breadcrumbs && options.breadcrumbs.length > 0) {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: options.breadcrumbs.map((b, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: b.name,
-        item: b.path.startsWith('http') ? b.path : `${baseUrl.value}${b.path}`
-      }))
-    })
-  }
+    // 3. Schema Breadcrumbs
+    if (options.breadcrumbs && options.breadcrumbs.length > 0) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: options.breadcrumbs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.name,
+          item: b.path.startsWith('http') ? b.path : `${baseUrl.value}${b.path}`
+        }))
+      })
+    }
 
-  // 4. Schema FAQ
-  if (options.faqs && options.faqs.length > 0) {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: options.faqs.map(f => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: f.a
-        }
-      }))
-    })
-  }
+    // 4. Schema FAQ
+    if (options.faqs && options.faqs.length > 0) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: options.faqs.map(f => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.a
+          }
+        }))
+      })
+    }
 
-  // Inject Script JSON-LD ke Head
-  if (schemas.length > 0) {
-    useHead({
+    return {
       script: schemas.map((schema, i) => ({
-        id: `schema-jsonld-${i}`,
+        key: 'schema-jsonld-' + i,
         type: 'application/ld+json',
-        children: JSON.stringify(schema)
+        innerHTML: JSON.stringify(schema).replace(/</g,'\\u003c')
       }))
-    })
-  }
+    }
+  })
 
-  return {
-    pageTitle,
-    pageDescription,
-    pageImage,
-    currentUrl
-  }
+  return { pageTitle, pageDescription, pageImage, currentUrl }
 }
-
