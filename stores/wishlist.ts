@@ -1,16 +1,16 @@
-import { defineStore } from 'pinia'
+import { defineStore, skipHydrate } from 'pinia'
 import { useLocalStorage } from '@vueuse/core'
 
 export const useWishlistStore = defineStore('wishlist', () => {
-  // Persistence using LocalStorage
-  const items = useLocalStorage<any[]>('happybouquet-wishlist', [])
+  // Daftar di perangkat tidak boleh ditimpa hasil render server.
+  const items = skipHydrate(useLocalStorage<{id:number}[]>('happybouquet-wishlist', []))
 
-  const toggleItem = (product: any) => {
+  const toggleItem = (product: {id:number}) => {
     const index = items.value.findIndex((i) => i.id === product.id)
     if (index > -1) {
       items.value.splice(index, 1)
     } else {
-      items.value.push(product)
+      items.value.push({ id:product.id })
     }
   }
 

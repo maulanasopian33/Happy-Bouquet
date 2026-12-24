@@ -1,5 +1,5 @@
 import { ref, computed } from 'vue'
-import { defineStore } from 'pinia'
+import { defineStore, skipHydrate } from 'pinia'
 import { useLocalStorage } from '@vueuse/core'
 
 export interface CartItem  {
@@ -14,11 +14,11 @@ export interface CartItem  {
   date?: string
   slot?: string
   variants?: Record<string, string>
-  cartItemId?: string // Unique ID for cart item including variants
+  cartItemId?: string // Identitas baris beserta pilihan produk
 }
 
 export const useCartStore = defineStore('cart', () => {
-  const items = useLocalStorage<CartItem[]>('happybouquet-cart', [])
+  const items = skipHydrate(useLocalStorage<CartItem[]>('happybouquet-cart', []))
   const isOpen = ref(false)
 
   const totalItems = computed(() =>
