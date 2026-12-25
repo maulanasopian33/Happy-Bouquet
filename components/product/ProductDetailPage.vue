@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Product } from '~/composables/useProducts'
-const { product:p } = defineProps<{ product: Product }>()
+const { product: p } = defineProps<{ product: Product }>()
 const cart = useCartStore()
 const wishlist = useWishlistStore()
 const { notify } = useNotice()
@@ -12,100 +12,232 @@ const selected = ref(sizes[0])
 const wrap = ref(wrappings[0]?.name)
 const extras = ref<string[]>([])
 const greeting = ref('')
-const leadDays = p.type==='preorder' ? Number(p.preorderDuration) || 1 : 1
+const leadDays = p.type === 'preorder' ? Number(p.preorderDuration) || 1 : 1
 const date = ref('')
 const slot = ref('')
 const quantity = ref(1)
-const available = computed(() => Math.max(0,p.stock-cart.quantityFor(p.id)))
-const chosen = computed(() => addons.filter(a => extras.value.includes(a.id)))
-const price = computed(() => p.price + (selected.value?.price || 0) + chosen.value.reduce((s,a) => s+a.price,0))
+const available = computed(() => Math.max(0, p.stock - cart.quantityFor(p.id)))
+const chosen = computed(() => addons.filter((a) => extras.value.includes(a.id)))
+const price = computed(
+  () => p.price + (selected.value?.price || 0) + chosen.value.reduce((s, a) => s + a.price, 0)
+)
 const variants = computed(() => {
-  const result:Record<string,string> = {}
+  const result: Record<string, string> = {}
   if (selected.value) result[label] = selected.value.name
   if (wrap.value) result['Pembungkus'] = wrap.value
-  if (chosen.value.length) result['Pelengkap'] = chosen.value.map(a => a.name).join(', ')
+  if (chosen.value.length) result['Pelengkap'] = chosen.value.map((a) => a.name).join(', ')
   return result
 })
-const specs = [...(Array.isArray(p.specifications?.composition) ? p.specifications.composition : []),
-  ...(Array.isArray(p.specifications?.dimensions) ? p.specifications.dimensions : [])]
-  .filter(s => s?.label && s.value && (/bunga/i.test(p.category || '') || !/tangkai/i.test(s.label+' '+s.value)))
-const channels = p.orderChannels.filter(c => c.is_active && c.name !== 'WhatsApp' && externalUrl(c.ProductOrderChannel?.store_url))
-watch(available, n => { quantity.value = Math.max(1, Math.min(quantity.value,n)) })
+const specs = [
+  ...(Array.isArray(p.specifications?.composition) ? p.specifications.composition : []),
+  ...(Array.isArray(p.specifications?.dimensions) ? p.specifications.dimensions : []),
+].filter(
+  (s) => s?.label && s.value && (/bunga/i.test(p.category || '') || !/tangkai/i.test(s.label + ' ' + s.value))
+)
+const channels = p.orderChannels.filter(
+  (c) => c.is_active && c.name !== 'WhatsApp' && externalUrl(c.ProductOrderChannel?.store_url)
+)
+watch(available, (n) => {
+  quantity.value = Math.max(1, Math.min(quantity.value, n))
+})
 function add() {
-  if (!available.value || quantity.value>available.value) return
+  if (!available.value || quantity.value > available.value) return
   if (date.value && date.value < earliestDate(leadDays)) return notify('Pilih jadwal yang masih tersedia.')
-  cart.addItem({id:p.id, name:p.name, image:p.image, price:price.value, quantity:quantity.value, stock:p.stock, variants:variants.value,
-    greeting:greeting.value.trim(), leadDays, date:date.value, slot:slot.value})
+  cart.addItem({
+    id: p.id,
+    name: p.name,
+    image: p.image,
+    price: price.value,
+    quantity: quantity.value,
+    stock: p.stock,
+    variants: variants.value,
+    greeting: greeting.value.trim(),
+    leadDays,
+    date: date.value,
+    slot: slot.value,
+  })
   quantity.value = 1
 }
 async function share() {
   try {
     await navigator.clipboard.writeText(location.href)
     notify('Tautan produk disalin.')
-  } catch { notify('Salin tautan dari bilah alamat browser.') }
+  } catch {
+    notify('Salin tautan dari bilah alamat browser.')
+  }
 }
 </script>
 <template>
   <article class="grid gap-6 lg:grid-cols-2 lg:gap-14 items-start">
     <div class="lg:sticky lg:top-24 min-w-0">
       <div class="relative max-w-[520px] mx-auto">
-        <ProductPhoto class="rounded-[24px]" :src="p.images[photo]" :alt="p.name + ' • foto ' + (photo+1)" eager/>
+        <ProductPhoto
+          class="rounded-[24px]"
+          :src="p.images[photo]"
+          :alt="p.name + ' • foto ' + (photo + 1)"
+          eager
+        />
         <div class="absolute top-4 right-4 flex gap-2">
-          <button class="icon-btn bg-white" aria-label="Salin tautan produk" @click="share"><Icon name="ph:share-network"/></button>
+          <button class="icon-btn bg-white" aria-label="Salin tautan produk" @click="share">
+            <Icon name="ph:share-network" />
+          </button>
           <ClientOnly>
-            <button class="icon-btn bg-white text-bronze" aria-label="Simpan ke favorit" :aria-pressed="wishlist.isWishlisted(p.id)" @click="wishlist.toggleItem(p)">
-              <Icon :name="wishlist.isWishlisted(p.id) ? 'ph:heart-fill':'ph:heart'"/>
+            <button
+              class="icon-btn bg-white text-bronze"
+              aria-label="Simpan ke favorit"
+              :aria-pressed="wishlist.isWishlisted(p.id)"
+              @click="wishlist.toggleItem(p)"
+            >
+              <Icon :name="wishlist.isWishlisted(p.id) ? 'ph:heart-fill' : 'ph:heart'" />
             </button>
           </ClientOnly>
         </div>
       </div>
-      <div v-if="p.images.length>1" class="row mt-4 justify-center">
-        <button v-for="(url,i) in p.images" :key="url" :aria-pressed="i===photo" :aria-label="'Foto ' + (i+1)" class="w-16 overflow-hidden rounded-xl border-2" :class="i===photo?'border-gold':'border-transparent'" @click="photo=i">
-          <ProductPhoto :src="url" alt=""/>
+      <div v-if="p.images.length > 1" class="row mt-4 justify-center">
+        <button
+          v-for="(url, i) in p.images"
+          :key="url"
+          :aria-pressed="i === photo"
+          :aria-label="'Foto ' + (i + 1)"
+          class="w-16 overflow-hidden rounded-xl border-2"
+          :class="i === photo ? 'border-gold' : 'border-transparent'"
+          @click="photo = i"
+        >
+          <ProductPhoto :src="url" alt="" />
         </button>
       </div>
     </div>
     <div class="flow !gap-5">
       <div>
-        <div class="row"><span class="eyebrow">{{ p.category }}</span>
-          <span class="badge" :class="{positive:p.stock}">{{ p.stock ? p.type==='preorder' ? 'Pre-order ' + leadDays + ' hari' : 'Tersedia ' + p.stock : 'Stok habis' }}</span>
+        <div class="row">
+          <span class="eyebrow">{{ p.category }}</span>
+          <span class="badge" :class="{ positive: p.stock }">{{
+            p.stock
+              ? p.type === 'preorder'
+                ? 'Pre-order ' + leadDays + ' hari'
+                : 'Tersedia ' + p.stock
+              : 'Stok habis'
+          }}</span>
         </div>
         <h1 class="text-3xl sm:text-4xl my-3">{{ p.name }}</h1>
-        <p class="text-sm text-muted"><span v-if="p.rating"><Icon name="ph:star-fill" class="text-gold"/> {{ p.rating }} ({{ p.reviewCount }} ulasan) • </span>Leuwiliang, Bogor</p>
+        <p class="text-sm text-muted">
+          <span v-if="p.rating"
+            ><Icon name="ph:star-fill" class="text-gold" /> {{ p.rating }} ({{ p.reviewCount }} ulasan) • </span
+          >Leuwiliang, Bogor
+        </p>
         <p class="price text-2xl mt-4" aria-live="polite">{{ money(price) }}</p>
       </div>
       <p v-if="p.description" class="text-muted whitespace-pre-line">{{ p.description }}</p>
-      <fieldset v-if="sizes.length"><legend class="font-bold mb-2">{{ label }}</legend>
-        <div class="row"><button v-for="s in sizes" :key="s.id" class="chip" :aria-pressed="selected?.id===s.id" @click="selected=s">{{ s.name }} · {{ money(p.price+s.price) }}</button></div>
+      <fieldset v-if="sizes.length">
+        <legend class="font-bold mb-2">{{ label }}</legend>
+        <div class="row">
+          <button
+            v-for="s in sizes"
+            :key="s.id"
+            class="chip"
+            :aria-pressed="selected?.id === s.id"
+            @click="selected = s"
+          >
+            {{ s.name }} · {{ money(p.price + s.price) }}
+          </button>
+        </div>
       </fieldset>
-      <fieldset v-if="wrappings.length"><legend class="font-bold mb-2">Warna pembungkus</legend>
-        <div class="row"><button v-for="w in wrappings" :key="w.name" class="chip" :aria-pressed="wrap===w.name" @click="wrap=w.name">
-          <span class="size-5 rounded-full border border-line" :style="{backgroundColor:w.color}"/>{{ w.name }}</button></div>
+      <fieldset v-if="wrappings.length">
+        <legend class="font-bold mb-2">Warna pembungkus</legend>
+        <div class="row">
+          <button
+            v-for="w in wrappings"
+            :key="w.name"
+            class="chip"
+            :aria-pressed="wrap === w.name"
+            @click="wrap = w.name"
+          >
+            <span class="size-5 rounded-full border border-line" :style="{ backgroundColor: w.color }" />{{
+              w.name
+            }}
+          </button>
+        </div>
       </fieldset>
-      <fieldset v-if="addons.length"><legend class="font-bold">Pelengkap</legend>
-        <label v-for="a in addons" :key="a.id" class="row min-h-12"><input v-model="extras" type="checkbox" class="size-5 accent-obsidian" :value="a.id"/>{{ a.name }} (+{{ money(a.price) }})</label>
+      <fieldset v-if="addons.length">
+        <legend class="font-bold">Pelengkap</legend>
+        <label v-for="a in addons" :key="a.id" class="row min-h-12"
+          ><input v-model="extras" type="checkbox" class="size-5 accent-obsidian" :value="a.id" />{{ a.name }} (+{{
+            money(a.price)
+          }})</label
+        >
       </fieldset>
-      <label class="field">Kartu ucapan gratis
-        <textarea v-model="greeting" class="input" rows="3" maxlength="200" placeholder="Tulis pesan untuk penerima (opsional)"/>
+      <label class="field"
+        >Kartu ucapan gratis
+        <textarea
+          v-model="greeting"
+          class="input"
+          rows="3"
+          maxlength="200"
+          placeholder="Tulis pesan untuk penerima (opsional)"
+        />
       </label>
-      <blockquote v-if="greeting.trim()" class="panel text-center !bg-linen italic whitespace-pre-wrap">“{{ greeting }}”</blockquote>
+      <blockquote v-if="greeting.trim()" class="panel text-center !bg-linen italic whitespace-pre-wrap">
+        “{{ greeting }}”
+      </blockquote>
       <ClientOnly>
         <div class="grid sm:grid-cols-2 gap-3">
-          <label class="field">Rencana pengiriman<input v-model="date" class="input" type="date" :min="earliestDate(leadDays)"/></label>
-          <label class="field">Waktu (WIB)<select v-model="slot" class="input"><option value="">Pilih saat checkout</option><option v-for="s in deliverySlots" :key="s">{{ s }}</option></select></label>
+          <label class="field"
+            >Rencana pengiriman<input v-model="date" class="input" type="date" :min="earliestDate(leadDays)"
+          /></label>
+          <label class="field"
+            >Waktu (WIB)<select v-model="slot" class="input">
+              <option value="">Pilih saat checkout</option>
+              <option v-for="s in deliverySlots" :key="s">{{ s }}</option>
+            </select></label
+          >
         </div>
         <div class="bottom-action flex items-center gap-2">
-          <StepperControl v-if="available>0" v-model="quantity" :max="available" :name="p.name"/>
-          <button class="btn grow !px-2" :disabled="!available" @click="add">{{ !p.stock ? 'Stok habis' : available ? 'Tambah ke keranjang' : 'Semua stok di keranjang' }}</button>
+          <StepperControl v-if="available > 0" v-model="quantity" :max="available" :name="p.name" />
+          <button class="btn grow !px-2" :disabled="!available" @click="add">
+            {{ !p.stock ? 'Stok habis' : available ? 'Tambah ke keranjang' : 'Semua stok di keranjang' }}
+          </button>
         </div>
       </ClientOnly>
-      <a class="btn btn-wa" :href="waHref('Halo, saya ingin bertanya tentang ' + [p.name, ...Object.values(variants)].join(' • '))" target="_blank" rel="noopener" @click="trackChannelOutbound('WhatsApp',p.id)"><Icon name="ph:whatsapp-logo"/>Tanya via WhatsApp</a>
-      <a v-for="c in channels" :key="c.name" class="btn btn-outline" :href="c.ProductOrderChannel.store_url" target="_blank" rel="noopener" @click="trackChannelOutbound(c.name,p.id)">Beli di {{ c.name }}</a>
-      <div class="notice">Anda akan menerima foto rangkaian melalui WhatsApp sebelum pengiriman. Jadwal akhir berlaku untuk seluruh keranjang.</div>
-      <dl v-if="specs.length" class="panel"><div v-for="s in specs" :key="s.label" class="between py-2"><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div></dl>
-      <details v-if="Array.isArray(p.specifications?.careInstructions) && p.specifications.careInstructions.length && /bunga/i.test(p.category || '')" class="panel">
+      <a
+        class="btn btn-wa"
+        :href="waHref('Halo, saya ingin bertanya tentang ' + [p.name, ...Object.values(variants)].join(' • '))"
+        target="_blank"
+        rel="noopener"
+        @click="trackChannelOutbound('WhatsApp', p.id)"
+        ><Icon name="ph:whatsapp-logo" />Tanya via WhatsApp</a
+      >
+      <a
+        v-for="c in channels"
+        :key="c.name"
+        class="btn btn-outline"
+        :href="c.ProductOrderChannel.store_url"
+        target="_blank"
+        rel="noopener"
+        @click="trackChannelOutbound(c.name, p.id)"
+        >Beli di {{ c.name }}</a
+      >
+      <div class="notice">
+        Anda akan menerima foto rangkaian melalui WhatsApp sebelum pengiriman. Jadwal akhir berlaku untuk seluruh
+        keranjang.
+      </div>
+      <dl v-if="specs.length" class="panel">
+        <div v-for="s in specs" :key="s.label" class="between py-2">
+          <dt>{{ s.label }}</dt>
+          <dd>{{ s.value }}</dd>
+        </div>
+      </dl>
+      <details
+        v-if="
+          Array.isArray(p.specifications?.careInstructions) &&
+          p.specifications.careInstructions.length &&
+          /bunga/i.test(p.category || '')
+        "
+        class="panel"
+      >
         <summary class="font-bold">Cara merawat buket</summary>
-        <p v-for="step in p.specifications.careInstructions" :key="step.step" class="mb-3"><strong>{{ step.title }}</strong> {{ step.description }}</p>
+        <p v-for="step in p.specifications.careInstructions" :key="step.step" class="mb-3">
+          <strong>{{ step.title }}</strong> {{ step.description }}
+        </p>
       </details>
     </div>
   </article>

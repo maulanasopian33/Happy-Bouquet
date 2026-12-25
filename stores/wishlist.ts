@@ -3,14 +3,14 @@ import { useLocalStorage } from '@vueuse/core'
 
 export const useWishlistStore = defineStore('wishlist', () => {
   // Daftar di perangkat tidak boleh ditimpa hasil render server.
-  const items = skipHydrate(useLocalStorage<{id:number}[]>('happybouquet-wishlist', []))
+  const items = skipHydrate(useLocalStorage<{ id: number }[]>('happybouquet-wishlist', []))
 
-  const toggleItem = (product: {id:number}) => {
+  const toggleItem = (product: { id: number }) => {
     const index = items.value.findIndex((i) => i.id === product.id)
     if (index > -1) {
       items.value.splice(index, 1)
     } else {
-      items.value.push({ id:product.id })
+      items.value.push({ id: product.id })
     }
   }
 
@@ -34,6 +34,6 @@ export const useWishlistStore = defineStore('wishlist', () => {
     toggleItem,
     isWishlisted,
     removeItem,
-    clearWishlist
+    clearWishlist,
   }
 })

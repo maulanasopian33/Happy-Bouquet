@@ -39,11 +39,18 @@ export const useSeo = (options: SeoOptions = {}) => {
     if (options.title) {
       return `${options.title} — ${settings.value.brand_name || 'HappyBouquet'}`
     }
-    return settings.value.seo_meta_title || `${settings.value.brand_name || 'HappyBouquet'} — Buket & Hadiah di Leuwiliang, Bogor`
+    return (
+      settings.value.seo_meta_title ||
+      `${settings.value.brand_name || 'HappyBouquet'} — Buket & Hadiah di Leuwiliang, Bogor`
+    )
   })
 
   const pageDescription = computed(() => {
-    return options.description || settings.value.seo_meta_description || 'Temukan buket bunga, uang, snack, dan hampers dari HappyBouquet di Leuwiliang, Bogor.'
+    return (
+      options.description ||
+      settings.value.seo_meta_description ||
+      'Temukan buket bunga, uang, snack, dan hampers dari HappyBouquet di Leuwiliang, Bogor.'
+    )
   })
 
   const pageImage = computed(() => {
@@ -52,7 +59,11 @@ export const useSeo = (options: SeoOptions = {}) => {
   })
 
   const pageKeywords = computed(() => {
-    return options.keywords || settings.value.seo_meta_keywords || 'buket bunga, buket uang, buket snack, hampers, florist Leuwiliang Bogor'
+    return (
+      options.keywords ||
+      settings.value.seo_meta_keywords ||
+      'buket bunga, buket uang, buket snack, hampers, florist Leuwiliang Bogor'
+    )
   })
 
   const config = useRuntimeConfig()
@@ -64,9 +75,7 @@ export const useSeo = (options: SeoOptions = {}) => {
   // Injeksi Meta Tags Standar & Open Graph / Twitter Card
   useHead(() => ({
     title: pageTitle,
-    link: [
-      { rel: 'canonical', href: currentUrl }
-    ],
+    link: [{ rel: 'canonical', href: currentUrl }],
     meta: [
       { name: 'description', content: pageDescription },
       { name: 'keywords', content: pageKeywords },
@@ -86,9 +95,13 @@ export const useSeo = (options: SeoOptions = {}) => {
       { name: 'twitter:description', content: pageDescription },
       { name: 'twitter:image', content: pageImage },
       // Search Console Verifications
-      ...(settings.value.seo_google_verification ? [{ name: 'google-site-verification', content: settings.value.seo_google_verification }] : []),
-      ...(settings.value.seo_bing_verification ? [{ name: 'msvalidate.01', content: settings.value.seo_bing_verification }] : [])
-    ]
+      ...(settings.value.seo_google_verification
+        ? [{ name: 'google-site-verification', content: settings.value.seo_google_verification }]
+        : []),
+      ...(settings.value.seo_bing_verification
+        ? [{ name: 'msvalidate.01', content: settings.value.seo_bing_verification }]
+        : []),
+    ],
   }))
 
   // Injeksi Schema.org JSON-LD
@@ -113,20 +126,17 @@ export const useSeo = (options: SeoOptions = {}) => {
           addressLocality: 'Leuwiliang',
           addressRegion: 'Jawa Barat',
           postalCode: '16640',
-          addressCountry: 'ID'
+          addressCountry: 'ID',
         },
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
             opens: '08:00',
-            closes: '21:00'
-          }
+            closes: '21:00',
+          },
         ],
-        sameAs: [
-          settings.value.instagram_url,
-          settings.value.tiktok_url
-        ].filter(Boolean)
+        sameAs: [settings.value.instagram_url, settings.value.tiktok_url].filter(Boolean),
       })
     }
 
@@ -142,7 +152,7 @@ export const useSeo = (options: SeoOptions = {}) => {
         sku: prod.sku || `HB-${prod.name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()}`,
         brand: {
           '@type': 'Brand',
-          name: settings.value.brand_name || 'HappyBouquet'
+          name: settings.value.brand_name || 'HappyBouquet',
         },
         category: prod.category,
         offers: {
@@ -151,19 +161,27 @@ export const useSeo = (options: SeoOptions = {}) => {
           priceCurrency: 'IDR',
           price: prod.price,
           itemCondition: 'https://schema.org/NewCondition',
-          availability: prod.availability === 'OutOfStock' ? 'https://schema.org/OutOfStock' : (prod.availability === 'PreOrder' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock'),
+          availability:
+            prod.availability === 'OutOfStock'
+              ? 'https://schema.org/OutOfStock'
+              : prod.availability === 'PreOrder'
+                ? 'https://schema.org/PreOrder'
+                : 'https://schema.org/InStock',
           seller: {
             '@type': 'Organization',
-            name: settings.value.brand_name || 'HappyBouquet'
-          }
+            name: settings.value.brand_name || 'HappyBouquet',
+          },
         },
-        aggregateRating: prod.reviewCount && prod.rating ? {
-          '@type': 'AggregateRating',
-          ratingValue: prod.rating.toString(),
-          reviewCount: prod.reviewCount.toString(),
-          bestRating: '5',
-          worstRating: '1'
-        } : undefined
+        aggregateRating:
+          prod.reviewCount && prod.rating
+            ? {
+                '@type': 'AggregateRating',
+                ratingValue: prod.rating.toString(),
+                reviewCount: prod.reviewCount.toString(),
+                bestRating: '5',
+                worstRating: '1',
+              }
+            : undefined,
       })
     }
 
@@ -176,8 +194,8 @@ export const useSeo = (options: SeoOptions = {}) => {
           '@type': 'ListItem',
           position: idx + 1,
           name: b.name,
-          item: b.path.startsWith('http') ? b.path : `${baseUrl.value}${b.path}`
-        }))
+          item: b.path.startsWith('http') ? b.path : `${baseUrl.value}${b.path}`,
+        })),
       })
     }
 
@@ -186,14 +204,14 @@ export const useSeo = (options: SeoOptions = {}) => {
       schemas.push({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: options.faqs.map(f => ({
+        mainEntity: options.faqs.map((f) => ({
           '@type': 'Question',
           name: f.q,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: f.a
-          }
-        }))
+            text: f.a,
+          },
+        })),
       })
     }
 
@@ -201,8 +219,8 @@ export const useSeo = (options: SeoOptions = {}) => {
       script: schemas.map((schema, i) => ({
         key: 'schema-jsonld-' + i,
         type: 'application/ld+json',
-        innerHTML: JSON.stringify(schema).replace(/</g,'\\u003c')
-      }))
+        innerHTML: JSON.stringify(schema).replace(/</g, '\\u003c'),
+      })),
     }
   })
 

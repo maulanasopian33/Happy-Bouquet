@@ -1,24 +1,37 @@
 <script setup lang="ts">
-definePageMeta({ key: route => route.path })
+definePageMeta({ key: (route) => route.path })
 const route = useRoute()
 const { data, error } = await useProductDetail(computed(() => String(route.params.slug)))
-if (!data.value) throw createError({ statusCode:error.value?.statusCode || 503, statusMessage:'Produk tidak tersedia' })
+if (!data.value)
+  throw createError({ statusCode: error.value?.statusCode || 503, statusMessage: 'Produk tidak tersedia' })
 const { product, related } = data.value
 useSeo({
-  title:product.name, description:product.description || product.name + ' dari HappyBouquet Leuwiliang, Bogor.',
-  image:product.image, type:'product', product:{
-    ...product, sku:String(product.id),
-    availability: !product.stock ? 'OutOfStock' : product.type === 'preorder' ? 'PreOrder' : 'InStock'
+  title: product.name,
+  description: product.description || product.name + ' dari HappyBouquet Leuwiliang, Bogor.',
+  image: product.image,
+  type: 'product',
+  product: {
+    ...product,
+    sku: String(product.id),
+    availability: !product.stock ? 'OutOfStock' : product.type === 'preorder' ? 'PreOrder' : 'InStock',
   },
-  breadcrumbs:[{name:'Beranda',path:'/'},{name:'Katalog',path:'/products'},{name:product.name,path:route.path}]
+  breadcrumbs: [
+    { name: 'Beranda', path: '/' },
+    { name: 'Katalog', path: '/products' },
+    { name: product.name, path: route.path },
+  ],
 })
 </script>
 <template>
   <div class="wrap pb-16">
     <nav aria-label="Jejak halaman" class="flex items-center py-3 text-sm gap-2 text-muted">
-      <NuxtLink class="link" to="/">Beranda</NuxtLink> / <NuxtLink class="link" to="/products">Katalog</NuxtLink> / <span class="truncate">{{ product.name }}</span>
+      <NuxtLink class="link" to="/">Beranda</NuxtLink> / <NuxtLink class="link" to="/products">Katalog</NuxtLink> /
+      <span class="truncate">{{ product.name }}</span>
     </nav>
-    <ProductDetailPage :product="product"/>
-    <section v-if="related.length" class="section-space"><h2 class="mb-6">Buket serupa</h2><ProductGrid :products="related"/></section>
+    <ProductDetailPage :product="product" />
+    <section v-if="related.length" class="section-space">
+      <h2 class="mb-6">Buket serupa</h2>
+      <ProductGrid :products="related" />
+    </section>
   </div>
 </template>

@@ -12,7 +12,7 @@ function toggle(product: Product) {
   <article class="card product-tile">
     <NuxtLink :to="'/products/' + product.slug" class="block">
       <div class="relative">
-        <ProductPhoto :src="product.image" :alt="product.name"/>
+        <ProductPhoto :src="product.image" :alt="product.name" />
         <span v-if="!product.stock || product.type === 'preorder'" class="badge absolute bottom-3 left-3">
           {{ !product.stock ? 'Stok habis' : 'Pre-order' }}
         </span>
@@ -22,21 +22,38 @@ function toggle(product: Product) {
         <h3 class="text-[15px] md:text-lg line-clamp-2 min-h-[2.7em] !leading-[1.35]">{{ product.name }}</h3>
         <div class="between mt-2 flex-wrap">
           <span class="price text-base sm:text-lg">{{ money(product.price) }}</span>
-          <span v-if="product.rating" class="text-xs font-bold"><Icon name="ph:star-fill" class="text-gold"/> {{ product.rating }} ({{ product.reviewCount }})</span>
+          <span v-if="product.rating" class="text-xs font-bold"
+            ><Icon name="ph:star-fill" class="text-gold" /> {{ product.rating }} ({{ product.reviewCount }})</span
+          >
         </div>
         <del v-if="product.originalPrice" class="text-subtle text-sm">{{ money(product.originalPrice) }}</del>
       </div>
     </NuxtLink>
     <ClientOnly>
-      <button class="icon-btn absolute right-2 top-2 bg-white shadow-sm text-bronze" :aria-label="'Favorit ' + product.name"
-        :aria-pressed="wishlist.isWishlisted(product.id)" @click="toggle(product)">
-        <Icon :name="wishlist.isWishlisted(product.id) ? 'ph:heart-fill' : 'ph:heart'"/>
+      <button
+        class="icon-btn absolute right-2 top-2 bg-white shadow-sm text-bronze"
+        :aria-label="'Favorit ' + product.name"
+        :aria-pressed="wishlist.isWishlisted(product.id)"
+        @click="toggle(product)"
+      >
+        <Icon :name="wishlist.isWishlisted(product.id) ? 'ph:heart-fill' : 'ph:heart'" />
       </button>
     </ClientOnly>
   </article>
 </template>
 <style scoped>
-.product-tile { position:relative; overflow:hidden; transition:transform .2s,box-shadow .2s }
-.product-tile:hover { transform:translateY(-2px); box-shadow:var(--hb-shadow-luxe) }
-.product-tile:focus-within { outline:3px solid var(--hb-gold) }
+.product-tile {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.product-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--hb-shadow-luxe);
+}
+.product-tile:focus-within {
+  outline: 3px solid var(--hb-gold);
+}
 </style>

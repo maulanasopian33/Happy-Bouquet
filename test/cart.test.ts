@@ -71,19 +71,19 @@ describe('useCartStore', () => {
 
   it('menghormati stok nol dan membatasi stok lintas varian', () => {
     const cart = useCartStore()
-    cart.addItem({ ...productA, stock:0, quantity:1 })
+    cart.addItem({ ...productA, stock: 0, quantity: 1 })
     expect(cart.items).toHaveLength(0)
-    cart.addItem({ ...productA, quantity:2, stock:3, variants:{ warna:'Putih' } })
-    cart.addItem({ ...productA, quantity:4, stock:3, variants:{ warna:'Krem' } })
+    cart.addItem({ ...productA, quantity: 2, stock: 3, variants: { warna: 'Putih' } })
+    cart.addItem({ ...productA, quantity: 4, stock: 3, variants: { warna: 'Krem' } })
     cart.increase(cart.items[0].cartItemId!)
     expect(cart.quantityFor(1)).toBe(3)
-    expect(cart.items.map(i => i.quantity)).toEqual([2,1])
+    expect(cart.items.map((i) => i.quantity)).toEqual([2, 1])
   })
 
   it('memisahkan pesan kartu yang berbeda', () => {
     const cart = useCartStore()
-    cart.addItem({ ...productA, quantity:1, greeting:'Selamat wisuda' })
-    cart.addItem({ ...productA, quantity:1, greeting:'Terima kasih' })
+    cart.addItem({ ...productA, quantity: 1, greeting: 'Selamat wisuda' })
+    cart.addItem({ ...productA, quantity: 1, greeting: 'Terima kasih' })
     expect(cart.items).toHaveLength(2)
   })
 

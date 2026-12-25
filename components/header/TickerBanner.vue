@@ -7,11 +7,11 @@ const { promos, copyCode } = usePromos()
       <template v-if="promos[0]">
         <NuxtLink class="truncate" to="/promo">{{ promos[0].name }}</NuxtLink>
         <button class="flex items-center gap-2 min-h-12 text-gold shrink-0" @click="copyCode(promos[0].code)">
-          {{ promos[0].code }} <Icon name="ph:copy" class="text-lg"/> Salin
+          {{ promos[0].code }} <Icon name="ph:copy" class="text-lg" /> Salin
         </button>
       </template>
       <template v-else>
-        <Icon name="ph:envelope-simple" class="text-gold text-lg shrink-0"/>
+        <Icon name="ph:envelope-simple" class="text-gold text-lg shrink-0" />
         <span class="py-2">Gratis kartu ucapan untuk setiap pesanan</span>
       </template>
     </div>

@@ -89,7 +89,10 @@ export const mapProduct = (p: any, apiUrl: string): Product => {
   const imageUrl = resolveImageUrl(p.photo_url, apiUrl)
   const rawGallery = safeJsonParse(p.gallery_urls)
   const extraImages = Array.isArray(rawGallery)
-    ? rawGallery.filter(img => typeof img === "string" && img).map((img: string) => resolveImageUrl(img, apiUrl)).filter(Boolean)
+    ? rawGallery
+        .filter((img) => typeof img === 'string' && img)
+        .map((img: string) => resolveImageUrl(img, apiUrl))
+        .filter(Boolean)
     : []
   const allImages = [...new Set<string>([...(p.photo_url ? [imageUrl] : []), ...extraImages])]
   const parsedVariants = safeJsonParse(p.variants)
@@ -97,7 +100,14 @@ export const mapProduct = (p: any, apiUrl: string): Product => {
 
   return {
     id: p.id,
-    slug: p.slug || (p.name ? p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') : `product-${p.id}`),
+    slug:
+      p.slug ||
+      (p.name
+        ? p.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)+/g, '')
+        : `product-${p.id}`),
     name: p.name,
     price: Number(p.price),
     originalPrice: Number(p.strike_price) > Number(p.price) ? Number(p.strike_price) : undefined,
@@ -111,23 +121,22 @@ export const mapProduct = (p: any, apiUrl: string): Product => {
     galleryUrls: extraImages,
     specifications: parsedSpecs || null,
     categoryId: p.category_id ?? p.category?.id,
-    category: p.category && typeof p.category === 'object' ? (p.category.name || p.category.NAME) : p.category,
+    category: p.category && typeof p.category === 'object' ? p.category.name || p.category.NAME : p.category,
     type: p.type,
     preorderDuration: p.preorder_duration,
-    orderChannels: Array.isArray(p.orderChannels) ? p.orderChannels : []
+    orderChannels: Array.isArray(p.orderChannels) ? p.orderChannels : [],
   }
 }
-
 
 export function useCatalog() {
   const apiUrl = useRuntimeConfig().public.apiUrl
   return useAsyncData<Product[]>('active-catalog', async () => {
-    const response = await $fetch<{data: any[]}>(apiUrl + '/products?active=true')
-    return response.data.filter(p => p.is_active !== false).map(p => mapProduct(p, apiUrl))
+    const response = await $fetch<{ data: any[] }>(apiUrl + '/products?active=true')
+    return response.data.filter((p) => p.is_active !== false).map((p) => mapProduct(p, apiUrl))
   })
 }
 
 export function useCategories() {
   const apiUrl = useRuntimeConfig().public.apiUrl
-  return useFetch<{ data: {id:number, name:string}[] }>(apiUrl + '/categories', { key:'store-categories' })
+  return useFetch<{ data: { id: number; name: string }[] }>(apiUrl + '/categories', { key: 'store-categories' })
 }

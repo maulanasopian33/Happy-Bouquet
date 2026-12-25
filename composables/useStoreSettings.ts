@@ -105,54 +105,74 @@ const fallback: StoreSettings = {
   hours: 'Buka Setiap Hari: 08:00 - 21:00 WIB',
   instagram_url: 'https://www.instagram.com/happybouquet_24/',
   tiktok_url: 'https://www.tiktok.com/@happybouquet_24',
-  shopee_url: '', tiktok_shop_url: ''
+  shopee_url: '',
+  tiktok_shop_url: '',
 }
 
 export const formatWaDisplay = (n: string) => n.replace(/^(\d{2})(\d{3})(\d{4})(\d+)$/, '+$1 $2-$3-$4')
 
 function list<T>(value: unknown): T[] {
   const parsed = safeJsonParse(value)
-  return Array.isArray(parsed) ? parsed.filter(x => x && typeof x === 'object') : []
+  return Array.isArray(parsed) ? parsed.filter((x) => x && typeof x === 'object') : []
 }
 
 // Hanya nama kanal yang diperlukan untuk konfirmasi manual.
-function storefrontSettings(response: {data:StoreSettings}) {
-  const store = response.data || {} as StoreSettings
-  const banks = list<BankAccount>(store.store_bank_accounts)
-    .map(({bank_name,is_active}) => ({bank_name,is_active}))
-  return { data:{...store, store_bank_accounts:banks} }
+function storefrontSettings(response: { data: StoreSettings }) {
+  const store = response.data || ({} as StoreSettings)
+  const banks = list<BankAccount>(store.store_bank_accounts).map(({ bank_name, is_active }) => ({
+    bank_name,
+    is_active,
+  }))
+  return { data: { ...store, store_bank_accounts: banks } }
 }
 
 export const useStoreSettings = () => {
   const config = useRuntimeConfig()
-  const { data, error, refresh } = useFetch(config.public.apiUrl + '/settings', { key:'store-settings', transform: storefrontSettings })
+  const { data, error, refresh } = useFetch(config.public.apiUrl + '/settings', {
+    key: 'store-settings',
+    transform: storefrontSettings,
+  })
   const settings = computed(() => {
     const raw = data.value?.data
-    const valid = Object.fromEntries(Object.entries(raw || {}).filter(([,v]) => v != null && v !== ''))
+    const valid = Object.fromEntries(Object.entries(raw || {}).filter(([, v]) => v != null && v !== ''))
     const s = { ...fallback, ...valid } as StoreSettings
     if (!/leuwiliang/i.test(s.address)) s.address = fallback.address
     s.whatsapp_number = s.whatsapp_number.replace(/\D/g, '').replace(/^0/, '62') || fallback.whatsapp_number
     return s
   })
-  const waHref = (text?: string) => 'https://wa.me/' + settings.value.whatsapp_number + (text ? '?text=' + encodeURIComponent(text) : '')
-  const shippingOptions = computed(() => list<ShippingOption>(settings.value.shipping_options)
-    .filter(s => s.is_active !== false && s.name && s.cost != null && Number(s.cost) >= 0)
-    .map(s => ({ ...s, cost:Number(s.cost) })))
+  const waHref = (text?: string) =>
+    'https://wa.me/' + settings.value.whatsapp_number + (text ? '?text=' + encodeURIComponent(text) : '')
+  const shippingOptions = computed(() =>
+    list<ShippingOption>(settings.value.shipping_options)
+      .filter((s) => s.is_active !== false && s.name && s.cost != null && Number(s.cost) >= 0)
+      .map((s) => ({ ...s, cost: Number(s.cost) }))
+  )
   const paymentMethods = computed(() => {
     const raw = settings.value.payment_methods_config
-    if (!raw) return [{ id:'full_payment', name:'Pembayaran penuh', rate:1 }]
+    if (!raw) return [{ id: 'full_payment', name: 'Pembayaran penuh', rate: 1 }]
     return list<PaymentMethodConfig>(raw)
-      .filter(p => p.is_active !== false && p.id && p.name && p.rate > 0 && p.rate <= 1)
-      .map(p => ({ ...p, rate:Number(p.rate) }))
+      .filter((p) => p.is_active !== false && p.id && p.name && p.rate > 0 && p.rate <= 1)
+      .map((p) => ({ ...p, rate: Number(p.rate) }))
   })
-  const bankAccounts = computed(() => list<BankAccount>(settings.value.store_bank_accounts)
-    .filter(b => b.is_active !== false && b.bank_name).map(b => b.bank_name))
+  const bankAccounts = computed(() =>
+    list<BankAccount>(settings.value.store_bank_accounts)
+      .filter((b) => b.is_active !== false && b.bank_name)
+      .map((b) => b.bank_name)
+  )
   const faqs = computed(() => {
-    const items = list<FaqItem>(settings.value.store_faqs).filter(f => f.q && f.a && !/same day|kirim hari ini/i.test(f.a))
+    const items = list<FaqItem>(settings.value.store_faqs).filter(
+      (f) => f.q && f.a && !/same day|kirim hari ini/i.test(f.a)
+    )
     return [
-      { q:'Kapan pesanan saya bisa dikirim?', a:'Pilih jadwal mulai besok. Untuk produk pre-order, waktu persiapan mengikuti keterangan produk. Admin akan mengonfirmasi slot melalui WhatsApp.' },
-      { q:'Apakah saya boleh menambahkan kartu ucapan?', a:'Ya. Tulis pesan di halaman produk. Kartu ucapan dan segel emas sudah termasuk dalam pesanan.' },
-      ...items
+      {
+        q: 'Kapan pesanan saya bisa dikirim?',
+        a: 'Pilih jadwal mulai besok. Untuk produk pre-order, waktu persiapan mengikuti keterangan produk. Admin akan mengonfirmasi slot melalui WhatsApp.',
+      },
+      {
+        q: 'Apakah saya boleh menambahkan kartu ucapan?',
+        a: 'Ya. Tulis pesan di halaman produk. Kartu ucapan dan segel emas sudah termasuk dalam pesanan.',
+      },
+      ...items,
     ]
   })
   const brandStory = computed<BrandStory | null>(() => {
@@ -160,5 +180,16 @@ export const useStoreSettings = () => {
     return story?.story_p1 && !/jakarta/i.test(JSON.stringify(story)) ? story : null
   })
   const brandValues = computed(() => list<BrandValue>(settings.value.about_values))
-  return { settings, waHref, shippingOptions, paymentMethods, bankAccounts, faqs, brandStory, brandValues, error, refresh }
+  return {
+    settings,
+    waHref,
+    shippingOptions,
+    paymentMethods,
+    bankAccounts,
+    faqs,
+    brandStory,
+    brandValues,
+    error,
+    refresh,
+  }
 }

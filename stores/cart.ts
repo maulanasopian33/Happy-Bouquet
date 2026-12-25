@@ -2,7 +2,7 @@ import { ref, computed } from 'vue'
 import { defineStore, skipHydrate } from 'pinia'
 import { useLocalStorage } from '@vueuse/core'
 
-export interface CartItem  {
+export interface CartItem {
   id: number
   name: string
   price: number
@@ -21,19 +21,15 @@ export const useCartStore = defineStore('cart', () => {
   const items = skipHydrate(useLocalStorage<CartItem[]>('happybouquet-cart', []))
   const isOpen = ref(false)
 
-  const totalItems = computed(() =>
-    items.value.reduce((t, i) => t + i.quantity, 0)
-  )
+  const totalItems = computed(() => items.value.reduce((t, i) => t + i.quantity, 0))
 
-  const totalPrice = computed(() =>
-    items.value.reduce((t, i) => t + i.price * i.quantity, 0)
-  )
+  const totalPrice = computed(() => items.value.reduce((t, i) => t + i.price * i.quantity, 0))
 
   const formattedTotalPrice = computed(() =>
     new Intl.NumberFormat('id-ID', {
       style: 'currency',
       currency: 'IDR',
-      minimumFractionDigits: 0
+      minimumFractionDigits: 0,
     }).format(totalPrice.value)
   )
 
@@ -41,7 +37,8 @@ export const useCartStore = defineStore('cart', () => {
     isOpen.value = open
   }
 
-  const quantityFor = (id: number) => items.value.reduce((qty, item) => qty + (item.id === id ? item.quantity : 0), 0)
+  const quantityFor = (id: number) =>
+    items.value.reduce((qty, item) => qty + (item.id === id ? item.quantity : 0), 0)
   const canIncrease = (item: CartItem) => quantityFor(item.id) < (item.stock ?? 99)
 
   const addItem = (product: CartItem) => {
@@ -49,14 +46,19 @@ export const useCartStore = defineStore('cart', () => {
     if (left <= 0) return
     const quantity = Math.min(Math.max(1, product.quantity || 1), left)
     const details = [product.variants || {}, product.greeting, product.date, product.slot]
-    const cartItemId = product.id + '-' + (Object.keys(product.variants || {}).length || product.greeting || product.date || product.slot ? JSON.stringify(details) : '')
-    const exist = items.value.find(i => i.cartItemId === cartItemId)
+    const cartItemId =
+      product.id +
+      '-' +
+      (Object.keys(product.variants || {}).length || product.greeting || product.date || product.slot
+        ? JSON.stringify(details)
+        : '')
+    const exist = items.value.find((i) => i.cartItemId === cartItemId)
     if (exist) {
       exist.quantity += quantity
       exist.stock = product.stock
       exist.price = Number(product.price)
     } else {
-      items.value.push({ ...product, price:Number(product.price), cartItemId, quantity })
+      items.value.push({ ...product, price: Number(product.price), cartItemId, quantity })
     }
     showCart(true)
 
@@ -107,6 +109,6 @@ export const useCartStore = defineStore('cart', () => {
     removeItem,
     increase,
     decrease,
-    clearCart
+    clearCart,
   }
 })
