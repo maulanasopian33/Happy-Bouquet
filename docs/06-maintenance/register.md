@@ -5,11 +5,12 @@ Baca hanya bagian "Terbuka" saat memulai sesi. Pindahkan baris selesai ke "Seles
 Sumber: audit menyeluruh 2026-10-19 & 2026-10-30. Detail analisis: `docs/04-delivery/roadmap.md`.
 
 ## Terbuka
-- CR-0012 · Redesign storefront sesuai panduan dan kontrak API, T22.
+*Tidak ada isu terbuka saat ini.*
 
 ## Selesai
 | ID | Tanggal | Ringkasan | Versi | Commit/PR |
 |---|---|---|---|---|
+| CR-0012 | 2026-12-25 | Redesign seluruh storefront, dua kanal checkout tamu, pelacakan, perbaikan hidrasi, 35 pengujian dan build lulus. | 0.3.0 | 05dad75–a66a343 |
 | CR-0010 | 2026-12-20 | Penyederhanaan alur belanja lintas usia: pencarian mobile berfungsi, aturan jadwal H+1 konsisten, kuantitas dibatasi stok, PDP mempunyai CTA utama yang jelas, checkout menjadi 3 tahap dengan validasi inline dan konfirmasi pesanan, serta keranjang memiliki semantics dialog dan label kontrol. | 0.3.0 | — |
 | CR-0009 | 2026-11-18 | Redesign storefront: primary `#C9A227`, hover `#DFC15A`, dim `#A88624`; shell, home, katalog, detail produk, modal, dan error state sinkron ke token gold mewah. Guard test Vitest mencegah regresi ke amber/yellow lama. | 0.3.0 | — |
 | CR-0008 | 2026-11-05 | Dynamic Product Customization Suite (Multi-Image, Varian Dinamis, Stok Aktual, & Spesifikasi Flora): Migrasi database backend & controller untuk gallery_urls, variants, specifications, stock, rating, review_count; Panel Admin Form & Detail mendukung visual media library picker multi-image, editor varian ukuran/tangkai + harga modifier, editor varian kertas wrapping, rating & spesifikasi detail; Storefront FE `/products/[slug]` merender thumbnail strip carousel otomatis, varian computed, indikator stok real-time, dan spesifikasi flora dinamis; Checkout ingestion membawa rincian varian ke API backend. Test 17/17 lulus, vue-tsc lulus | 0.3.0 | — |

@@ -26,7 +26,7 @@
 | T13 | Panel Admin Real-Time SSE & Channel Filter | CR-0004 | 2026-10-30 | Panel menerima notifikasi live order baru dari web & filter channel penjualan |
 | T20 | Redesign storefront gold mewah | CR-0009 | 2026-11-18 | Primary gold #C9A227, hover #DFC15A, dim #A88624, tanpa aksen kuning/amber lama |
 | T21 | Penyederhanaan alur belanja lintas usia | CR-0010 | 2026-12-20 | Pencarian mobile, batas stok, PDP ringkas, checkout 3 tahap, validasi inline, dan konfirmasi pesanan |
-| T22 | Redesign storefront Obsidian, Lotus Gold dan Warm Ivory | CR-0012 | 2026-12-25 | [ ] Enam tampilan utama, halaman pendukung, integrasi API dan verifikasi |
+| T22 | Redesign storefront Obsidian, Lotus Gold dan Warm Ivory | CR-0012 | 2026-12-25 | [x] Enam tampilan utama, halaman pendukung dan integrasi API. 35 pengujian serta build lulus |
 
 Urutan: T1 -> T2 -> T3 -> T4 -> T5. T4 bisa paralel dengan T3. T2 punya keputusan user dulu: situs mau publik atau tetap maintenance (BUG-0005).
 
