@@ -1,13 +1,15 @@
 # HappyBouquet — Status storefront
 
-Diperbarui 25 Desember 2026. Versi 0.3.0-dev. T22 dan CR-0012 selesai di cabang master lokal.
+Diperbarui 25 Desember 2026. Versi 0.3.0-dev. T22/CR-0012 selesai; implementasi CR-0013 tersedia dan menunggu verifikasi CI serta migrasi.
 
 ## Implementasi
+- CR-0014 — Tetapkan kriteria penerimaan checkout, katalog, GEO dan penerbitan metadata.
 - Seluruh halaman memakai Obsidian, Lotus Gold dan Warm Ivory. Font disajikan lokal oleh modul Google Fonts Nuxt.
 - Enam tampilan utama, menu ponsel dan tablet, komponen pendukung, footer resmi empat kelompok, kontak Leuwiliang serta SEO sudah diselaraskan.
 - Katalog mengikuti semua produk aktif API. Produk uji tetap ditampilkan atas keputusan pemilik. Banner yang gagal dimuat digantikan foto buket lokal.
 - Jadwal minimal H+1 WIB mengikuti durasi pre-order terlama. Keranjang dan favorit memakai penyimpanan perangkat.
 - Pesanan tamu kanal Web dan WhatsApp memakai POST /api/orders/public. Konfirmasi pembayaran manual tanpa nomor rekening. Konsultasi dan permintaan Warta Botani langsung ke WhatsApp.
+- Checkout CR-0013 mengirim ID produk/varian dan key idempotensi; API menghitung harga, ongkir estimasi, DP, dan stok dari database. Status publik mendukung DP/pelunasan dan cancel dengan pengembalian stok satu kali.
 - /tracking dan /lacak-pesanan menerima ?order= dan menampilkan status publik API. Cache produksi tetap Upstash.
 
 ## Verifikasi
@@ -17,6 +19,7 @@ Diperbarui 25 Desember 2026. Versi 0.3.0-dev. T22 dan CR-0012 selesai di cabang 
 
 ## Catatan rilis
 - Belum ada push, tag atau deploy. Buat artefak pada platform target melalui alur deploy yang ada. Build lokal menyertakan biner Sharp untuk Windows.
-- Penetapan stok, harga dan idempotensi di sisi server tetap dalam CR-0011. API saat ini menerima harga satuan dari klien. Ongkir dicatat di catatan dan dikonfirmasi admin.
+- CR-0013 menambahkan server-side pricing, stock reservation, idempotensi, dan kolom ongkir/jadwal. Implementasi menunggu migrasi serta CI; integrasi pelunasan dan pembukuan di panel/API tetap perlu disahkan sebelum rilis.
+- Verifikasi CR-0013 belum berjalan lokal: Node.js tidak aktif dan sandbox menolak akses NVM. Jalankan CI serta migrasi API sebelum rilis. Repo panel admin tidak tersedia di workspace ini; endpoint pelunasan perlu dipakai panel.
 - Saat audit, dua produk aktif merupakan produk uji, dua gambar banner tidak ditemukan dan promo sudah kedaluwarsa. Pengelolaan konten tetap melalui panel admin.
 - Riwayat tersedia di register, roadmap T22 dan CHANGELOG.md.

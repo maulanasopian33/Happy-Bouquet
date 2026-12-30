@@ -5,7 +5,8 @@ Baca hanya bagian "Terbuka" saat memulai sesi. Pindahkan baris selesai ke "Seles
 Sumber: audit menyeluruh 2026-10-19 & 2026-10-30. Detail analisis: `docs/04-delivery/roadmap.md`.
 
 ## Terbuka
-*Tidak ada isu terbuka saat ini.*
+- CR-0014 (2026-12-31) — Penerbitan katalog dan checkout dua tahap. Lihat CR-0014.md.
+- CR-0013 (2026-12-25) — Checkout publik server-priced, stock/idempotency transaction, ongkir/jadwal terstruktur, status pembayaran parsial, pelacakan aman, dan upload persisten saat deploy. Menunggu validasi CI/migrasi, sambungan pelunasan pada panel admin, dan pembukuan pesanan publik.
 
 ## Selesai
 | ID | Tanggal | Ringkasan | Versi | Commit/PR |

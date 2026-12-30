@@ -1,5 +1,7 @@
 # HappyBouquet - Roadmap Perbaikan Pasca-Audit
 
+- [x] T23 / CR-0014 · Tetapkan kriteria penerimaan checkout, katalog, GEO dan penerbitan metadata.
+
 | Proyek | HappyBouquet (happybouquet.web.id) |
 |---|---|
 | Versi | 0.1.0 (belum ditetapkan di package.json) |
@@ -27,6 +29,7 @@
 | T20 | Redesign storefront gold mewah | CR-0009 | 2026-11-18 | Primary gold #C9A227, hover #DFC15A, dim #A88624, tanpa aksen kuning/amber lama |
 | T21 | Penyederhanaan alur belanja lintas usia | CR-0010 | 2026-12-20 | Pencarian mobile, batas stok, PDP ringkas, checkout 3 tahap, validasi inline, dan konfirmasi pesanan |
 | T22 | Redesign storefront Obsidian, Lotus Gold dan Warm Ivory | CR-0012 | 2026-12-25 | [x] Enam tampilan utama, halaman pendukung dan integrasi API. 35 pengujian serta build lulus |
+| T23 | Checkout publik siap produksi | CR-0013 | 2026-12-25 | Backend menghitung harga/stok/ongkir, request idempotent, status pembayaran dan pembatalan aman; menunggu CI/migrasi dan sambungan panel admin |
 
 Urutan: T1 -> T2 -> T3 -> T4 -> T5. T4 bisa paralel dengan T3. T2 punya keputusan user dulu: situs mau publik atau tetap maintenance (BUG-0005).
 
