@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mapProduct } from '../composables/useProducts'
 import { activePromos } from '../composables/usePromos'
 import { optionsFor, earliestDate } from '../utils/productOptions'
-import { cartProblem, orderMessage, orderPattern, orderPayload, validPhone } from '../utils/checkout'
+import { cartProblem, orderMessage, orderPattern, orderPayload, sharedCartSchedule, validPhone } from '../utils/checkout'
 import type { CartItem } from '../stores/cart'
 
 const api = 'https://api.example.test/api'
@@ -72,6 +72,20 @@ describe('Katalog berdasarkan API', () => {
 })
 
 describe('Pesanan publik', () => {
+  it('hanya memakai jadwal awal jika semua item terjadwal sama', () => {
+    expect(
+      sharedCartSchedule([
+        { ...item, date: '2027-01-02', slot: 'Pagi' },
+        { ...item, date: '2027-01-02', slot: 'Pagi' },
+      ])
+    ).toEqual({ conflict: false, schedule: { date: '2027-01-02', slot: 'Pagi' } })
+    expect(
+      sharedCartSchedule([
+        { ...item, date: '2027-01-02', slot: 'Pagi' },
+        { ...item, date: '2027-01-03', slot: 'Sore' },
+      ])
+    ).toEqual({ conflict: true, schedule: undefined })
+  })
   it('menghitung H+1 dan pre-order dari tanggal WIB', () => {
     const now = Date.parse('2026-12-31T17:05:00Z')
     expect(earliestDate(0, now)).toBe('2027-01-02')
@@ -84,7 +98,7 @@ describe('Pesanan publik', () => {
     expect(orderPattern.test('HB-1234')).toBe(false)
   })
   it.each(['Web', 'WhatsApp'] as const)(
-    'mengirim harga satuan dan menjaga privasi kartu pada kanal %s',
+    'mengirim ID produk, opsi ongkir/pembayaran, dan menjaga privasi kartu pada kanal %s',
     (channel) => {
       const payload = orderPayload([{ ...item, greeting: 'Pesan pribadi' }], {
         name: 'Ayu',
@@ -94,16 +108,29 @@ describe('Pesanan publik', () => {
         slot: '',
         bank: 'QRIS',
         channel,
-        payment: { name: 'DP 50%', rate: 0.5 },
-        shipping: { name: 'Standar', cost: 15000 },
+        payment:
+          channel === 'Web'
+            ? { id: 'dp_50', name: 'DP 50%', rate: 0.5 }
+            : { id: 'full_payment', name: 'Pembayaran penuh', rate: 1 },
+        shipping: channel === 'Web' ? { id: 1, name: 'Standar', cost: 15000 } : undefined,
       })
       expect(payload.channel).toBe(channel)
-      expect(payload.items).toEqual([{ name: 'Buket', qty: 2, price: 120000 }])
-      expect(payload.notes).toContain('Pesan pribadi')
-      expect(payload.notes).toContain('15.000')
-      expect(payload.payment_type).toBe('dp')
+      expect(payload.items).toEqual([
+        { product_id: 2, qty: 2, variants: {}, greeting: 'Pesan pribadi' },
+      ])
+      expect(payload.items[0]).not.toHaveProperty('price')
+      expect(payload.shipping_option_id).toBe(channel === 'Web' ? 1 : undefined)
+      expect(payload.payment_method_id).toBe(channel === 'Web' ? 'dp_50' : undefined)
+      expect(payload.notes).not.toContain('Pesan pribadi')
+      expect(payload.notes).not.toContain('15.000')
+      expect(payload).not.toHaveProperty('payment_type')
       expect(payload.delivery_date).toBeUndefined()
-      expect(orderMessage(payload, 'HB-251226-1234', 255000, '/tracking')).toContain('240.000')
+      expect(orderMessage(payload, 'HB-251226-1234', 255000, '/tracking', [
+        { name: 'Buket', qty: 2, price: 120000 },
+      ])).toContain('240.000')
+      expect(orderMessage({ ...payload, delivery_date: '2027-01-02', delivery_slot: 'Pagi' }, 'HB-251226-1234', 255000, '/tracking', [
+        { name: 'Buket', qty: 2, price: 120000 },
+      ])).toContain('Pagi WIB')
     }
   )
 })

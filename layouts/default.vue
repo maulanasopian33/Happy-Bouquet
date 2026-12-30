@@ -12,7 +12,7 @@ watch(() => route.fullPath, () => cart.showCart(false))
     <HeaderMain />
     <main id="utama" class="grow"><slot /></main>
     <FooterMain />
-    <MobileBottomBar />
+    <MobileBottomBar v-if="route.path !== '/checkout'" />
     <a v-if="!route.path.startsWith('/products/') && route.path !== '/checkout'"
        :href="waHref('Halo HappyBouquet, saya ingin berkonsultasi tentang buket.')" target="_blank" rel="noopener"
        aria-label="Konsultasi melalui WhatsApp" class="floating-wa btn btn-wa" @click="trackChannelOutbound('WhatsApp')">

@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Rujuk ID: `docs/06-main
 ## [Unreleased] - 0.3.0
 
 ### Added
+- CR-0014 — Checkout Web dua langkah dan WhatsApp satu langkah memakai estimasi server, identitas opsi, hadiah, promo, izin pengingat, fokus keyboard dan bukti privat. Build dan 36 tes lulus.
 - CR-0014 — Tetapkan kriteria penerimaan checkout, katalog, GEO dan penerbitan metadata.
 - CR-0013 (2026-12-25) — Penguatan checkout publik: payload memakai ID produk/varian (bukan harga dari klien), key idempotensi bertahan saat retry, preflight CORS mengizinkan `Idempotency-Key`, request mengirim `X-Requested-With`, receipt memakai total API, ongkir/jadwal terstruktur, error terhubung aksesibel, dan tracking menampilkan slot serta pembatalan. CI storefront kini menjalankan test sebelum build. Validasi lokal menunggu Node.js aktif.
 - CR-0012 (2026-12-25) — Redesign seluruh storefront dengan palet Obsidian, Lotus Gold dan Warm Ivory. Katalog mengikuti API, pilihan produk menyesuaikan kategori, dan jadwal mengikuti H+1 WIB serta waktu pre-order. Checkout tamu mencatat pesanan Web dan WhatsApp dengan konfirmasi pembayaran manual. Pelacakan melalui /lacak-pesanan dan /tracking. Keranjang dan favorit bertahan setelah muat ulang. Verifikasi 35 pengujian dan build lulus. Tidak ada dependensi aplikasi baru.

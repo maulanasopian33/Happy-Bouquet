@@ -13,6 +13,7 @@ export interface CartItem {
   greeting?: string
   date?: string
   slot?: string
+  optionIds?: { size?: string; wrapping?: string; addons?: string[] }
   variants?: Record<string, string>
   cartItemId?: string // Identitas baris beserta pilihan produk
 }
@@ -45,7 +46,7 @@ export const useCartStore = defineStore('cart', () => {
     const left = (product.stock ?? 99) - quantityFor(product.id)
     if (left <= 0) return
     const quantity = Math.min(Math.max(1, product.quantity || 1), left)
-    const details = [product.variants || {}, product.greeting, product.date, product.slot]
+    const details = [product.variants || {}, product.greeting, product.date, product.slot, product.optionIds]
     const cartItemId =
       product.id +
       '-' +

@@ -3,6 +3,7 @@
 Diperbarui 25 Desember 2026. Versi 0.3.0-dev. T22/CR-0012 selesai; implementasi CR-0013 tersedia dan menunggu verifikasi CI serta migrasi.
 
 ## Implementasi
+- CR-0014 — Checkout Web dua langkah dan WhatsApp satu langkah memakai estimasi server, identitas opsi, hadiah, promo, izin pengingat, fokus keyboard dan bukti privat. Build dan 36 tes lulus.
 - CR-0014 — Tetapkan kriteria penerimaan checkout, katalog, GEO dan penerbitan metadata.
 - Seluruh halaman memakai Obsidian, Lotus Gold dan Warm Ivory. Font disajikan lokal oleh modul Google Fonts Nuxt.
 - Enam tampilan utama, menu ponsel dan tablet, komponen pendukung, footer resmi empat kelompok, kontak Leuwiliang serta SEO sudah diselaraskan.

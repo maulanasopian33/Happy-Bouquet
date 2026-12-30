@@ -1,5 +1,7 @@
 # HappyBouquet - Roadmap Perbaikan Pasca-Audit
 
+- [x] T23 / CR-0014 · Checkout Web dua langkah dan WhatsApp satu langkah memakai estimasi server, identitas opsi, hadiah, promo, izin pengingat, fokus keyboard dan bukti privat. Build dan 36 tes lulus.
+
 - [x] T23 / CR-0014 · Tetapkan kriteria penerimaan checkout, katalog, GEO dan penerbitan metadata.
 
 | Proyek | HappyBouquet (happybouquet.web.id) |

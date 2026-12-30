@@ -4,8 +4,17 @@ useSeo({ title: 'Lacak pesanan', robots: 'noindex, nofollow' })
 interface Tracking {
   order_number: string
   status: string
+  payment_status?: string
+  total_price?: number
+  shipping_cost?: number
+  paid_amount?: number
+  amount_due_now?: number
+  remaining_amount?: number
+  discount?: number
+  expired?: boolean
   customer_name: string
   delivery_date?: string
+  delivery_slot?: string
   items: { name: string; qty: number }[]
   tracking_steps: { status: string; label: string; done: boolean }[]
 }
@@ -27,7 +36,16 @@ async function lookup() {
   }
   loading.value = true
   try {
-    const res = await $fetch<{ data: Tracking }>(api + '/orders/track/' + number, { retry: 0, timeout: 12000 })
+    let token: string | undefined
+    try {
+      const key = 'happybouquet-checkout-receipt'
+      const saved = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key) || '{}')
+      if (saved.number === number && Date.now() - saved.savedAt < 7 * 86400000) token = saved.token
+    } catch { /* Pelacakan terbatas tetap tersedia. */ }
+    const res = await $fetch<{ data: Tracking }>(api + '/orders/track/' + number, {
+      method: token ? 'POST' : 'GET', body: token ? {token} : undefined,
+      headers: token ? { 'X-Requested-With': 'XMLHttpRequest' } : undefined, retry: 0, timeout: 12000,
+    })
     if (!res.data?.order_number) throw new Error()
     result.value = res.data
   } catch (e: any) {
@@ -67,21 +85,31 @@ watch(() => route.query.order, loadQuery)
           placeholder="HB-DDMMYY-XXXX"
           autocomplete="off"
           :aria-invalid="!!message"
+          :aria-describedby="message ? 'tracking-error' : undefined"
           :disabled="loading"
         />
       </label>
-      <p v-if="message" class="error-text" role="alert">{{ message }}</p>
+      <p v-if="message" id="tracking-error" class="error-text" role="alert">{{ message }}</p>
       <button class="btn" :disabled="loading">{{ loading ? 'Memeriksa…' : 'Cek status' }}</button>
     </form>
     <section v-if="result" class="panel flow" aria-live="polite">
       <h2 class="price">{{ result.order_number }}</h2>
       <p>
-        {{ result.customer_name }} <span v-if="result.delivery_date">• Jadwal {{ result.delivery_date }}</span>
+        {{ result.customer_name }}
+        <span v-if="result.delivery_date">
+          • Jadwal {{ result.delivery_date }}{{ result.delivery_slot ? ' • ' + result.delivery_slot + ' WIB' : '' }}
+        </span>
       </p>
       <ul>
         <li v-for="(i, n) in result.items" :key="n">{{ i.name }} × {{ i.qty }}</li>
       </ul>
-      <OrderTimeline :status="result.status" :steps="result.tracking_steps" />
+      <div v-if="result.payment_status" class="notice flow">
+        <strong>{{ ({unpaid:'Belum dibayar',partial:'DP diterima',paid:'Lunas',refunded:'Dana dikembalikan'} as Record<string,string>)[result.payment_status] }}</strong>
+        <p>Total {{ money(result.total_price || 0) }} • Ongkir {{ money(result.shipping_cost || 0) }} • Diskon {{ money(result.discount || 0) }}</p>
+        <p>Diterima {{ money(result.paid_amount || 0) }} • Sisa setelah DP {{ money(result.remaining_amount || 0) }}</p>
+        <p v-if="result.status === 'pending_payment'">Tagihan awal {{ money(result.amount_due_now || 0) }}. Tunggu petunjuk admin.</p>
+      </div>
+      <OrderTimeline :status="result.status" :expired="result.expired" :steps="result.tracking_steps" />
     </section>
     <a
       class="btn btn-wa justify-self-center"

@@ -66,7 +66,7 @@ watch(
         <NuxtLink to="/account" aria-label="Akun" class="icon-btn hidden sm:flex"
           ><Icon name="ph:user"
         /></NuxtLink>
-        <button class="basket relative sm:ml-2" aria-label="Buka keranjang" @click="cart.showCart()">
+        <button class="basket relative sm:ml-2" :aria-label="'Buka keranjang, ' + cart.totalItems + ' barang'" @click="cart.showCart()">
           <Icon name="ph:shopping-bag-open" class="text-[22px]" /><span class="hidden sm:inline">Keranjang</span>
           <ClientOnly
             ><span v-if="cart.totalItems" class="count">{{ cart.totalItems }}</span></ClientOnly

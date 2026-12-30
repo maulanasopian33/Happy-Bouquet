@@ -2,6 +2,8 @@
 // Terintegrasi dengan GET /api/settings dan Panel Admin (CR-0006 & CR-0007).
 
 export interface ShippingOption {
+  pickup?: boolean
+  zone?: string
   id: number
   name: string
   description: string
@@ -83,6 +85,7 @@ export interface StoreSettings {
   seo_robots_directive?: string
   seo_llms_summary?: string
   // Dynamic Content & CMS Settings (CR-0007)
+  delivery_rules?: string
   shipping_options?: string | ShippingOption[]
   payment_methods_config?: string | PaymentMethodConfig[]
   store_bank_accounts?: string | BankAccount[]

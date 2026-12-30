@@ -10,14 +10,26 @@ export interface CheckoutDetails {
   address: string
   date: string
   slot: string
-  shipping?: { name: string; cost: number }
-  payment: { name: string; rate: number }
+  shipping?: { id: number; name: string; cost: number }
+  payment: { id: string; name: string; rate: number }
+  recipient?: { name: string; phone: string }
+  promo?: string
+  reminders?: boolean
   bank: string
 }
 
 export const orderPattern = /^HB-\d{6}-\d{4}$/
 export const cleanPhone = (s: string) => s.replace(/[\s-]/g, '')
 export const validPhone = (s: string) => /^(?:\+?62|0)8\d{8,11}$/.test(cleanPhone(s))
+
+export function sharedCartSchedule(items: CartItem[]) {
+  const schedules = items
+    .filter((item) => item.date || item.slot)
+    .map((item) => ({ date: item.date || '', slot: item.slot || '' }))
+  const first = schedules[0]
+  const conflict = schedules.some((schedule) => schedule.date !== first?.date || schedule.slot !== first?.slot)
+  return { conflict, schedule: conflict ? undefined : first }
+}
 
 // Validasi ulang keranjang lama terhadap katalog saat ini, termasuk stok lintas varian.
 export function cartProblem(items: CartItem[], products: Product[]) {
@@ -54,26 +66,26 @@ export function cartProblem(items: CartItem[], products: Product[]) {
 
 export function orderPayload(items: CartItem[], details: CheckoutDetails) {
   const { shipping, payment, bank, date, slot } = details
-  const notes = [
-    ...items.map((i, n) => {
-      const fields = Object.entries(i.variants || {}).map(([k, v]) => k + ': ' + v)
-      if (i.greeting) fields.push('Kartu: ' + i.greeting)
-      return fields.length ? 'Item ' + (n + 1) + ' • ' + fields.join(' | ') : ''
-    }),
-    slot && 'Slot: ' + slot + ' WIB',
-    shipping && 'Pengiriman: ' + shipping.name + ' (estimasi ' + money(shipping.cost) + ')',
-    'Pembayaran: ' + payment.name + (bank ? ' • ' + bank : ''),
-  ]
-    .filter(Boolean)
-    .join('\n')
+  const notes = bank ? 'Preferensi metode: ' + bank : ''
   return {
+    promo_code: details.promo?.trim() || undefined,
+    recipient: details.recipient,
+    reminders: !!details.reminders,
     customer_name: details.name.trim(),
     customer_phone: cleanPhone(details.phone),
     delivery_address: details.address.trim() || undefined,
     delivery_date: date || undefined,
     notes,
-    items: items.map((i) => ({ name: i.name, qty: i.quantity, price: i.price })),
-    payment_type: payment.rate < 1 ? 'dp' : 'full',
+    items: items.map((i) => ({
+      product_id: i.id,
+      qty: i.quantity,
+      option_ids: i.optionIds,
+      variants: i.variants || {},
+      greeting: i.greeting || undefined,
+    })),
+    shipping_option_id: details.channel === 'Web' ? shipping?.id : undefined,
+    payment_method_id: details.channel === 'Web' ? payment.id : undefined,
+    delivery_slot: date && slot || undefined,
     channel: details.channel,
   }
 }
@@ -82,13 +94,17 @@ export function orderMessage(
   payload: ReturnType<typeof orderPayload>,
   number: string,
   total: number,
-  trackingUrl: string
+  trackingUrl: string,
+  orderItems: Array<{ name: string; qty: number; price: number }>
 ) {
   return [
     'Halo HappyBouquet, saya ingin mengonfirmasi pesanan ' + number + '.',
-    ...payload.items.map((i) => '• ' + i.name + ' × ' + i.qty + ' = ' + money(i.qty * i.price)),
+    ...orderItems.map((i) => '• ' + i.name + ' × ' + i.qty + ' = ' + money(i.qty * i.price)),
     payload.notes,
-    payload.delivery_date && 'Jadwal: ' + payload.delivery_date,
+    payload.delivery_date &&
+      'Jadwal: ' +
+        payload.delivery_date +
+        (payload.delivery_slot ? ' • ' + payload.delivery_slot + ' WIB' : ''),
     'Estimasi total: ' + money(total),
     'Mohon konfirmasi biaya dan petunjuk pembayaran.',
     'Lacak pesanan: ' + trackingUrl,

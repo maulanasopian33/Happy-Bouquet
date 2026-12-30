@@ -1,8 +1,18 @@
 <script setup lang="ts">
-defineProps<{ status: string; steps: { status: string; label: string; done: boolean }[] }>()
+defineProps<{
+  status: string
+  expired?: boolean
+  steps: { status: string; label: string; done: boolean }[]
+}>()
 </script>
 <template>
-  <p v-if="status === 'cancelled'" class="notice !text-danger font-bold">Pesanan dibatalkan</p>
+  <p v-if="status === 'cancelled'" class="notice !text-danger font-bold" role="status">
+    {{
+      expired
+        ? 'Batas pembayaran berakhir dan reservasi stok dilepas. Silakan buat pesanan baru.'
+        : 'Pesanan dibatalkan'
+    }}
+  </p>
   <ol v-else class="border-t border-line pt-5">
     <li
       v-for="step in steps"

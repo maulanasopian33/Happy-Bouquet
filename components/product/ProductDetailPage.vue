@@ -51,10 +51,16 @@ function add() {
     quantity: quantity.value,
     stock: p.stock,
     variants: variants.value,
+    optionIds: {
+      size: p.variants?.sizes?.some(s => s.id && s.id === selected.value?.id) ? String(selected.value?.id) : undefined,
+      wrapping: wrappings.find(w => w.name === wrap.value)?.id,
+      addons: chosen.value.every(a => p.variants?.addons?.some(o => o.id && o.id === a.id))
+        ? chosen.value.map(a => String(a.id)) : undefined,
+    },
     greeting: greeting.value.trim(),
     leadDays,
     date: date.value,
-    slot: slot.value,
+    slot: date.value ? slot.value : undefined,
   })
   quantity.value = 1
 }

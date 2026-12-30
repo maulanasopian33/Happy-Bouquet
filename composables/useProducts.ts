@@ -11,6 +11,7 @@ export interface ProductVariantItem {
 }
 
 export interface ProductWrappingItem {
+  id?: string
   name: string
   color: string
 }
