@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { manualOrderPattern, orderPattern } from '../utils/checkout'
+
 definePageMeta({ alias: ['/lacak-pesanan'] })
 useSeo({ title: 'Lacak pesanan', robots: 'noindex, nofollow' })
 interface Tracking {
@@ -22,6 +25,8 @@ const route = useRoute()
 const api = useRuntimeConfig().public.apiUrl
 const { waHref } = useStoreSettings()
 const query = ref('')
+const manualEmail = ref('')
+const isManualOrder = computed(() => manualOrderPattern.test(query.value.trim().toUpperCase()))
 const result = ref<Tracking>()
 const loading = ref(false)
 const message = ref('')
@@ -30,22 +35,41 @@ async function lookup() {
   result.value = undefined
   message.value = ''
   const number = query.value.trim().toUpperCase()
-  if (!orderPattern.test(number)) {
-    message.value = 'Periksa format nomor pesanan. Gunakan HB diikuti enam angka tanggal dan empat angka pesanan.'
+  const manualOrder = manualOrderPattern.test(number)
+  if (!orderPattern.test(number) && !manualOrder) {
+    message.value = 'Periksa format nomor pesanan. Gunakan HB-... untuk pesanan online atau ORD-... untuk pesanan manual.'
+    return
+  }
+  if (manualOrder && !manualEmail.value.trim()) {
+    message.value = 'Masukkan email yang digunakan saat pesanan manual dicatat.'
     return
   }
   loading.value = true
   try {
     let token: string | undefined
-    try {
-      const key = 'happybouquet-checkout-receipt'
-      const saved = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key) || '{}')
-      if (saved.number === number && Date.now() - saved.savedAt < 7 * 86400000) token = saved.token
-    } catch { /* Pelacakan terbatas tetap tersedia. */ }
-    const res = await $fetch<{ data: Tracking }>(api + '/orders/track/' + number, {
-      method: token ? 'POST' : 'GET', body: token ? {token} : undefined,
-      headers: token ? { 'X-Requested-With': 'XMLHttpRequest' } : undefined, retry: 0, timeout: 12000,
-    })
+    if (!manualOrder) {
+      try {
+        const key = 'happybouquet-checkout-receipt'
+        const saved = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key) || '{}')
+        if (saved.number === number && Date.now() - saved.savedAt < 7 * 86400000) token = saved.token
+      } catch { /* Pelacakan terbatas tetap tersedia. */ }
+    }
+    const url = api + '/orders/track/' + encodeURIComponent(number)
+    const res = manualOrder
+      ? await $fetch<{ data: Tracking }>(url, {
+          method: 'POST',
+          body: { email: manualEmail.value.trim() },
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          retry: 0,
+          timeout: 12000,
+        })
+      : await $fetch<{ data: Tracking }>(url, {
+          method: token ? 'POST' : 'GET',
+          body: token ? { token } : undefined,
+          headers: token ? { 'X-Requested-With': 'XMLHttpRequest' } : undefined,
+          retry: 0,
+          timeout: 12000,
+        })
     if (!res.data?.order_number) throw new Error()
     result.value = res.data
   } catch (e: any) {
@@ -60,8 +84,11 @@ async function lookup() {
   }
 }
 function loadQuery() {
-  query.value = String(route.query.order || '')
-  if (query.value) lookup()
+  query.value = String(route.query.order || '').toUpperCase()
+  if (manualOrderPattern.test(query.value)) {
+    result.value = undefined
+    message.value = 'Masukkan email yang digunakan saat pesanan manual dicatat.'
+  } else if (query.value) lookup()
   else {
     result.value = undefined
     message.value = ''
@@ -82,12 +109,27 @@ watch(() => route.query.order, loadQuery)
         <input
           v-model="query"
           class="input tabular-nums uppercase"
-          placeholder="HB-DDMMYY-XXXX"
+          :placeholder="isManualOrder ? 'ORD-YYYYMMDD-001' : 'HB-DDMMYY-XXXX'"
           autocomplete="off"
           :aria-invalid="!!message"
           :aria-describedby="message ? 'tracking-error' : undefined"
           :disabled="loading"
         />
+      </label>
+      <label v-if="isManualOrder" class="field"
+        >Email pelanggan
+        <input
+          v-model="manualEmail"
+          type="email"
+          class="input"
+          placeholder="nama@email.com"
+          autocomplete="email"
+          :aria-invalid="!!message"
+          :aria-describedby="message ? 'tracking-error' : undefined"
+          :disabled="loading"
+          required
+        />
+        <span class="text-sm leading-6 text-slate-600">Email ini harus sama dengan email yang dicatat admin saat membuat pesanan.</span>
       </label>
       <p v-if="message" id="tracking-error" class="error-text" role="alert">{{ message }}</p>
       <button class="btn" :disabled="loading">{{ loading ? 'Memeriksa…' : 'Cek status' }}</button>

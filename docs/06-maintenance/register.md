@@ -11,6 +11,7 @@ Sumber: audit menyeluruh 2026-10-19 & 2026-10-30. Detail analisis: `docs/04-deli
 ## Selesai
 | ID | Tanggal | Ringkasan | Versi | Commit/PR |
 |---|---|---|---|---|
+| CR-0015 | 2026-12-31 | Invoice privat order publik/manual dengan lifecycle pembayaran dan pelacakan order manual memakai verifikasi email. | 0.3.0 | — |
 | CR-0012 | 2026-12-25 | Redesign seluruh storefront, dua kanal checkout tamu, pelacakan, perbaikan hidrasi, 35 pengujian dan build lulus. | 0.3.0 | 05dad75–a66a343 |
 | CR-0010 | 2026-12-20 | Penyederhanaan alur belanja lintas usia: pencarian mobile berfungsi, aturan jadwal H+1 konsisten, kuantitas dibatasi stok, PDP mempunyai CTA utama yang jelas, checkout menjadi 3 tahap dengan validasi inline dan konfirmasi pesanan, serta keranjang memiliki semantics dialog dan label kontrol. | 0.3.0 | — |
 | CR-0009 | 2026-11-18 | Redesign storefront: primary `#C9A227`, hover `#DFC15A`, dim `#A88624`; shell, home, katalog, detail produk, modal, dan error state sinkron ke token gold mewah. Guard test Vitest mencegah regresi ke amber/yellow lama. | 0.3.0 | — |

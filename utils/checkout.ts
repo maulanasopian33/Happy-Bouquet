@@ -19,6 +19,7 @@ export interface CheckoutDetails {
 }
 
 export const orderPattern = /^HB-\d{6}-\d{4}$/
+export const manualOrderPattern = /^ORD-\d{8}-\d{3,}$/
 export const cleanPhone = (s: string) => s.replace(/[\s-]/g, '')
 export const validPhone = (s: string) => /^(?:\+?62|0)8\d{8,11}$/.test(cleanPhone(s))
 

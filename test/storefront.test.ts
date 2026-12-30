@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mapProduct } from '../composables/useProducts'
 import { activePromos } from '../composables/usePromos'
 import { optionsFor, earliestDate } from '../utils/productOptions'
-import { cartProblem, orderMessage, orderPattern, orderPayload, sharedCartSchedule, validPhone } from '../utils/checkout'
+import { cartProblem, manualOrderPattern, orderMessage, orderPattern, orderPayload, sharedCartSchedule, validPhone } from '../utils/checkout'
 import type { CartItem } from '../stores/cart'
 
 const api = 'https://api.example.test/api'
@@ -96,6 +96,8 @@ describe('Pesanan publik', () => {
     expect(validPhone('08')).toBe(false)
     expect(orderPattern.test('HB-251226-1234')).toBe(true)
     expect(orderPattern.test('HB-1234')).toBe(false)
+    expect(manualOrderPattern.test('ORD-20261230-001')).toBe(true)
+    expect(manualOrderPattern.test('ORD-20261230-01')).toBe(false)
   })
   it.each(['Web', 'WhatsApp'] as const)(
     'mengirim ID produk, opsi ongkir/pembayaran, dan menjaga privasi kartu pada kanal %s',
