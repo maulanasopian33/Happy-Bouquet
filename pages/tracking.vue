@@ -18,7 +18,7 @@ interface Tracking {
   customer_name: string
   delivery_date?: string
   delivery_slot?: string
-  items: { name: string; qty: number }[]
+  items: { name: string; qty: number; product_id?:number }[]
   tracking_steps: { status: string; label: string; done: boolean }[]
 }
 const route = useRoute()
@@ -30,6 +30,11 @@ const isManualOrder = computed(() => manualOrderPattern.test(query.value.trim().
 const result = ref<Tracking>()
 const loading = ref(false)
 const message = ref('')
+const proof = ref('')
+const reviewItems = computed(() => {
+  const items = (result.value?.items || []).filter((item):item is {product_id:number;name:string;qty:number} => !!item.product_id)
+  return [...new Map(items.map(item=>[item.product_id,item])).values()]
+})
 async function lookup() {
   if (loading.value) return
   result.value = undefined
@@ -71,6 +76,7 @@ async function lookup() {
           timeout: 12000,
         })
     if (!res.data?.order_number) throw new Error()
+    proof.value = token || ''
     result.value = res.data
   } catch (e: any) {
     message.value =
@@ -151,6 +157,9 @@ watch(() => route.query.order, loadQuery)
         <p>Diterima {{ money(result.paid_amount || 0) }} • Sisa setelah DP {{ money(result.remaining_amount || 0) }}</p>
         <p v-if="result.status === 'pending_payment'">Tagihan awal {{ money(result.amount_due_now || 0) }}. Tunggu petunjuk admin.</p>
       </div>
+      <template v-if="proof && result.status === 'completed' && result.payment_status === 'paid'">
+        <VerifiedReview v-for="item in reviewItems" :key="result.order_number + '-' + item.product_id" :item="item" :number="result.order_number" :token="proof" />
+      </template>
       <OrderTimeline :status="result.status" :expired="result.expired" :steps="result.tracking_steps" />
     </section>
     <a

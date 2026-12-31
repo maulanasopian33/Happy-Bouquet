@@ -3,6 +3,7 @@
 Diperbarui 25 Desember 2026. Versi 0.3.0-dev. T22/CR-0012 selesai; implementasi CR-0013 tersedia dan menunggu verifikasi CI serta migrasi.
 
 ## Implementasi
+- CR-0014 — Lacak pesanan selesai untuk mengulas produk. Hanya rating hasil moderasi ditampilkan di detail dan JSON-LD.
 - CR-0014 — Crawler mengikuti origin toko, status aktif dan noindex, area layanan dan kebijakan GPTBot. Sumber gagal memberi 503. Sitemap hanya menyertakan waktu perubahan yang tersedia.
 - CR-0014 — Katalog dan kategori memakai filter API, tautan halaman dan canonical, harga pilihan awal, metadata terbit, JSON-LD serta foto responsif. Verifikasi 39 tes dan SSR lokal.
 - CR-0014 — Checkout Web dua langkah dan WhatsApp satu langkah memakai estimasi server, identitas opsi, hadiah, promo, izin pengingat, fokus keyboard dan bukti privat. Build dan 36 tes lulus.

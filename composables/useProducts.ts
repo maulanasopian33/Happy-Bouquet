@@ -58,6 +58,7 @@ export interface Product {
   variants: ProductVariants | null
   rating?: number
   reviewCount?: number
+  reviews?: { rating:number; comment:string; createdAt:string }[]
   images: string[]
   galleryUrls?: string[]
   specifications?: ProductSpecifications | null
@@ -118,8 +119,9 @@ export const mapProduct = (p: any, apiUrl: string): Product => {
     description: /^(sadasd|test)$/i.test(p.description?.trim()) ? '' : p.description || '',
     stock: Math.max(0, Math.floor(Number(p.stock) || 0)),
     variants: parsedVariants || null,
-    rating: Number(p.review_count) > 0 && Number(p.rating) > 0 ? Number(p.rating) : undefined,
-    reviewCount: Number(p.review_count) || 0,
+    reviews:p.reviews,
+    rating: Array.isArray(p.reviews) && Number(p.review_count) > 0 && Number(p.rating) > 0 ? Number(p.rating) : undefined,
+    reviewCount: Array.isArray(p.reviews) ? Number(p.review_count) || 0 : 0,
     images: allImages.length > 0 ? allImages : [imageUrl],
     galleryUrls: extraImages,
     specifications: parsedSpecs || null,

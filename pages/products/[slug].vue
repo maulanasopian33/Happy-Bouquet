@@ -32,6 +32,13 @@ useSeo({
       <span class="truncate">{{ product.name }}</span>
     </nav>
     <ProductDetailPage :product="product" />
+    <section v-if="product.reviews?.length" class="section-space flow">
+      <h2>Ulasan pembeli terverifikasi</h2>
+      <article v-for="review in product.reviews" :key="review.createdAt" class="panel">
+        <strong>{{ review.rating }} dari 5 bintang</strong>
+        <p>{{ review.comment }}</p>
+      </article>
+    </section>
     <section v-if="related.length" class="section-space">
       <h2 class="mb-6">Buket serupa</h2>
       <ProductGrid :products="related" />

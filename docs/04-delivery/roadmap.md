@@ -1,5 +1,7 @@
 # HappyBouquet - Roadmap Perbaikan Pasca-Audit
 
+- [x] T23 / CR-0014 · Lacak pesanan selesai untuk mengulas produk. Hanya rating hasil moderasi ditampilkan di detail dan JSON-LD.
+
 - [x] T23 / CR-0014 · Crawler mengikuti origin toko, status aktif dan noindex, area layanan dan kebijakan GPTBot. Sumber gagal memberi 503. Sitemap hanya menyertakan waktu perubahan yang tersedia.
 
 - [x] T23 / CR-0014 · Katalog dan kategori memakai filter API, tautan halaman dan canonical, harga pilihan awal, metadata terbit, JSON-LD serta foto responsif. Verifikasi 39 tes dan SSR lokal.
