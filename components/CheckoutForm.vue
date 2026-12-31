@@ -62,7 +62,7 @@ const minDate = computed(() => {
   return earliestDate(leadDays.value + (rules.value.cutoff && now >= rules.value.cutoff ? 1 : 0))
 })
 const readable = (day:string) => new Intl.DateTimeFormat('id-ID', {
-  dateStyle: 'long', timeZone:'Asia/Jakarta',
+  dateStyle: 'full', timeZone:'Asia/Jakarta',
 }).format(new Date(day))
 watch(() => cart.items.length, length => {
   if (length && result.value) {
@@ -557,6 +557,7 @@ async function submit() {
         <fieldset :disabled="sending" class="flow">
           <p v-if="web" class="eyebrow">Langkah {{ step }} dari 2</p>
           <h2 ref="heading" tabindex="-1" class="scroll-mt-32">{{ web ? steps[step - 1] : 'Lanjutkan di WhatsApp' }}</h2>
+          <p v-if="webBlocked" role="status" class="notice">Pengiriman atau pembayaran Web belum tersedia. Anda dapat menggunakan WhatsApp.</p>
           <template v-if="step === 1">
             <p v-if="!web" class="text-muted">
               Kami akan membuat nomor pesanan. Alamat, jadwal, dan ongkir bisa Anda sepakati dengan admin saat
@@ -656,7 +657,7 @@ async function submit() {
               <strong>Pratinjau pesan</strong>
               <p>Halo HappyBouquet, saya ingin mengonfirmasi pesanan berikut.</p>
               <p v-for="(line, i) in lines" :key="i">{{ line }}</p>
-              <p v-if="form.date && form.slot">Jadwal {{ form.date }} • {{ form.slot }} WIB</p>
+              <p v-if="form.date && form.slot">Jadwal {{ form.date ? readable(form.date) : '' }} • {{ form.slot }} WIB</p>
               <p v-else-if="scheduleConflict">Pilih satu jadwal untuk seluruh pesanan.</p>
               <p v-else>Jadwal akan disepakati dengan admin.</p>
               <p>Subtotal {{ money(total) }}</p>
@@ -710,7 +711,7 @@ async function submit() {
             <p>{{ form.name }} • {{ form.phone }}</p>
             <p>{{ shipping?.pickup ? 'Ambil di toko' : form.address }}</p>
             <p v-if="gift">{{ recipient.name }} • {{ recipient.phone }}</p>
-            <p>{{ form.date }} • {{ form.slot }} WIB</p>
+            <p>{{ form.date ? readable(form.date) : '' }} • {{ form.slot }} WIB</p>
             <p>{{ shipping?.name }} • {{ payment?.name }} {{ bank }}</p>
           </div>
           <div v-if="webBlocked" class="error-text">

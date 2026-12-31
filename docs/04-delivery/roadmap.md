@@ -1,5 +1,7 @@
 # HappyBouquet - Roadmap Perbaikan Pasca-Audit
 
+- [x] T23 / CR-0014 · Jam dan hari libur mengikuti profil toko, kategori memiliki breadcrumb yang terlihat dan foto generik tidak dinyatakan sebagai foto produk. Pengembalian menunggu persetujuan indeks. Uji lokal 40 kasus dan 22 URL sitemap lulus.
+
 - [x] T23 / CR-0014 · Tautan Google Business /produk menuju slug resmi dengan 301. Pelacakan menyimpan hingga 20 bukti selama tujuh hari agar pembelian berikutnya tidak menghapus akses ulasan. Halaman pengiriman menjelaskan area, pickup dan jadwal.
 
 - [x] T23 / CR-0014 · Pencatatan aksi produk dan sesi checkout tanpa nomor order. Batasi Google Analytics pada domain produksi dan hilangkan query URL dari pageview.

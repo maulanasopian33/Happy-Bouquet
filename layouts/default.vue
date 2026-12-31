@@ -10,7 +10,7 @@ watch(() => route.fullPath, () => cart.showCart(false))
     <a class="sr-only focus:not-sr-only btn" href="#utama">Lewati ke isi halaman</a>
     <TickerBanner />
     <HeaderMain />
-    <main id="utama" class="grow"><slot /></main>
+    <main id="utama" class="grow"><slot /><StoreNotice /></main>
     <FooterMain />
     <MobileBottomBar v-if="route.path !== '/checkout'" />
     <a v-if="!route.path.startsWith('/products/') && route.path !== '/checkout'"
@@ -19,7 +19,6 @@ watch(() => route.fullPath, () => cart.showCart(false))
       <Icon name="ph:whatsapp-logo" class="!text-[29px]"/>
     </a>
     <ClientOnly><CartModal v-if="cart.isOpen" /></ClientOnly>
-    <StoreNotice />
   </div>
 </template>
 <style scoped>

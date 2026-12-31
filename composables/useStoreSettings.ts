@@ -98,6 +98,8 @@ export interface StoreSettings {
   store_faqs?: string | FaqItem[]
   about_brand_story?: string | BrandStory
   about_values?: string | BrandValue[]
+  page_returns_content?:string
+  policy_dates?:string
   page_shipping_content?: string
   page_terms_content?: string
   page_privacy_content?: string
@@ -144,10 +146,7 @@ export const useStoreSettings = () => {
     const s = { ...fallback, ...valid } as StoreSettings
     s.whatsapp_number = s.whatsapp_number.replace(/\D/g, '').replace(/^0/, '62') || fallback.whatsapp_number
     const profile = profileFrom(s.seo_profile)
-    if (profile.days?.length && profile.opens && profile.closes) {
-      const labels:Record<string,string> = { Monday:'Senin',Tuesday:'Selasa',Wednesday:'Rabu',Thursday:'Kamis',Friday:'Jumat',Saturday:'Sabtu',Sunday:'Minggu' }
-      s.hours = profile.days.map((d:string)=>labels[d]).join(', ') + ' • ' + profile.opens + '–' + profile.closes + ' WIB'
-    }
+    s.hours = openingLabel(profile,s.hours) || ''
     return s
   })
   const waHref = (text?: string) =>

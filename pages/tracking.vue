@@ -95,6 +95,11 @@ function loadQuery() {
 }
 onMounted(loadQuery)
 watch(() => route.query.order, loadQuery)
+function refreshStatus() {
+  if (proof.value && result.value && query.value === result.value.order_number && !['completed','cancelled'].includes(result.value.status)) lookup()
+}
+onMounted(()=>window.addEventListener('focus',refreshStatus))
+onBeforeUnmount(()=>window.removeEventListener('focus',refreshStatus))
 </script>
 <template>
   <div class="wrap page !max-w-3xl flow !gap-6">

@@ -65,6 +65,8 @@ function submit() {
   <div class="wrap page">
     <div class="eyebrow mb-2">Katalog HappyBouquet</div>
     <h1 class="display">{{ title }}</h1>
+    <p v-if="category" class="mt-3">{{ category.seo?.description || 'Pilih ' + category.name + ' dari koleksi yang tersedia dan periksa waktu persiapannya.' }}</p>
+    <nav v-if="category" aria-label="Jejak halaman" class="row my-3"><NuxtLink to="/">Beranda</NuxtLink> / <NuxtLink to="/products">Katalog</NuxtLink> / {{ selected }}</nav>
     <div class="row mt-6" aria-label="Kategori">
       <NuxtLink class="chip" to="/products" :aria-pressed="!selected">Semua</NuxtLink>
       <NuxtLink v-for="c in categories" :key="c.id" class="chip" :aria-pressed="c.id === category?.id" :to="categoryPath(c)">

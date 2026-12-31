@@ -35,7 +35,7 @@ export const useSeo = (options: SeoOptions = {}) => {
   const entry = computed(() => options.entry || settings.value.page_seo?.[pageKey(route.path)])
   const page = computed(() => route.path === '/products' || route.path.startsWith('/category/')
     ? Math.max(1, Math.floor(Number(route.query.page)) || 1) : 1)
-  const currentUrl = computed(() => baseUrl.value + (entry.value?.canonical_path || route.path)
+  const currentUrl = computed(() => baseUrl.value + (entry.value?.canonical_path || (route.path === '/tracking' ? '/lacak-pesanan' : route.path))
     + (page.value > 1 ? '?page=' + page.value : ''))
   const pageTitle = computed(() => {
     const s = settings.value
@@ -106,8 +106,12 @@ export const useSeo = (options: SeoOptions = {}) => {
           addressRegion:p.province, postalCode:p.postal_code, addressCountry:'ID' },
         areaServed:p.areas?.length ? p.areas : undefined, hasMap:p.maps,
         geo:p.latitude != null && p.longitude != null ? { '@type':'GeoCoordinates', latitude:p.latitude, longitude:p.longitude } : undefined,
-        openingHoursSpecification:p.days?.length && p.opens && p.closes
-          ? [{ '@type':'OpeningHoursSpecification', dayOfWeek:p.days, opens:p.opens, closes:p.closes }] : undefined,
+        openingHoursSpecification:openingTimes(p).map(slot=>({
+          '@type':'OpeningHoursSpecification', dayOfWeek:slot.day, opens:slot.opens, closes:slot.closes,
+        })),
+        specialOpeningHoursSpecification:profileFrom(s.delivery_rules).holidays?.map((date:string)=>({
+          '@type':'OpeningHoursSpecification',validFrom:date,validThrough:date,opens:'00:00',closes:'00:00',
+        })),
         sameAs:[s.instagram_url,s.tiktok_url].filter(url => url?.startsWith('https://')),
       })
       if (route.path === '/') schemas.push({
@@ -128,8 +132,9 @@ export const useSeo = (options: SeoOptions = {}) => {
       schemas.push({
         '@context': 'https://schema.org',
         '@type': 'Product',
+        '@id': baseUrl.value + '/#product-' + prod.sku,
         name: prod.name,
-        image: imageUrl(prod.image, config.public.apiUrl, baseUrl.value),
+        image: prod.image && prod.image !== '/default.png' ? imageUrl(prod.image, config.public.apiUrl, baseUrl.value) : undefined,
         description: prod.description || pageDescription.value,
         sku: prod.sku || `HB-${prod.name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()}`,
         brand: {

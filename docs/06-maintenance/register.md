@@ -5,12 +5,12 @@ Baca hanya bagian "Terbuka" saat memulai sesi. Pindahkan baris selesai ke "Seles
 Sumber: audit menyeluruh 2026-10-19 & 2026-10-30. Detail analisis: `docs/04-delivery/roadmap.md`.
 
 ## Terbuka
-- CR-0014 (2026-12-31) — Penerbitan katalog dan checkout dua tahap. Lihat CR-0014.md.
-- CR-0013 (2026-12-25) — Checkout publik server-priced, stock/idempotency transaction, ongkir/jadwal terstruktur, status pembayaran parsial, pelacakan aman, dan upload persisten saat deploy. Menunggu validasi CI/migrasi, sambungan pelunasan pada panel admin, dan pembukuan pesanan publik.
+- CR-0013 — Verifikasi CI, migrasi dan persistensi upload pada hosting. Checkout, pelunasan dan jurnal sudah diuji lokal lewat CR-0014.
 
 ## Selesai
 | ID | Tanggal | Ringkasan | Versi | Commit/PR |
 |---|---|---|---|---|
+| CR-0014 | 2026-12-31 | Checkout tamu dua langkah, bukti, katalog SSR, publikasi SEO per target, GEO, JSON-LD, sitemap dan LLM. | 0.3.0-dev | — |
 | CR-0015 | 2026-12-31 | Invoice privat order publik/manual dengan lifecycle pembayaran dan pelacakan order manual memakai verifikasi email. | 0.3.0 | — |
 | CR-0012 | 2026-12-25 | Redesign seluruh storefront, dua kanal checkout tamu, pelacakan, perbaikan hidrasi, 35 pengujian dan build lulus. | 0.3.0 | 05dad75–a66a343 |
 | CR-0010 | 2026-12-20 | Penyederhanaan alur belanja lintas usia: pencarian mobile berfungsi, aturan jadwal H+1 konsisten, kuantitas dibatasi stok, PDP mempunyai CTA utama yang jelas, checkout menjadi 3 tahap dengan validasi inline dan konfirmasi pesanan, serta keranjang memiliki semantics dialog dan label kontrol. | 0.3.0 | — |

@@ -1,8 +1,9 @@
 # HappyBouquet — Status storefront
 
-Diperbarui 25 Desember 2026. Versi 0.3.0-dev. T22/CR-0012 selesai; implementasi CR-0013 tersedia dan menunggu verifikasi CI serta migrasi.
+Diperbarui 31 Desember 2026. CR-0014 dan CR-0015 diuji di lingkungan lokal. Migrasi produksi masih diperlukan.
 
 ## Implementasi
+- CR-0014 — Jam dan hari libur mengikuti profil toko, kategori memiliki breadcrumb yang terlihat dan foto generik tidak dinyatakan sebagai foto produk. Pengembalian menunggu persetujuan indeks. Uji lokal 40 kasus dan 22 URL sitemap lulus.
 - CR-0014 — Tautan Google Business /produk menuju slug resmi dengan 301. Pelacakan menyimpan hingga 20 bukti selama tujuh hari agar pembelian berikutnya tidak menghapus akses ulasan. Halaman pengiriman menjelaskan area, pickup dan jadwal.
 - CR-0014 — Pencatatan aksi produk dan sesi checkout tanpa nomor order. Batasi Google Analytics pada domain produksi dan hilangkan query URL dari pageview.
 - CR-0014 — Lacak pesanan selesai untuk mengulas produk. Hanya rating hasil moderasi ditampilkan di detail dan JSON-LD.
@@ -19,13 +20,13 @@ Diperbarui 25 Desember 2026. Versi 0.3.0-dev. T22/CR-0012 selesai; implementasi 
 - /tracking dan /lacak-pesanan menerima ?order= dan menampilkan status publik API. Cache produksi tetap Upstash.
 
 ## Verifikasi
-- npm test lulus 35 pengujian dalam lima berkas, dilanjutkan npm run build yang lulus di Windows x64.
+- Verifikasi CR-0014 lulus 40 pengujian dalam enam berkas dan build Windows x64. Pemeriksaan Chrome pada 360 piksel mencakup pembelian kedua, pelacakan privat, DP, pelunasan, moderasi dan publikasi SEO.
 - Chrome lokal memeriksa 21 rute pada 360, 390, 640, 768, 1024, 1280, dan 1440 piksel. Tidak ditemukan luapan horizontal atau peringatan hidrasi pada pemeriksaan akhir.
 - Simulasi API lokal mencakup keranjang, pilihan produk, kedua jalur checkout, respons 422, pelacakan, pembatalan, dan respons 429. Tidak ada pesanan produksi yang dibuat.
 
 ## Catatan rilis
-- Belum ada push, tag atau deploy. Buat artefak pada platform target melalui alur deploy yang ada. Build lokal menyertakan biner Sharp untuk Windows.
-- CR-0013 menambahkan server-side pricing, stock reservation, idempotensi, dan kolom ongkir/jadwal. Implementasi menunggu migrasi serta CI; integrasi pelunasan dan pembukuan di panel/API tetap perlu disahkan sebelum rilis.
+- Commit telah dikirim ke master tanpa tag atau deploy. Buat artefak pada platform target karena Sharp bergantung pada arsitektur.
+- Jalankan migrasi API terlebih dahulu dan verifikasi konfigurasi Upstash, worker reservasi, kas awal serta perizinan indeks sebelum rilis.
 - Verifikasi CR-0013 belum berjalan lokal: Node.js tidak aktif dan sandbox menolak akses NVM. Jalankan CI serta migrasi API sebelum rilis. Repo panel admin tidak tersedia di workspace ini; endpoint pelunasan perlu dipakai panel.
 - Saat audit, dua produk aktif merupakan produk uji, dua gambar banner tidak ditemukan dan promo sudah kedaluwarsa. Pengelolaan konten tetap melalui panel admin.
 - Riwayat tersedia di register, roadmap T22 dan CHANGELOG.md.

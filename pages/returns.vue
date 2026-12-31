@@ -49,7 +49,8 @@ const refundFaqs = [
 ]
 </script>
 <template>
-  <StorePolicy title="Pengembalian dan penggantian">
+  <StorePolicy title="Pengembalian dan penggantian" :content="settings.page_returns_content">
+    <template v-if="!settings.page_returns_content">
     <section class="panel flow">
       <h2>Cara mengajukan klaim</h2>
       <p>Untuk bunga segar, ajukan klaim paling lambat 2 jam setelah paket diterima.</p>
@@ -79,5 +80,6 @@ const refundFaqs = [
       <summary class="font-bold">{{ q.q }}</summary>
       {{ q.a }}
     </details>
+    </template>
   </StorePolicy>
 </template>

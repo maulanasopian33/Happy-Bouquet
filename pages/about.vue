@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { brandStory, brandValues, faqs } = useStoreSettings()
+const { settings, brandStory, brandValues, faqs } = useStoreSettings()
 useSeo({
   title: 'Tentang kami',
   get faqs() {
@@ -12,11 +12,11 @@ useSeo({
     <section class="grid md:grid-cols-[1fr_340px] gap-8 items-center mb-10">
       <div class="flow max-w-2xl">
         <p class="eyebrow">Tentang kami</p>
-        <h1 class="display">{{ brandStory?.title || 'HappyBouquet Leuwiliang' }}</h1>
+        <h1 class="display">{{ brandStory?.title || settings.brand_name }}</h1>
         <p>
           {{
             brandStory?.story_p1 ||
-            'Di Leuwiliang, Kabupaten Bogor, kami merangkai buket bunga, uang, snack, dan hampers sesuai momen dan pesan yang ingin Anda sampaikan.'
+            'Kami merangkai buket bunga, uang, snack, dan hampers sesuai momen dan pesan yang ingin Anda sampaikan.'
           }}
         </p>
         <p v-if="brandStory?.story_p2">{{ brandStory.story_p2 }}</p>

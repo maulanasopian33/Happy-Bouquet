@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import { categoryPath, imageUrl, indexRule, pageKey, profileFrom, publicOrigin } from '../../utils/publication'
+import { categoryPath, imageUrl, indexRule, openingLabel, pageKey, profileFrom, publicOrigin } from '../../utils/publication'
 import { initialPrice } from '../../utils/productOptions'
 
 const paths = ['/','/products','/about','/contact','/faq','/shipping','/privacy','/terms','/returns','/links','/blog','/promo']
@@ -60,7 +60,7 @@ export async function llms(event:H3Event, full:boolean) {
   setHeader(event,'Content-Type','text/markdown; charset=utf-8')
   if (!entries.length) return '# Publikasi dinonaktifkan\n'
   const profile = profileFrom(store.seo_profile)
-  const hours = profile.days?.length ? profile.days.join(', ') + ' ' + profile.opens + '–' + profile.closes + ' WIB' : store.hours
+  const hours = openingLabel(profile,store.hours)
   const lines = ['# ' + markdown(store.brand_name || 'HappyBouquet'),'',
     '> ' + markdown(store.seo_llms_summary || store.seo_meta_description || 'Katalog buket dan hadiah'),
     '', ...[store.address,hours,profile.areas?.join(', '),store.email].filter(Boolean).map(v=>'- ' + markdown(v)),
