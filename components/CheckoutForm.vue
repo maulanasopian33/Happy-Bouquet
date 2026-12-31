@@ -169,6 +169,7 @@ function storeReceipt(receipt: CheckoutReceipt) {
   }
   try {
     localStorage.setItem(receiptStorageKey, JSON.stringify(stored))
+    rememberProof(localStorage,stored)
     try {
       sessionStorage.removeItem(receiptStorageKey)
     } catch {
@@ -178,6 +179,7 @@ function storeReceipt(receipt: CheckoutReceipt) {
   } catch {
     try {
       sessionStorage.setItem(receiptStorageKey, JSON.stringify(stored))
+      rememberProof(sessionStorage,stored)
     } catch {
       return false
     }

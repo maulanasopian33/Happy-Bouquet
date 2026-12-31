@@ -1,5 +1,7 @@
 # HappyBouquet - Roadmap Perbaikan Pasca-Audit
 
+- [x] T23 / CR-0014 · Tautan Google Business /produk menuju slug resmi dengan 301. Pelacakan menyimpan hingga 20 bukti selama tujuh hari agar pembelian berikutnya tidak menghapus akses ulasan. Halaman pengiriman menjelaskan area, pickup dan jadwal.
+
 - [x] T23 / CR-0014 · Pencatatan aksi produk dan sesi checkout tanpa nomor order. Batasi Google Analytics pada domain produksi dan hilangkan query URL dari pageview.
 
 - [x] T23 / CR-0014 · Lacak pesanan selesai untuk mengulas produk. Hanya rating hasil moderasi ditampilkan di detail dan JSON-LD.

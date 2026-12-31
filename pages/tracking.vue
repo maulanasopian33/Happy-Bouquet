@@ -51,14 +51,7 @@ async function lookup() {
   }
   loading.value = true
   try {
-    let token: string | undefined
-    if (!manualOrder) {
-      try {
-        const key = 'happybouquet-checkout-receipt'
-        const saved = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key) || '{}')
-        if (saved.number === number && Date.now() - saved.savedAt < 7 * 86400000) token = saved.token
-      } catch { /* Pelacakan terbatas tetap tersedia. */ }
-    }
+    const token = manualOrder ? undefined : findProof(number)
     const url = api + '/orders/track/' + encodeURIComponent(number)
     const res = manualOrder
       ? await $fetch<{ data: Tracking }>(url, {
