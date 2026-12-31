@@ -4,7 +4,8 @@ const { product: p } = defineProps<{ product: Product }>()
 const cart = useCartStore()
 const wishlist = useWishlistStore()
 const { notify } = useNotice()
-const { trackChannelOutbound } = useAnalytics()
+const { trackChannelOutbound, trackAction } = useAnalytics()
+onMounted(() => trackAction('product_view',{product_id:p.id}))
 const { waHref } = useStoreSettings()
 const photo = ref(0)
 const { label, sizes, wrappings, addons } = optionsFor(p)
@@ -43,6 +44,7 @@ watch(available, (n) => {
 function add() {
   if (!available.value || quantity.value > available.value) return
   if (date.value && date.value < earliestDate(leadDays)) return notify('Pilih jadwal yang masih tersedia.')
+  trackAction('add_to_cart',{product_id:p.id})
   cart.addItem({
     id: p.id,
     name: p.name,

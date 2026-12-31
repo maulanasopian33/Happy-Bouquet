@@ -12,7 +12,7 @@ const {
   error: settingsError,
   refresh: reloadSettings,
 } = useStoreSettings()
-const { trackAction } = useAnalytics()
+const { trackAction, getSessionId } = useAnalytics()
 const api = useRuntimeConfig().public.apiUrl
 type CheckoutReceipt = {
   number: string
@@ -417,7 +417,7 @@ async function submit() {
       }
     }>(api + '/orders/public', {
       method: 'POST',
-      body: { ...payload, quote_version: quote.value.version, idempotency_key: idempotencyKey },
+      body: { ...payload, analytics_session:getSessionId(), quote_version: quote.value.version, idempotency_key: idempotencyKey },
       headers: {
         'Idempotency-Key': idempotencyKey,
         'X-Requested-With': 'XMLHttpRequest',

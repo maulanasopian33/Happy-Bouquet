@@ -65,7 +65,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     // 1. Google Analytics (if gaId provided)
     if (window.gtag && config.public.gaId) {
       window.gtag('event', 'page_view', {
-        page_location: window.location.href,
+        page_location: window.location.origin + window.location.pathname,
+        page_referrer: '',
         page_path: window.location.pathname,
         page_title: document.title,
       })
@@ -79,7 +80,11 @@ export default defineNuxtPlugin((nuxtApp) => {
         url: window.location.pathname,
         event_type: 'pageview',
         page_title: document.title,
-        referrer: document.referrer || '',
+        utm:Object.fromEntries(['source','medium','campaign'].flatMap(key=>{
+          const value = new URLSearchParams(location.search).get('utm_' + key)
+          return value && /^[a-zA-Z0-9_.-]{1,80}$/.test(value) ? [[key,value]] : []
+        })),
+        referrer: document.referrer ? new URL(document.referrer).origin : '',
         ...getTelemetry(),
       }
 
