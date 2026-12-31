@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const wishlist = useWishlistStore()
-const { data, error, status, refresh } = useCatalog()
+const { data, error, status, refresh } = useCatalog(() => wishlist.items.map(i=>i.id))
 const products = computed(() => (data.value || []).filter((p) => wishlist.isWishlisted(p.id)))
 useSeo({ title: 'Buket favorit', robots: 'noindex, follow' })
 </script>

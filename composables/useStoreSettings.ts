@@ -75,6 +75,9 @@ export interface StoreSettings {
   shopee_url: string
   tiktok_shop_url: string
   // SEO & Webmaster Settings (CR-0006)
+  page_seo?: Record<string, import('../utils/publication').SeoEntry>
+  seo_profile?: string
+  seo_title_pattern?: string
   seo_meta_title?: string
   seo_meta_description?: string
   seo_meta_keywords?: string
@@ -139,8 +142,12 @@ export const useStoreSettings = () => {
     const raw = data.value?.data
     const valid = Object.fromEntries(Object.entries(raw || {}).filter(([, v]) => v != null && v !== ''))
     const s = { ...fallback, ...valid } as StoreSettings
-    if (!/leuwiliang/i.test(s.address)) s.address = fallback.address
     s.whatsapp_number = s.whatsapp_number.replace(/\D/g, '').replace(/^0/, '62') || fallback.whatsapp_number
+    const profile = profileFrom(s.seo_profile)
+    if (profile.days?.length && profile.opens && profile.closes) {
+      const labels:Record<string,string> = { Monday:'Senin',Tuesday:'Selasa',Wednesday:'Rabu',Thursday:'Kamis',Friday:'Jumat',Saturday:'Sabtu',Sunday:'Minggu' }
+      s.hours = profile.days.map((d:string)=>labels[d]).join(', ') + ' • ' + profile.opens + '–' + profile.closes + ' WIB'
+    }
     return s
   })
   const waHref = (text?: string) =>
@@ -180,7 +187,7 @@ export const useStoreSettings = () => {
   })
   const brandStory = computed<BrandStory | null>(() => {
     const story = safeJsonParse(settings.value.about_brand_story)
-    return story?.story_p1 && !/jakarta/i.test(JSON.stringify(story)) ? story : null
+    return story?.story_p1 ? story : null
   })
   const brandValues = computed(() => list<BrandValue>(settings.value.about_values))
   return {

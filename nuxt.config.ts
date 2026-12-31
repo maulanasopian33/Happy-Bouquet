@@ -6,6 +6,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: ["@/assets/css/main.css"],
   modules: ['@pinia/nuxt', "@nuxt/icon", '@nuxtjs/google-fonts', '@nuxt/image'],
+  image: { domains: [new URL(process.env.NUXT_API_URL || 'http://localhost:5000/api').hostname] },
   googleFonts: {
     families: {
       'Plus Jakarta Sans': [400, 500, 600, 700, 800],
@@ -42,28 +43,9 @@ export default defineNuxtConfig({
       }
     },
 
-    // Landing Page — konten statis (hero, promo, testimoni).
-    // Cache 24 jam; sangat jarang berubah, ideal untuk SWR.
-    '/': { swr: 86400 },
-
-    // Halaman Produk (index & detail) — berubah saat ada produk baru/update harga.
-    // Cache 1 jam; cukup fresh untuk e-commerce dengan update ringan.
-    '/products': { swr: 3600 },
-    '/products/**': { swr: 3600 },
-    '/category/**': { swr: 3600 },
-
-    // Halaman statis — hampir tidak pernah berubah.
-    // Cache 7 hari; ideal untuk konten legal & brand.
-    '/about': { swr: 604800 },
-    '/shipping': { swr: 604800 },
-    '/privacy': { swr: 604800 },
-    '/terms': { swr: 604800 },
-    '/faq': { swr: 604800 },
-    '/contact': { swr: 604800 },
-    '/blog': { swr: 604800 },
-    '/blog/**': { swr: 604800 },
-    '/links': { swr: 604800 },
-
+    // HTML dan metadata mengikuti perubahan stok dan panel pada permintaan berikutnya.
+    '/products/**': { cache:false },
+    '/category/**': { cache:false },
     // API Routes & halaman dinamis — JANGAN di-cache di sini.
     '/api/**': { cache: false },
     '/checkout/**': { cache: false },
@@ -71,7 +53,7 @@ export default defineNuxtConfig({
     '/account': { cache: false },
     '/wishlist': { cache: false },
     '/promo': { cache: false },
-    '/returns': { swr: 604800 },
+    '/returns': { cache: false },
     '/checkout': { cache: false },
     '/lacak-pesanan': { cache: false },
     '/tracking': { cache: false },

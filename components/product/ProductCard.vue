@@ -21,7 +21,7 @@ function toggle(product: Product) {
         <div class="text-xs text-bronze font-bold mb-1">{{ product.category || 'Koleksi' }}</div>
         <h3 class="text-[15px] md:text-lg line-clamp-2 min-h-[2.7em] !leading-[1.35]">{{ product.name }}</h3>
         <div class="between mt-2 flex-wrap">
-          <span class="price text-base sm:text-lg">{{ money(product.price) }}</span>
+          <span class="price text-base sm:text-lg">{{ money(initialPrice(product)) }}</span>
           <span v-if="product.rating" class="text-xs font-bold"
             ><Icon name="ph:star-fill" class="text-gold" /> {{ product.rating }} ({{ product.reviewCount }})</span
           >

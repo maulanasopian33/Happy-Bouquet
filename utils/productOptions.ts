@@ -34,3 +34,5 @@ export function earliestDate(days = 1, now = Date.now()) {
   const dayMs = 86400000
   return new Date(now + 7 * 3600000 + Math.max(1, Math.ceil(Number(days) || 1)) * dayMs).toISOString().slice(0, 10)
 }
+
+export const initialPrice = (product: Product) => product.price + (optionsFor(product).sizes[0]?.price || 0)

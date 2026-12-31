@@ -44,11 +44,11 @@ useSeo({
           :key="item.id"
           class="category card"
           :to="
-            item.product
-              ? { path: '/products', query: { cat: item.name } }
+            item.product_count
+              ? categoryPath(item)
               : waHref('Halo HappyBouquet, apakah saya bisa memesan ' + item.name + ' kustom?')
           "
-          :target="item.product ? undefined : '_blank'"
+          :target="item.product_count ? undefined : '_blank'"
         >
           <ProductPhoto
             v-if="item.product"
@@ -61,7 +61,7 @@ useSeo({
           </div>
           <div>
             <strong class="block">{{ item.name }}</strong
-            ><small class="text-bronze">{{ item.product ? 'Lihat koleksi' : 'Tanya via WA' }} ↗</small>
+            ><small class="text-bronze">{{ item.product_count ? 'Lihat koleksi' : 'Tanya via WA' }} ↗</small>
           </div>
         </NuxtLink>
       </div>

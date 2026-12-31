@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Rujuk ID: `docs/06-main
 ## [Unreleased] - 0.3.0
 
 ### Added
+- CR-0014 — Katalog dan kategori memakai filter API, tautan halaman dan canonical, harga pilihan awal, metadata terbit, JSON-LD serta foto responsif. Verifikasi 39 tes dan SSR lokal.
 - CR-0014 — Checkout Web dua langkah dan WhatsApp satu langkah memakai estimasi server, identitas opsi, hadiah, promo, izin pengingat, fokus keyboard dan bukti privat. Build dan 36 tes lulus.
 - CR-0014 — Tetapkan kriteria penerimaan checkout, katalog, GEO dan penerbitan metadata.
 - CR-0013 (2026-12-25) — Penguatan checkout publik: payload memakai ID produk/varian (bukan harga dari klien), key idempotensi bertahan saat retry, preflight CORS mengizinkan `Idempotency-Key`, request mengirim `X-Requested-With`, receipt memakai total API, ongkir/jadwal terstruktur, error terhubung aksesibel, dan tracking menampilkan slot serta pembatalan. CI storefront kini menjalankan test sebelum build. Validasi lokal menunggu Node.js aktif.

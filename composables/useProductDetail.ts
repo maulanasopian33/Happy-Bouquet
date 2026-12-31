@@ -1,28 +1,11 @@
 import type { Ref } from 'vue'
-import type { Product } from './useProducts'
 
 export const useProductDetail = (slug: Ref<string>) => {
   const api = useRuntimeConfig().public.apiUrl
-  return useAsyncData(
-    () => 'product:' + slug.value,
-    async () => {
-      const key = slug.value
-      const active = $fetch<{ data: any[] }>(api + '/products?active=true')
-        .then((res) => res.data.map((p) => mapProduct(p, api)))
-        .catch(() => [] as Product[])
-      const [list, detail] = await Promise.all([
-        active,
-        /^\d+$/.test(key) ? undefined : $fetch<{ data: any }>(api + '/products/slug/' + encodeURIComponent(key)),
-      ])
-      const product =
-        detail?.data && detail.data.is_active !== false
-          ? mapProduct(detail.data, api)
-          : list.find((p) => String(p.id) === key)
-      if (!product) throw createError({ statusCode: 404, statusMessage: 'Produk tidak ditemukan' })
-      const related = list
-        .filter((p) => p.category === product.category && p.id !== product.id && p.stock > 0)
-        .slice(0, 4)
-      return { product, related }
-    }
-  )
+  return useAsyncData(() => 'product:' + slug.value, async () => {
+    const result = await $fetch<{data:any}>(api + '/products/slug/' + encodeURIComponent(slug.value), {retry:0})
+      .catch(error => { throw createError({statusCode:error.statusCode === 404 ? 404 : 503, statusMessage:'Produk tidak tersedia'}) })
+    if (!result.data?.is_active) throw createError({statusCode:404,statusMessage:'Produk tidak ditemukan'})
+    return { product:mapProduct(result.data,api), related:(result.data.related || []).map((p:any) => mapProduct(p,api)) }
+  })
 }

@@ -47,6 +47,7 @@ export interface ProductSpecifications {
 
 export interface Product {
   id: number
+  seo?: import('../utils/publication').SeoEntry
   slug: string
   name: string
   price: number
@@ -101,6 +102,7 @@ export const mapProduct = (p: any, apiUrl: string): Product => {
 
   return {
     id: p.id,
+    seo:p.seo,
     slug:
       p.slug ||
       (p.name
@@ -129,15 +131,23 @@ export const mapProduct = (p: any, apiUrl: string): Product => {
   }
 }
 
-export function useCatalog() {
-  const apiUrl = useRuntimeConfig().public.apiUrl
-  return useAsyncData<Product[]>('active-catalog', async () => {
-    const response = await $fetch<{ data: any[] }>(apiUrl + '/products?active=true')
-    return response.data.filter((p) => p.is_active !== false).map((p) => mapProduct(p, apiUrl))
+export function useCatalog(ids?: () => number[]) {
+  const api = useRuntimeConfig().public.apiUrl
+  return useAsyncData(() => ids ? 'wishlist:' + ids().join(',') : 'featured', async () => {
+    const selected = ids?.()
+    const items: Product[] = []
+    for (let offset=0; offset<(selected?.length ?? 1); offset+=100) {
+      const response = await $fetch<{data:{rows:any[]}}>(api + '/products', {query:{
+        active:true,limit:selected ? 100 : 24, ids:selected?.slice(offset,offset+100).join(','),
+        stock:selected ? undefined : 'available',
+      }})
+      items.push(...response.data.rows.map(p=>mapProduct(p,api)))
+    }
+    return items
   })
 }
 
 export function useCategories() {
   const apiUrl = useRuntimeConfig().public.apiUrl
-  return useFetch<{ data: { id: number; name: string }[] }>(apiUrl + '/categories', { key: 'store-categories' })
+  return useFetch<{ data: { id: number; name: string; product_count:number; seo?:import('../utils/publication').SeoEntry }[] }>(apiUrl + '/categories', { key: 'store-categories' })
 }

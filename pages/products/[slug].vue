@@ -5,13 +5,16 @@ const { data, error } = await useProductDetail(computed(() => String(route.param
 if (!data.value)
   throw createError({ statusCode: error.value?.statusCode || 503, statusMessage: 'Produk tidak tersedia' })
 const { product, related } = data.value
+if (route.params.slug !== product.slug) await navigateTo('/products/' + product.slug, {redirectCode:301,replace:true})
 useSeo({
+  entry:product.seo,
   title: product.name,
-  description: product.description || product.name + ' dari HappyBouquet Leuwiliang, Bogor.',
+  description: product.description || product.name + ' dari HappyBouquet.',
   image: product.image,
   type: 'product',
   product: {
     ...product,
+    price:initialPrice(product),
     sku: String(product.id),
     availability: !product.stock ? 'OutOfStock' : product.type === 'preorder' ? 'PreOrder' : 'InStock',
   },

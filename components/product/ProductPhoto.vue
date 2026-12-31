@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const props = defineProps<{ src?: string; alt: string; eager?: boolean }>()
+const origin = new URL(useRuntimeConfig().public.apiUrl).origin
+const original = ref(false)
 const failed = ref(false)
 const photo = ref<HTMLImageElement>()
 onMounted(() => {
@@ -8,15 +10,20 @@ onMounted(() => {
 watch(
   () => props.src,
   () => {
+    original.value = false
     failed.value = false
   }
 )
 </script>
 <template>
   <div class="aspect-[4/5] bg-linen overflow-hidden grid grid-rows-[minmax(0,1fr)] place-items-center">
+    <NuxtImg v-if="!original && src?.startsWith(origin + '/') && !failed"
+      :src="src" :alt="alt" sizes="50vw sm:360px lg:600px" format="webp" quality="82"
+      :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? 'high' : 'auto'"
+      class="w-full h-full object-contain" @error="original = true" />
     <img
       ref="photo"
-      v-if="src && src !== '/default.png' && !failed"
+      v-else-if="src && src !== '/default.png' && !failed"
       :src="src"
       :alt="alt"
       :loading="eager ? 'eager' : 'lazy'"

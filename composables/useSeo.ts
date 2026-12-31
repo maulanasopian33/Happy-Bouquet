@@ -2,6 +2,8 @@ import { computed } from 'vue'
 import { useStoreSettings } from './useStoreSettings'
 
 export interface SeoOptions {
+  entry?: import('../utils/publication').SeoEntry
+  list?: {slug:string;name:string}[]
   title?: string
   description?: string
   keywords?: string
@@ -28,49 +30,34 @@ export const useSeo = (options: SeoOptions = {}) => {
   const { settings } = useStoreSettings()
   const route = useRoute()
 
-  const baseUrl = computed(() => settings.value.seo_canonical_url || 'https://happybouquet.web.id')
-  const currentUrl = computed(() => {
-    if (options.url) return options.url
-    const path = route.path === '/' ? '' : route.path
-    return `${baseUrl.value}${path}`
-  })
-
-  const pageTitle = computed(() => {
-    if (options.title) {
-      return `${options.title} — ${settings.value.brand_name || 'HappyBouquet'}`
-    }
-    return (
-      settings.value.seo_meta_title ||
-      `${settings.value.brand_name || 'HappyBouquet'} — Buket & Hadiah di Leuwiliang, Bogor`
-    )
-  })
-
-  const pageDescription = computed(() => {
-    return (
-      options.description ||
-      settings.value.seo_meta_description ||
-      'Temukan buket bunga, uang, snack, dan hampers dari HappyBouquet di Leuwiliang, Bogor.'
-    )
-  })
-
-  const pageImage = computed(() => {
-    if (options.image) return options.image
-    return settings.value.seo_og_image || `${baseUrl.value}/default.png`
-  })
-
-  const pageKeywords = computed(() => {
-    return (
-      options.keywords ||
-      settings.value.seo_meta_keywords ||
-      'buket bunga, buket uang, buket snack, hampers, florist Leuwiliang Bogor'
-    )
-  })
-
   const config = useRuntimeConfig()
+  const baseUrl = computed(() => publicOrigin(settings.value.seo_canonical_url))
+  const entry = computed(() => options.entry || settings.value.page_seo?.[pageKey(route.path)])
+  const page = computed(() => route.path === '/products' || route.path.startsWith('/category/')
+    ? Math.max(1, Math.floor(Number(route.query.page)) || 1) : 1)
+  const currentUrl = computed(() => baseUrl.value + (entry.value?.canonical_path || route.path)
+    + (page.value > 1 ? '?page=' + page.value : ''))
+  const pageTitle = computed(() => {
+    const s = settings.value
+    const label = options.title || ''
+    const fallback = !label ? s.seo_meta_title || s.brand_name : label.toLowerCase().includes(s.brand_name.toLowerCase())
+      ? label : (s.seo_title_pattern || '{title} — {brand}').replace('{title}',label).replace('{brand}',s.brand_name)
+    return (entry.value?.title || fallback) + (page.value > 1 ? ' · Halaman ' + page.value : '')
+  })
+  const pageDescription = computed(() => entry.value?.description || options.description ||
+    (options.title ? options.title + ' di ' + settings.value.brand_name + '. ' : '') +
+    (settings.value.seo_meta_description || 'Temukan buket dan hadiah, pilihan pengiriman, serta bantuan pemesanan.'))
+  const pageImage = computed(() => imageUrl(entry.value?.og_image || options.image || settings.value.seo_og_image,
+    config.public.apiUrl, baseUrl.value))
+  const pageKeywords = computed(() => options.keywords || settings.value.seo_meta_keywords || '')
   const robotsDirective = computed(() => {
     if (config.public.maintenance.enabled) return 'noindex, nofollow'
-    return options.robots || settings.value.seo_robots_directive || 'index, follow'
+    if (['q','min','max','cat','sort','stock','filter'].some(k => k in route.query)) return 'noindex, follow'
+    return options.robots || indexRule(route.path, settings.value.seo_robots_directive, entry.value)
   })
+  const socialTitle = computed(() => entry.value?.og_title || pageTitle.value)
+  const socialDescription = computed(() => entry.value?.og_description || pageDescription.value)
+  const profile = computed(() => profileFrom(settings.value.seo_profile))
 
   // Injeksi Meta Tags Standar & Open Graph / Twitter Card
   useHead(() => ({
@@ -82,17 +69,17 @@ export const useSeo = (options: SeoOptions = {}) => {
       { name: 'robots', content: robotsDirective },
       // Open Graph
       { property: 'og:site_name', content: computed(() => settings.value.brand_name || 'HappyBouquet') },
-      { property: 'og:title', content: pageTitle },
-      { property: 'og:description', content: pageDescription },
+      { property: 'og:title', content: socialTitle },
+      { property: 'og:description', content: socialDescription },
       { property: 'og:url', content: currentUrl },
       { property: 'og:type', content: options.type || 'website' },
       { property: 'og:image', content: pageImage },
-      { property: 'og:image:alt', content: pageTitle },
+      { property: 'og:image:alt', content: entry.value?.image_alt || pageTitle.value },
       { property: 'og:locale', content: 'id_ID' },
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: pageTitle },
-      { name: 'twitter:description', content: pageDescription },
+      { name: 'twitter:title', content: socialTitle },
+      { name: 'twitter:description', content: socialDescription },
       { name: 'twitter:image', content: pageImage },
       // Search Console Verifications
       ...(settings.value.seo_google_verification
@@ -108,37 +95,32 @@ export const useSeo = (options: SeoOptions = {}) => {
   useHead(() => {
     const schemas: any[] = []
 
-    // 1. Schema LocalBusiness / Florist & Organization (Homepage / Global)
-    if (route.path === '/') {
+    if (route.path === '/' || route.path === '/contact') {
+      const s = settings.value
+      const p = profile.value
       schemas.push({
-        '@context': 'https://schema.org',
-        '@type': ['Florist', 'LocalBusiness', 'Organization'],
-        '@id': `${baseUrl.value}/#organization`,
-        name: settings.value.brand_name || 'HappyBouquet',
-        url: baseUrl.value,
-        logo: `${baseUrl.value}/icon.png`,
-        image: pageImage.value,
-        telephone: `+${settings.value.whatsapp_number}`,
-        email: settings.value.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: settings.value.address,
-          addressLocality: 'Leuwiliang',
-          addressRegion: 'Jawa Barat',
-          postalCode: '16640',
-          addressCountry: 'ID',
-        },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-            opens: '08:00',
-            closes: '21:00',
-          },
-        ],
-        sameAs: [settings.value.instagram_url, settings.value.tiktok_url].filter(Boolean),
+        '@context':'https://schema.org', '@type':'Florist', '@id':baseUrl.value + '/#organization',
+        name:s.brand_name, url:baseUrl.value, logo:baseUrl.value + '/icon.png', image:pageImage.value,
+        telephone:'+' + s.whatsapp_number, email:s.email,
+        address: { '@type':'PostalAddress', streetAddress:s.address, addressLocality:p.locality,
+          addressRegion:p.province, postalCode:p.postal_code, addressCountry:'ID' },
+        areaServed:p.areas?.length ? p.areas : undefined, hasMap:p.maps,
+        geo:p.latitude != null && p.longitude != null ? { '@type':'GeoCoordinates', latitude:p.latitude, longitude:p.longitude } : undefined,
+        openingHoursSpecification:p.days?.length && p.opens && p.closes
+          ? [{ '@type':'OpeningHoursSpecification', dayOfWeek:p.days, opens:p.opens, closes:p.closes }] : undefined,
+        sameAs:[s.instagram_url,s.tiktok_url].filter(url => url?.startsWith('https://')),
+      })
+      if (route.path === '/') schemas.push({
+        '@context':'https://schema.org', '@type':'WebSite', name:s.brand_name, url:baseUrl.value,
+        publisher:{'@id':baseUrl.value + '/#organization'},
       })
     }
+    if (options.list?.length) schemas.push({
+      '@context':'https://schema.org', '@type':'ItemList',
+      itemListElement:options.list.map((p,i) => ({
+        '@type':'ListItem', position:(page.value - 1) * 12 + i + 1, name:p.name, url:baseUrl.value + '/products/' + p.slug,
+      })),
+    })
 
     // 2. Schema Product (Halaman Detail Produk)
     if (options.product) {
@@ -147,7 +129,7 @@ export const useSeo = (options: SeoOptions = {}) => {
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: prod.name,
-        image: prod.image || pageImage.value,
+        image: imageUrl(prod.image, config.public.apiUrl, baseUrl.value),
         description: prod.description || pageDescription.value,
         sku: prod.sku || `HB-${prod.name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()}`,
         brand: {
@@ -168,7 +150,8 @@ export const useSeo = (options: SeoOptions = {}) => {
                 ? 'https://schema.org/PreOrder'
                 : 'https://schema.org/InStock',
           seller: {
-            '@type': 'Organization',
+            '@id': baseUrl.value + '/#organization',
+            '@type': 'Florist',
             name: settings.value.brand_name || 'HappyBouquet',
           },
         },
