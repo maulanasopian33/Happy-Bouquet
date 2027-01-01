@@ -206,3 +206,5 @@ Checklist per tahap (jalankan berurutan, centang di sini atau di register):
 | RISK-0001 | BUG-0001 butuh endpoint orders di backend (di luar repo ini) | Fallback sementara: kirim ringkasan pesanan ke WhatsApp |
 | RISK-0002 | BUG-0009/0010 dapat menyentuh kontrak API backend | Koordinasi dulu; sementara cache di frontend |
 | RISK-0003 | BUG-0011 perlu akses cek env + timing di server produksi | Ukur dari server via `time curl` sebelum ubah config |
+
+- [x] CR-0016 — Tetapkan kontrak perubahan produk, perlindungan data dan kriteria penerimaan editor serta SEO.
