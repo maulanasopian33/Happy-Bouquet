@@ -224,3 +224,5 @@ Checklist per tahap (jalankan berurutan, centang di sini atau di register):
 - [x] CR-0023 — Tampilkan pilihan produk, nominal per konfigurasi, spesifikasi, dan tautan kanal aktif di halaman produk dan tautan toko.
 
 - [x] CR-0023 — Periksa akses saat tab belanja kembali aktif, validasi kontak pengumuman dan dokumentasikan langkah peresmian.
+
+- [x] CR-0024 — Tetapkan interaksi dan uji peresmian dengan pratinjau khusus admin.
