@@ -5,6 +5,7 @@ Baca hanya bagian "Terbuka" saat memulai sesi. Pindahkan baris selesai ke "Seles
 Sumber: audit menyeluruh 2026-10-19 & 2026-10-30. Detail analisis: `docs/04-delivery/roadmap.md`.
 
 ## Terbuka
+- CR-0018 — Rancang navigasi lima halaman bantuan dan kebijakan toko.
 - CR-0013 — Verifikasi CI, migrasi dan persistensi upload pada hosting. Checkout, pelunasan dan jurnal sudah diuji lokal lewat CR-0014.
 
 ## Selesai

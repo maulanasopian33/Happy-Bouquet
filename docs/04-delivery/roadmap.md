@@ -212,3 +212,5 @@ Checklist per tahap (jalankan berurutan, centang di sini atau di register):
 - [x] CR-0016 — Harga awal di ponsel, galeri dan teks alternatif, stok dan URL ukuran, kategori tersedia, label paket, pengiriman dan satu peristiwa tambah keranjang.
 
 - [x] CR-0016 — Identitas dan harga produk dari data terbit, kebijakan opsional, URL per SKU, gambar dagang di sitemap bertahap dan rincian pilihan di llms-full.txt.
+
+- [x] CR-0018 — Rancang navigasi lima halaman bantuan dan kebijakan toko.
