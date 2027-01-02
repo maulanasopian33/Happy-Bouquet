@@ -226,3 +226,5 @@ Checklist per tahap (jalankan berurutan, centang di sini atau di register):
 - [x] CR-0023 — Periksa akses saat tab belanja kembali aktif, validasi kontak pengumuman dan dokumentasikan langkah peresmian.
 
 - [x] CR-0024 — Tetapkan interaksi dan uji peresmian dengan pratinjau khusus admin.
+
+- [x] CR-0024 — Gerakkan dua bilah gunting, lenturkan pita saat terpotong dan tambahkan pratinjau, seretan serta pengurangan gerak.

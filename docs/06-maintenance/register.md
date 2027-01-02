@@ -5,12 +5,12 @@ Baca hanya bagian "Terbuka" saat memulai sesi. Pindahkan baris selesai ke "Seles
 Sumber: audit menyeluruh 2026-10-19 & 2026-10-30. Detail analisis: `docs/04-delivery/roadmap.md`.
 
 ## Terbuka
-- CR-0024 — Tetapkan interaksi dan uji peresmian dengan pratinjau khusus admin.
 - CR-0013 — Verifikasi CI, migrasi dan persistensi upload pada hosting. Checkout, pelunasan dan jurnal sudah diuji lokal lewat CR-0014.
 
 ## Selesai
 | ID | Tanggal | Ringkasan | Versi | Commit/PR |
 |---|---|---|---|---|
+| CR-0024 | 2027-01-02 | Animasi gunting pita interaktif dan pratinjau peresmian khusus admin. | 0.3.0-dev | — |
 | CR-0023 | 2027-01-02 | Akses toko termasuk tab aktif, peresmian admin, varian dan kanal pembelian. | 0.3.0-dev | — |
 | CR-0018 | 2027-01-02 | Lima menu bantuan, editor kebijakan per halaman dan tampilan responsif. | 0.3.0-dev | — |
 | CR-0016 | 2027-01-02 | Editor, stok per ukuran, aksesibilitas, integrasi SEO dan publikasi produk. | 0.3.0-dev | — |
