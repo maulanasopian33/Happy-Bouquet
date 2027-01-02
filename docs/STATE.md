@@ -1,8 +1,9 @@
 # HappyBouquet — Status storefront
 
-Diperbarui 2 Januari 2027. CR-0024 diuji lokal.
+Diperbarui 2 Januari 2027. CR-0025 dalam pengerjaan.
 
 ## Implementasi
+- CR-0025 — Rancang pilihan rekening transfer, pembayaran terverifikasi dan invoice pesanan toko.
 - CR-0024 — Gerakkan dua bilah gunting, lenturkan pita saat terpotong dan tambahkan pratinjau, seretan serta pengurangan gerak.
 - CR-0024 — Tetapkan interaksi dan uji peresmian dengan pratinjau khusus admin.
 - CR-0023 — Periksa akses saat tab belanja kembali aktif, validasi kontak pengumuman dan dokumentasikan langkah peresmian.

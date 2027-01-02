@@ -228,3 +228,5 @@ Checklist per tahap (jalankan berurutan, centang di sini atau di register):
 - [x] CR-0024 — Tetapkan interaksi dan uji peresmian dengan pratinjau khusus admin.
 
 - [x] CR-0024 — Gerakkan dua bilah gunting, lenturkan pita saat terpotong dan tambahkan pratinjau, seretan serta pengurangan gerak.
+
+- [x] CR-0025 — Rancang pilihan rekening transfer, pembayaran terverifikasi dan invoice pesanan toko.
