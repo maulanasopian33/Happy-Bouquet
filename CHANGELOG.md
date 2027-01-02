@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Rujuk ID: `docs/06-main
 ## [Unreleased] - 0.3.0
 
 ### Added
+- CR-0023 — Rancang halaman status publik, peresmian admin dan opsi produk.
 - CR-0018 — Tampilkan lima topik bantuan, isi terurut dari panel, tanggal berlaku dan tindakan sesuai halaman pada layar ponsel dan desktop.
 - CR-0018 — Rancang navigasi lima halaman bantuan dan kebijakan toko.
 - CR-0016 — Identitas dan harga produk dari data terbit, kebijakan opsional, URL per SKU, gambar dagang di sitemap bertahap dan rincian pilihan di llms-full.txt.
