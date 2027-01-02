@@ -4,6 +4,9 @@ export interface ProductVariantItem {
   id: string
   name: string
   label?: string
+  stock?: number
+  sku?: string
+  photo_url?: string
   stems?: string
   priceModifier: number
   priceModifierText?: string
@@ -17,12 +20,15 @@ export interface ProductWrappingItem {
 }
 
 export interface ProductAddonItem {
+  active?:boolean
   id: string
   name: string
   price: number
 }
 
 export interface ProductVariants {
+  kind?: 'flower'|'money'|'package'|'other'
+  individual?: boolean
   sizes?: ProductVariantItem[]
   wrappings?: ProductWrappingItem[]
   addons?: ProductAddonItem[]
@@ -46,6 +52,8 @@ export interface ProductSpecifications {
 }
 
 export interface Product {
+  sku?: string
+  imageAlts?: Record<string,string>
   id: number
   seo?: import('../utils/publication').SeoEntry
   slug: string
@@ -98,11 +106,16 @@ export const mapProduct = (p: any, apiUrl: string): Product => {
         .filter(Boolean)
     : []
   const allImages = [...new Set<string>([...(p.photo_url ? [imageUrl] : []), ...extraImages])]
-  const parsedVariants = safeJsonParse(p.variants)
+  const parsedVariants:ProductVariants = safeJsonParse(p.variants)
+  if (Array.isArray(parsedVariants?.sizes)) {
+    parsedVariants.sizes=parsedVariants.sizes.map(s=>s?.photo_url ? {...s,photo_url:resolveImageUrl(s.photo_url,apiUrl)} : s)
+  }
   const parsedSpecs = safeJsonParse(p.specifications)
 
   return {
     id: p.id,
+    sku:p.sku,
+    imageAlts:Object.fromEntries(Object.entries(p.image_alts||{}).map(([key,alt])=>[resolveImageUrl(key,apiUrl),String(alt)])),
     seo:p.seo,
     slug:
       p.slug ||
@@ -120,8 +133,8 @@ export const mapProduct = (p: any, apiUrl: string): Product => {
     stock: Math.max(0, Math.floor(Number(p.stock) || 0)),
     variants: parsedVariants || null,
     reviews:p.reviews,
-    rating: Array.isArray(p.reviews) && Number(p.review_count) > 0 && Number(p.rating) > 0 ? Number(p.rating) : undefined,
-    reviewCount: Array.isArray(p.reviews) ? Number(p.review_count) || 0 : 0,
+    rating: Number(p.review_count) > 0 && Number(p.rating) > 0 ? Number(p.rating) : undefined,
+    reviewCount: Number(p.review_count) || 0,
     images: allImages.length > 0 ? allImages : [imageUrl],
     galleryUrls: extraImages,
     specifications: parsedSpecs || null,
@@ -151,5 +164,5 @@ export function useCatalog(ids?: () => number[]) {
 
 export function useCategories() {
   const apiUrl = useRuntimeConfig().public.apiUrl
-  return useFetch<{ data: { id: number; name: string; product_count:number; seo?:import('../utils/publication').SeoEntry }[] }>(apiUrl + '/categories', { key: 'store-categories' })
+  return useFetch<{ data: { id: number; name: string; product_count:number; available_count?:number; seo?:import('../utils/publication').SeoEntry }[] }>(apiUrl + '/categories', { key: 'store-categories' })
 }

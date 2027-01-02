@@ -40,7 +40,8 @@ export const useAnalytics = () => {
 
     fetch(`${config.public.apiUrl}/analytics/collect`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify(payload),
       keepalive: true,
     }).catch(() => {

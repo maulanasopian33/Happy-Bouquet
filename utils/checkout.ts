@@ -46,10 +46,17 @@ export function cartProblem(items: CartItem[], products: Product[]) {
     }
     const { label, sizes, wrappings, addons } = optionsFor(p)
     const values = item.variants || {}
-    const size = sizes.find((s) => s.name === values[label])
-    const selected = addons.filter((a) => values.Pelengkap?.split(', ').includes(a.name))
+    const ids=item.optionIds
+    const size = sizes.find(s=>ids?.size ? s.id===ids.size : s.name===values[label])
+    if (size?.stock!==undefined && items.filter(i=>i.id===p.id && (i.optionIds?.size
+      ? i.optionIds.size===size.id : i.variants?.[label]===size.name)).reduce((n,i)=>n+i.quantity,0)>size.stock)
+      return 'Stok '+item.name+' untuk '+size.name+' tidak mencukupi. Perbarui keranjang.'
+    const selected = addons.filter(a=>ids?.addons ? ids.addons.includes(a.id) : values.Pelengkap?.split(', ').includes(a.name))
     const price = p.price + (size?.price || 0) + selected.reduce((sum, a) => sum + a.price, 0)
     if (
+      (ids?.size && size?.name!==values[label]) ||
+      (ids?.wrapping && !wrappings.some(w=>w.id===ids.wrapping && w.name===values.Pembungkus)) ||
+      (ids?.addons && selected.length!==ids.addons.length) ||
       price !== item.price ||
       p.name !== item.name ||
       (sizes.length && !size) ||

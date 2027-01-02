@@ -1,5 +1,10 @@
 <script setup lang="ts">
 const cart = useCartStore()
+const {settings}=useStoreSettings()
+const storeLocation=computed(()=>{
+  const profile=profileFrom(settings.value.seo_profile)
+  return [profile.locality,profile.province].filter(Boolean).join(' • ')
+})
 const route = useRoute()
 const open = ref(false)
 const menuOpen = ref(false)
@@ -38,7 +43,7 @@ watch(
         <img src="/icon.png" alt="" width="44" height="44" class="w-9 lg:w-11" />
         <span class="leading-tight"
           ><strong class="block text-base sm:text-xl tracking-tight font-extrabold">HappyBouquet</strong>
-          <span class="text-xs text-bronze font-semibold">Leuwiliang • Bogor</span>
+          <span v-if="storeLocation" class="text-xs text-bronze font-semibold truncate block max-w-[42vw]">{{ storeLocation }}</span>
         </span>
       </NuxtLink>
       <nav aria-label="Navigasi utama" class="hidden lg:flex gap-6 xl:gap-9">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Product } from '~/composables/useProducts'
-defineProps<{ product: Product }>()
+const props=defineProps<{ product: Product }>()
+const cover=computed(()=>selectedSize(props.product)?.image||props.product.image)
 const wishlist = useWishlistStore()
 const { notify } = useNotice()
 function toggle(product: Product) {
@@ -12,7 +13,7 @@ function toggle(product: Product) {
   <article class="card product-tile">
     <NuxtLink :to="'/products/' + product.slug" class="block">
       <div class="relative">
-        <ProductPhoto :src="product.image" :alt="product.name" />
+        <ProductPhoto :src="cover" :alt="product.imageAlts?.[cover]||product.name" />
         <span v-if="!product.stock || product.type === 'preorder'" class="badge absolute bottom-3 left-3">
           {{ !product.stock ? 'Stok habis' : 'Pre-order' }}
         </span>

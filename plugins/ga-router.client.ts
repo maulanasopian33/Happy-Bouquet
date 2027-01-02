@@ -42,7 +42,8 @@ export default defineNuxtPlugin((nuxtApp) => {
         const durationSeconds = Math.floor((Date.now() - pageStartTime) / 1000)
         fetch(`${apiUrl}/analytics/collect`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
           body: JSON.stringify({
             session_id: getSessionId(),
             url: window.location.pathname,
@@ -90,7 +91,8 @@ export default defineNuxtPlugin((nuxtApp) => {
 
       fetch(`${apiUrl}/analytics/collect`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         body: JSON.stringify(payload),
         keepalive: true,
       }).catch(() => {
@@ -121,9 +123,10 @@ export default defineNuxtPlugin((nuxtApp) => {
           ...getTelemetry(),
         })
 
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(`${apiUrl}/analytics/collect`, new Blob([payload], { type: 'application/json' }))
-        }
+        fetch(apiUrl+'/analytics/collect', {
+          method:'POST',credentials:'omit',keepalive:true,body:payload,
+          headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+        }).catch(()=>{})
       }
     }
 

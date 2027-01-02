@@ -77,6 +77,7 @@ export interface StoreSettings {
   // SEO & Webmaster Settings (CR-0006)
   page_seo?: Record<string, import('../utils/publication').SeoEntry>
   seo_profile?: string
+  seo_merchant?: string
   seo_title_pattern?: string
   seo_meta_title?: string
   seo_meta_description?: string

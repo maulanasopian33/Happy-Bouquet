@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Rujuk ID: `docs/06-main
 ## [Unreleased] - 0.3.0
 
 ### Added
+- CR-0016 — Harga awal di ponsel, galeri dan teks alternatif, stok dan URL ukuran, kategori tersedia, label paket, pengiriman dan satu peristiwa tambah keranjang.
 - CR-0016 — Tetapkan kontrak perubahan produk, perlindungan data dan kriteria penerimaan editor serta SEO.
 - CR-0014 — Jam dan hari libur mengikuti profil toko, kategori memiliki breadcrumb yang terlihat dan foto generik tidak dinyatakan sebagai foto produk. Pengembalian menunggu persetujuan indeks. Uji lokal 40 kasus dan 22 URL sitemap lulus.
 - CR-0014 — Tautan Google Business /produk menuju slug resmi dengan 301. Pelacakan menyimpan hingga 20 bukti selama tujuh hari agar pembelian berikutnya tidak menghapus akses ulasan. Halaman pengiriman menjelaskan area, pickup dan jadwal.

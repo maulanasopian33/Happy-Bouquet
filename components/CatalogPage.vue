@@ -14,6 +14,7 @@ if (category && categoryPath(category) !== route.path) {
   await navigateTo({path:categoryPath(category),query:{...route.query,cat:undefined}}, {redirectCode:301,replace:true})
 }
 const selected = category?.name || ''
+const categoryLinks=computed(()=>categories.value.filter(row=>Number(row.available_count)!==0 || row.id===category?.id))
 const page = computed(() => Math.max(1, Math.floor(Number(query('page'))) || 1))
 const search = ref(query('q'))
 const minimum = ref(query('min'))
@@ -66,13 +67,13 @@ function submit() {
     <div class="eyebrow mb-2">Katalog HappyBouquet</div>
     <h1 class="display">{{ title }}</h1>
     <p v-if="category" class="mt-3">{{ category.seo?.description || 'Pilih ' + category.name + ' dari koleksi yang tersedia dan periksa waktu persiapannya.' }}</p>
-    <nav v-if="category" aria-label="Jejak halaman" class="row my-3"><NuxtLink to="/">Beranda</NuxtLink> / <NuxtLink to="/products">Katalog</NuxtLink> / {{ selected }}</nav>
-    <div class="row mt-6" aria-label="Kategori">
-      <NuxtLink class="chip" to="/products" :aria-pressed="!selected">Semua</NuxtLink>
-      <NuxtLink v-for="c in categories" :key="c.id" class="chip" :aria-pressed="c.id === category?.id" :to="categoryPath(c)">
+    <nav v-if="category" aria-label="Jejak halaman" class="row my-3"><NuxtLink class="link inline-flex items-center min-h-11" to="/">Beranda</NuxtLink> / <NuxtLink class="link inline-flex items-center min-h-11" to="/products">Katalog</NuxtLink> / {{ selected }}</nav>
+    <nav class="row mt-6" aria-label="Kategori">
+      <NuxtLink class="chip" to="/products" :aria-current="!selected?'page':undefined">Semua</NuxtLink>
+      <NuxtLink v-for="c in categoryLinks" :key="c.id" class="chip" :aria-current="c.id===category?.id?'page':undefined" :to="categoryPath(c)">
         {{ c.name }}
       </NuxtLink>
-    </div>
+    </nav>
     <form class="my-5 grid sm:grid-cols-[1fr_auto] gap-3" @submit.prevent="submit">
       <div class="flex gap-2">
         <input
@@ -104,7 +105,8 @@ function submit() {
           <label class="field"
             >Ketersediaan<select v-model="availability" class="input">
               <option value="">Semua produk</option>
-              <option value="ready">Stok tersedia</option>
+              <option value="available">Semua yang tersedia</option>
+              <option value="ready">Siap dipesan</option>
               <option value="preorder">Pre-order</option>
             </select></label
           >

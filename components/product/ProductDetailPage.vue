@@ -6,10 +6,20 @@ const wishlist = useWishlistStore()
 const { notify } = useNotice()
 const { trackChannelOutbound, trackAction } = useAnalytics()
 onMounted(() => trackAction('product_view',{product_id:p.id}))
-const { waHref } = useStoreSettings()
-const photo = ref(0)
+const { waHref,settings } = useStoreSettings()
+const profile=profileFrom(settings.value.seo_profile)
+const locality=[profile.locality,profile.province].filter(Boolean).join(', ')
+const policy=profileFrom(settings.value.seo_merchant)
+const route=useRoute(),router=useRouter()
 const { label, sizes, wrappings, addons } = optionsFor(p)
-const selected = ref(sizes[0])
+const selected = computed(()=>selectedSize(p,route.query.size))
+const stock=computed(()=>selected.value?.stock ?? p.stock)
+const photos=[...new Set([...p.images,...sizes.map(s=>s.image).filter((v):v is string=>!!v)])]
+const photo=ref(0)
+watch(selected,s=>{photo.value=Math.max(0,photos.indexOf(s?.image||p.image))},{immediate:true})
+function selectSize(id:string){
+  return router.replace({query:{...route.query,size:id}})
+}
 const wrap = ref(wrappings[0]?.name)
 const extras = ref<string[]>([])
 const greeting = ref('')
@@ -17,7 +27,7 @@ const leadDays = p.type === 'preorder' ? Number(p.preorderDuration) || 1 : 1
 const date = ref('')
 const slot = ref('')
 const quantity = ref(1)
-const available = computed(() => Math.max(0, p.stock - cart.quantityFor(p.id)))
+const available = computed(() => Math.max(0, stock.value - cart.quantityFor(p.id,p.variants?.individual?selected.value?.id:undefined)))
 const chosen = computed(() => addons.filter((a) => extras.value.includes(a.id)))
 const price = computed(
   () => p.price + (selected.value?.price || 0) + chosen.value.reduce((s, a) => s + a.price, 0)
@@ -33,7 +43,7 @@ const specs = [
   ...(Array.isArray(p.specifications?.composition) ? p.specifications.composition : []),
   ...(Array.isArray(p.specifications?.dimensions) ? p.specifications.dimensions : []),
 ].filter(
-  (s) => s?.label && s.value && (/bunga/i.test(p.category || '') || !/tangkai/i.test(s.label + ' ' + s.value))
+  (s) => s?.label && s.value && (p.variants?.kind || /bunga/i.test(p.category || '') || !/tangkai/i.test(s.label + ' ' + s.value))
 )
 const channels = p.orderChannels.filter(
   (c) => c.is_active && c.name !== 'WhatsApp' && externalUrl(c.ProductOrderChannel?.store_url)
@@ -44,14 +54,14 @@ watch(available, (n) => {
 function add() {
   if (!available.value || quantity.value > available.value) return
   if (date.value && date.value < earliestDate(leadDays)) return notify('Pilih jadwal yang masih tersedia.')
-  trackAction('add_to_cart',{product_id:p.id})
   cart.addItem({
     id: p.id,
     name: p.name,
-    image: p.image,
+    image: selected.value?.image||p.image,
     price: price.value,
     quantity: quantity.value,
-    stock: p.stock,
+    stock: stock.value,
+    individual:p.variants?.individual,
     variants: variants.value,
     optionIds: {
       size: p.variants?.sizes?.some(s => s.id && s.id === selected.value?.id) ? String(selected.value?.id) : undefined,
@@ -76,13 +86,33 @@ async function share() {
 }
 </script>
 <template>
-  <article class="grid gap-6 lg:grid-cols-2 lg:gap-14 items-start">
-    <div class="lg:sticky lg:top-24 min-w-0">
+  <article class="grid gap-6 lg:grid-cols-2 lg:gap-x-14 lg:grid-rows-[auto_1fr] items-start">
+    <header class="lg:col-start-2 lg:row-start-1 min-w-0 break-words">
+        <div class="row">
+          <span class="eyebrow">{{ p.category }}</span>
+          <span class="badge" :class="{ positive: stock }">{{
+            stock
+              ? p.type === 'preorder'
+                ? 'Pre-order ' + leadDays + ' hari'
+                : 'Tersedia ' + stock
+              : 'Stok habis'
+          }}</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl my-3">{{ p.name }}</h1>
+        <p v-if="p.rating || locality" class="text-sm text-muted">
+          <span v-if="p.rating"
+            ><Icon name="ph:star-fill" class="text-gold" /> {{ p.rating }} ({{ p.reviewCount }} ulasan) </span
+          >{{ locality }}
+        </p>
+        <p v-if="p.type==='preorder'">Persiapan {{ leadDays }} hari. Jadwal dikonfirmasi saat pemesanan.</p>
+        <p class="price text-2xl mt-4" aria-live="polite">{{ money(price) }}</p>
+    </header>
+    <div class="lg:row-start-1 lg:col-start-1 lg:row-span-2 lg:sticky lg:top-24 min-w-0">
       <div class="relative max-w-[520px] mx-auto">
         <ProductPhoto
           class="rounded-[24px]"
-          :src="p.images[photo]"
-          :alt="p.name + ' • foto ' + (photo + 1)"
+          :src="photos[photo]"
+          :alt="p.imageAlts?.[photos[photo]!] || p.name + ' • foto ' + (photo + 1)"
           eager
         />
         <div class="absolute top-4 right-4 flex gap-2">
@@ -101,13 +131,13 @@ async function share() {
           </ClientOnly>
         </div>
       </div>
-      <div v-if="p.images.length > 1" class="row mt-4 justify-center">
+      <div v-if="photos.length > 1" class="row mt-4 justify-center">
         <button
-          v-for="(url, i) in p.images"
+          v-for="(url, i) in photos"
           :key="url"
           :aria-pressed="i === photo"
-          :aria-label="'Foto ' + (i + 1)"
-          class="w-16 overflow-hidden rounded-xl border-2"
+          :aria-label="p.imageAlts?.[url] || 'Foto ' + (i + 1)"
+          class="w-16 overflow-hidden rounded-xl border-2 min-h-11"
           :class="i === photo ? 'border-gold' : 'border-transparent'"
           @click="photo = i"
         >
@@ -115,26 +145,7 @@ async function share() {
         </button>
       </div>
     </div>
-    <div class="flow !gap-5">
-      <div>
-        <div class="row">
-          <span class="eyebrow">{{ p.category }}</span>
-          <span class="badge" :class="{ positive: p.stock }">{{
-            p.stock
-              ? p.type === 'preorder'
-                ? 'Pre-order ' + leadDays + ' hari'
-                : 'Tersedia ' + p.stock
-              : 'Stok habis'
-          }}</span>
-        </div>
-        <h1 class="text-3xl sm:text-4xl my-3">{{ p.name }}</h1>
-        <p class="text-sm text-muted">
-          <span v-if="p.rating"
-            ><Icon name="ph:star-fill" class="text-gold" /> {{ p.rating }} ({{ p.reviewCount }} ulasan) • </span
-          >Leuwiliang, Bogor
-        </p>
-        <p class="price text-2xl mt-4" aria-live="polite">{{ money(price) }}</p>
-      </div>
+    <div class="flow !gap-5 lg:col-start-2 min-w-0">
       <p v-if="p.description" class="text-muted whitespace-pre-line">{{ p.description }}</p>
       <fieldset v-if="sizes.length">
         <legend class="font-bold mb-2">{{ label }}</legend>
@@ -144,9 +155,9 @@ async function share() {
             :key="s.id"
             class="chip"
             :aria-pressed="selected?.id === s.id"
-            @click="selected = s"
+            @click="selectSize(s.id)"
           >
-            {{ s.name }} · {{ money(p.price + s.price) }}
+            {{ s.name }} · {{ money(p.price + s.price) }}{{ s.stock===0?' · Habis':'' }}
           </button>
         </div>
       </fieldset>
@@ -199,10 +210,11 @@ async function share() {
             </select></label
           >
         </div>
-        <div class="bottom-action flex items-center gap-2">
+        <p class="between font-bold" aria-live="polite">Total pilihan <span>{{ money(price * quantity) }}</span></p>
+        <div class="flex flex-wrap items-center gap-3">
           <StepperControl v-if="available > 0" v-model="quantity" :max="available" :name="p.name" />
           <button class="btn grow !px-2" :disabled="!available" @click="add">
-            {{ !p.stock ? 'Stok habis' : available ? 'Tambah ke keranjang' : 'Semua stok di keranjang' }}
+            {{ !stock ? 'Stok habis' : available ? 'Tambah ke keranjang' : 'Semua stok di keranjang' }}
           </button>
         </div>
       </ClientOnly>
@@ -228,6 +240,10 @@ async function share() {
         Anda akan menerima foto rangkaian melalui WhatsApp sebelum pengiriman. Jadwal akhir berlaku untuk seluruh
         keranjang.
       </div>
+      <p v-if="selected?.sku && p.variants?.individual || p.sku" class="text-muted">Kode produk {{ p.variants?.individual?selected?.sku:p.sku }}</p>
+      <p v-if="policy.shipping">Ongkos kirim ke {{ policy.shipping.region }} {{ money(policy.shipping.cost) }}. Perjalanan maksimal {{ policy.shipping.days }} hari setelah dikirim.</p>
+      <NuxtLink v-if="policy.returns" class="link" to="/returns">Syarat retur dalam {{ policy.returns.days }} hari sejak diterima</NuxtLink>
+      <NuxtLink class="link inline-flex items-center min-h-11" to="/shipping">Lihat area dan informasi pengiriman</NuxtLink>
       <dl v-if="specs.length" class="panel">
         <div v-for="s in specs" :key="s.label" class="between py-2">
           <dt>{{ s.label }}</dt>
@@ -237,8 +253,7 @@ async function share() {
       <details
         v-if="
           Array.isArray(p.specifications?.careInstructions) &&
-          p.specifications.careInstructions.length &&
-          /bunga/i.test(p.category || '')
+          p.specifications.careInstructions.length
         "
         class="panel"
       >

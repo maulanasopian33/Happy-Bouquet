@@ -9,6 +9,7 @@ export interface CartItem {
   image: string
   quantity: number
   stock?: number
+  individual?: boolean
   leadDays?: number
   greeting?: string
   date?: string
@@ -38,12 +39,12 @@ export const useCartStore = defineStore('cart', () => {
     isOpen.value = open
   }
 
-  const quantityFor = (id: number) =>
-    items.value.reduce((qty, item) => qty + (item.id === id ? item.quantity : 0), 0)
-  const canIncrease = (item: CartItem) => quantityFor(item.id) < (item.stock ?? 99)
+  const quantityFor = (id: number, size?: string) =>
+    items.value.reduce((qty, item) => qty + (item.id === id && (size===undefined || item.optionIds?.size===size) ? item.quantity : 0), 0)
+  const canIncrease = (item: CartItem) => quantityFor(item.id,item.individual?item.optionIds?.size:undefined) < (item.stock ?? 99)
 
   const addItem = (product: CartItem) => {
-    const left = (product.stock ?? 99) - quantityFor(product.id)
+    const left = (product.stock ?? 99) - quantityFor(product.id,product.individual?product.optionIds?.size:undefined)
     if (left <= 0) return
     const quantity = Math.min(Math.max(1, product.quantity || 1), left)
     const details = [product.variants || {}, product.greeting, product.date, product.slot, product.optionIds]
@@ -56,6 +57,7 @@ export const useCartStore = defineStore('cart', () => {
     const exist = items.value.find((i) => i.cartItemId === cartItemId)
     if (exist) {
       exist.quantity += quantity
+      exist.individual=product.individual
       exist.stock = product.stock
       exist.price = Number(product.price)
     } else {
