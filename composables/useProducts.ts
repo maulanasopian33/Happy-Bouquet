@@ -75,7 +75,7 @@ export interface Product {
   type?: string
   preorderDuration?: number
   // Channel order produk dari API (bentuk: { name, icon_url, ProductOrderChannel: { store_url } })
-  orderChannels: any[]
+  orderChannels: import('../utils/orderChannels').OrderChannel[]
 }
 
 // photo_url API berupa path relatif ("public/uploads/...") atau URL absolut.
@@ -106,11 +106,14 @@ export const mapProduct = (p: any, apiUrl: string): Product => {
         .filter(Boolean)
     : []
   const allImages = [...new Set<string>([...(p.photo_url ? [imageUrl] : []), ...extraImages])]
-  const parsedVariants:ProductVariants = safeJsonParse(p.variants)
+  const rawVariants = safeJsonParse(safeJsonParse(p.variants))
+  const parsedVariants: ProductVariants | null = rawVariants && typeof rawVariants === 'object'
+    ? { ...rawVariants } : null
   if (Array.isArray(parsedVariants?.sizes)) {
-    parsedVariants.sizes=parsedVariants.sizes.map(s=>s?.photo_url ? {...s,photo_url:resolveImageUrl(s.photo_url,apiUrl)} : s)
+    parsedVariants.sizes = parsedVariants.sizes.map(s => s?.photo_url
+      ? { ...s, photo_url: resolveImageUrl(s.photo_url, apiUrl) } : s)
   }
-  const parsedSpecs = safeJsonParse(p.specifications)
+  const parsedSpecs = safeJsonParse(safeJsonParse(p.specifications))
 
   return {
     id: p.id,

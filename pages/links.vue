@@ -1,6 +1,12 @@
 <script setup lang="ts">
 definePageMeta({ layout: false })
-const { settings, waHref } = useStoreSettings()
+const { settings } = useStoreSettings()
+const api = useRuntimeConfig().public.apiUrl
+const { data } = await useFetch<{ data: import('~/utils/orderChannels').OrderChannel[] }>(api + '/channels', {
+  query: { active: true }, key: 'order-channels', retry: 0,
+})
+const channels = computed(() => Array.isArray(data.value?.data) ? data.value.data : [])
+const destinations = computed(() => orderLinks(channels.value, settings.value).map(item => item.href))
 useSeo({ title: 'Tautan HappyBouquet' })
 const socials = computed(() =>
   [
@@ -8,7 +14,7 @@ const socials = computed(() =>
     ['TikTok', settings.value.tiktok_url],
     ['Shopee', settings.value.shopee_url],
     ['TikTok Shop', settings.value.tiktok_shop_url],
-  ].filter(([, url]) => externalUrl(url))
+  ].filter(([, url]) => externalUrl(url) && !destinations.value.includes(url))
 )
 </script>
 <template>
@@ -18,7 +24,7 @@ const socials = computed(() =>
     <p>Leuwiliang • Bogor</p>
     <NuxtLink class="btn" to="/products">Belanja buket pilihan</NuxtLink>
     <NuxtLink class="btn btn-outline" to="/tracking">Lacak pesanan saya</NuxtLink>
-    <a class="btn btn-wa" :href="waHref()">Konsultasi via WhatsApp</a>
+    <OrderLinks :channels="channels" />
     <NuxtLink class="btn btn-outline" to="/about">Tentang kami</NuxtLink>
     <NuxtLink class="btn btn-outline" to="/contact">Lokasi galeri kami</NuxtLink>
     <div class="row justify-center">

@@ -4,9 +4,9 @@ const { product: p } = defineProps<{ product: Product }>()
 const cart = useCartStore()
 const wishlist = useWishlistStore()
 const { notify } = useNotice()
-const { trackChannelOutbound, trackAction } = useAnalytics()
+const { trackAction } = useAnalytics()
 onMounted(() => trackAction('product_view',{product_id:p.id}))
-const { waHref,settings } = useStoreSettings()
+const { settings } = useStoreSettings()
 const profile=profileFrom(settings.value.seo_profile)
 const locality=[profile.locality,profile.province].filter(Boolean).join(', ')
 const policy=profileFrom(settings.value.seo_merchant)
@@ -42,12 +42,10 @@ const variants = computed(() => {
 const specs = [
   ...(Array.isArray(p.specifications?.composition) ? p.specifications.composition : []),
   ...(Array.isArray(p.specifications?.dimensions) ? p.specifications.dimensions : []),
-].filter(
-  (s) => s?.label && s.value && (p.variants?.kind || /bunga/i.test(p.category || '') || !/tangkai/i.test(s.label + ' ' + s.value))
-)
-const channels = p.orderChannels.filter(
-  (c) => c.is_active && c.name !== 'WhatsApp' && externalUrl(c.ProductOrderChannel?.store_url)
-)
+].filter(s => s?.label && s.value)
+const hasChoices = sizes.length || wrappings.length || addons.length
+const inquiry = computed(() => 'Halo, saya ingin memesan ' + [p.name, ...Object.values(variants.value)].join(' • ') +
+  ' (' + quantity.value + ' buah).')
 watch(available, (n) => {
   quantity.value = Math.max(1, Math.min(quantity.value, n))
 })
@@ -106,6 +104,9 @@ async function share() {
         </p>
         <p v-if="p.type==='preorder'">Persiapan {{ leadDays }} hari. Jadwal dikonfirmasi saat pemesanan.</p>
         <p class="price text-2xl mt-4" aria-live="polite">{{ money(price) }}</p>
+        <a v-if="hasChoices" href="#pilihan-produk" class="link inline-flex min-h-12 items-center gap-2">
+          Sesuaikan pilihan <Icon name="ph:arrow-down" />
+        </a>
     </header>
     <div class="lg:row-start-1 lg:col-start-1 lg:row-span-2 lg:sticky lg:top-24 min-w-0">
       <div class="relative max-w-[520px] mx-auto">
@@ -146,8 +147,9 @@ async function share() {
       </div>
     </div>
     <div class="flow !gap-5 lg:col-start-2 min-w-0">
-      <p v-if="p.description" class="text-muted whitespace-pre-line">{{ p.description }}</p>
-      <fieldset v-if="sizes.length">
+      <section v-if="hasChoices" id="pilihan-produk" class="panel flow scroll-mt-36" aria-label="Pilihan produk">
+      <h2 class="!text-xl">Pilihan produk</h2>
+      <fieldset v-if="sizes.length" class="min-w-0">
         <legend class="font-bold mb-2">{{ label }}</legend>
         <div class="row">
           <button
@@ -157,11 +159,11 @@ async function share() {
             :aria-pressed="selected?.id === s.id"
             @click="selectSize(s.id)"
           >
-            {{ s.name }} · {{ money(p.price + s.price) }}{{ s.stock===0?' · Habis':'' }}
+            {{ s.name }} · {{ money(p.price + s.price) }}{{ s.stock === undefined ? '' : s.stock ? ' · Stok ' + s.stock : ' · Habis' }}
           </button>
         </div>
       </fieldset>
-      <fieldset v-if="wrappings.length">
+      <fieldset v-if="wrappings.length" class="min-w-0">
         <legend class="font-bold mb-2">Warna pembungkus</legend>
         <div class="row">
           <button
@@ -177,14 +179,19 @@ async function share() {
           </button>
         </div>
       </fieldset>
-      <fieldset v-if="addons.length">
-        <legend class="font-bold">Pelengkap</legend>
+      <fieldset v-if="addons.length" class="min-w-0">
+        <legend class="font-bold">Pelengkap (opsional)</legend>
         <label v-for="a in addons" :key="a.id" class="row min-h-12"
           ><input v-model="extras" type="checkbox" class="size-5 accent-obsidian" :value="a.id" />{{ a.name }} (+{{
             money(a.price)
           }})</label
         >
       </fieldset>
+      <div class="between border-t border-line pt-4" aria-live="polite">
+        <span>Harga per produk</span><strong class="price">{{ money(price) }}</strong>
+      </div>
+      </section>
+      <p v-if="p.description" class="text-muted whitespace-pre-line">{{ p.description }}</p>
       <label class="field"
         >Kartu ucapan gratis
         <textarea
@@ -218,24 +225,7 @@ async function share() {
           </button>
         </div>
       </ClientOnly>
-      <a
-        class="btn btn-wa"
-        :href="waHref('Halo, saya ingin bertanya tentang ' + [p.name, ...Object.values(variants)].join(' • '))"
-        target="_blank"
-        rel="noopener"
-        @click="trackChannelOutbound('WhatsApp', p.id)"
-        ><Icon name="ph:whatsapp-logo" />Tanya via WhatsApp</a
-      >
-      <a
-        v-for="c in channels"
-        :key="c.name"
-        class="btn btn-outline"
-        :href="c.ProductOrderChannel.store_url"
-        target="_blank"
-        rel="noopener"
-        @click="trackChannelOutbound(c.name, p.id)"
-        >Beli di {{ c.name }}</a
-      >
+      <OrderLinks :channels="p.orderChannels" :product-id="p.id" :message="inquiry" />
       <div class="notice">
         Anda akan menerima foto rangkaian melalui WhatsApp sebelum pengiriman. Jadwal akhir berlaku untuk seluruh
         keranjang.
@@ -244,8 +234,9 @@ async function share() {
       <p v-if="policy.shipping">Ongkos kirim ke {{ policy.shipping.region }} {{ money(policy.shipping.cost) }}. Perjalanan maksimal {{ policy.shipping.days }} hari setelah dikirim.</p>
       <NuxtLink v-if="policy.returns" class="link" to="/returns">Syarat retur dalam {{ policy.returns.days }} hari sejak diterima</NuxtLink>
       <NuxtLink class="link inline-flex items-center min-h-11" to="/shipping">Lihat area dan informasi pengiriman</NuxtLink>
+      <h2 v-if="specs.length" class="!text-xl">Spesifikasi produk</h2>
       <dl v-if="specs.length" class="panel">
-        <div v-for="s in specs" :key="s.label" class="between py-2">
+        <div v-for="(s, i) in specs" :key="i" class="between py-2">
           <dt>{{ s.label }}</dt>
           <dd>{{ s.value }}</dd>
         </div>
@@ -265,3 +256,8 @@ async function share() {
     </div>
   </article>
 </template>
+
+<style scoped>
+#pilihan-produk { overflow-wrap: anywhere; }
+#pilihan-produk .chip { max-width: 100%; white-space: normal; text-align: left; min-height: 48px; }
+</style>

@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Rujuk ID: `docs/06-main
 ## [Unreleased] - 0.3.0
 
 ### Added
+- CR-0023 — Tampilkan pilihan produk, nominal per konfigurasi, spesifikasi, dan tautan kanal aktif di halaman produk dan tautan toko.
 - CR-0023 — Hubungkan status dari panel ke navigasi dan SSR, perbarui pengumuman otomatis dan izinkan gunting pita hanya lewat panel.
 - CR-0023 — Rancang halaman status publik, peresmian admin dan opsi produk.
 - CR-0018 — Tampilkan lima topik bantuan, isi terurut dari panel, tanggal berlaku dan tindakan sesuai halaman pada layar ponsel dan desktop.

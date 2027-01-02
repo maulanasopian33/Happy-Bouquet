@@ -220,3 +220,5 @@ Checklist per tahap (jalankan berurutan, centang di sini atau di register):
 - [x] CR-0023 — Rancang halaman status publik, peresmian admin dan opsi produk.
 
 - [x] CR-0023 — Hubungkan status dari panel ke navigasi dan SSR, perbarui pengumuman otomatis dan izinkan gunting pita hanya lewat panel.
+
+- [x] CR-0023 — Tampilkan pilihan produk, nominal per konfigurasi, spesifikasi, dan tautan kanal aktif di halaman produk dan tautan toko.

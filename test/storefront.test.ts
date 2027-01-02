@@ -46,7 +46,7 @@ describe('Katalog berdasarkan API', () => {
     expect(activePromos([promo], Date.parse('2026-08-01'))).toEqual([])
     expect(activePromos([promo, { ...promo, status: 'inactive' }], Date.parse('2026-07-01'))).toEqual([promo])
   })
-  it.each(['Buket Uang', 'Buket Snack', 'Hampers', 'Buket Bulan'])('menolak opsi tangkai pada %s', (category) => {
+  it.each(['Buket Uang', 'Buket Snack', 'Hampers', 'Buket Bulan'])('menghormati pilihan yang diisi admin pada %s', (category) => {
     const p = mapProduct(
       {
         ...raw,
@@ -58,7 +58,10 @@ describe('Katalog berdasarkan API', () => {
       api
     )
     const opts = optionsFor(p)
-    expect(opts.sizes).toEqual([{ id: '1', name: 'Paket', price: 1200 }])
+    expect(opts.sizes).toEqual([
+      { id: '0', name: '10 Tangkai', price: 0 },
+      { id: '1', name: 'Paket • Mawar', price: 1200 },
+    ])
     expect(opts.addons).toEqual([])
   })
   it('menerima harga pilihan API dan memeriksa perubahan sebelum checkout', () => {

@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import type { Product } from '~/composables/useProducts'
 const props=defineProps<{ product: Product }>()
+const choices = computed(() => {
+  const { sizes, wrappings, addons } = optionsFor(props.product)
+  return [sizes.length && sizes.length + ' varian', wrappings.length && wrappings.length + ' warna',
+    addons.length && addons.length + ' pelengkap'].filter(Boolean).join(' · ')
+})
 const cover=computed(()=>selectedSize(props.product)?.image||props.product.image)
 const wishlist = useWishlistStore()
 const { notify } = useNotice()
@@ -27,6 +32,7 @@ function toggle(product: Product) {
             ><Icon name="ph:star-fill" class="text-gold" /> {{ product.rating }} ({{ product.reviewCount }})</span
           >
         </div>
+        <p v-if="choices" class="mt-2 text-xs font-semibold text-bronze">{{ choices }}</p>
         <del v-if="product.originalPrice" class="text-subtle text-sm">{{ money(product.originalPrice) }}</del>
       </div>
     </NuxtLink>
