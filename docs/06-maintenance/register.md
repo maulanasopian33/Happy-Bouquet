@@ -5,7 +5,7 @@ Baca hanya bagian "Terbuka" saat memulai sesi. Pindahkan baris selesai ke "Seles
 Sumber: audit menyeluruh 2026-10-19 & 2026-10-30. Detail analisis: `docs/04-delivery/roadmap.md`.
 
 ## Terbuka
-- CR-0023 — Rancang halaman status publik, peresmian admin dan opsi produk.
+- CR-0023 — Hubungkan status dari panel ke navigasi dan SSR, perbarui pengumuman otomatis dan izinkan gunting pita hanya lewat panel.
 - CR-0013 — Verifikasi CI, migrasi dan persistensi upload pada hosting. Checkout, pelunasan dan jurnal sudah diuji lokal lewat CR-0014.
 
 ## Selesai

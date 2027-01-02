@@ -3,6 +3,7 @@
 Diperbarui 2 Januari 2027. CR-0023 dalam pengerjaan.
 
 ## Implementasi
+- CR-0023 — Hubungkan status dari panel ke navigasi dan SSR, perbarui pengumuman otomatis dan izinkan gunting pita hanya lewat panel.
 - CR-0023 — Rancang halaman status publik, peresmian admin dan opsi produk.
 - CR-0018 — Tampilkan lima topik bantuan, isi terurut dari panel, tanggal berlaku dan tindakan sesuai halaman pada layar ponsel dan desktop.
 - CR-0018 — Rancang navigasi lima halaman bantuan dan kebijakan toko.
