@@ -1,12 +1,12 @@
 import type { H3Event } from 'h3'
 import { categoryPath, imageUrl, indexRule, openingLabel, pageKey, profileFrom, publicOrigin } from '../../utils/publication'
-import { initialPrice } from '../../utils/productOptions'
+import { initialPrice, optionsFor, selectedSize } from '../../utils/productOptions'
 
 const paths = ['/','/products','/about','/contact','/faq','/shipping','/privacy','/terms','/returns','/links','/blog','/promo']
 export const xml = (value:string) => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
   .replace(/"/g,'&quot;').replace(/'/g,'&apos;')
 const markdown = (value?:string) => String(value || '').replace(/[<>\r\n\t]/g,' ').replace(/([\\[\]()*_#`])/g,'\\$1').trim()
-export async function publication(event:H3Event, robotsOnly = false) {
+export async function publication(event:H3Event, robotsOnly = false, skipProducts = false) {
   const config = useRuntimeConfig(event)
   const api = config.public.apiUrl
   setHeader(event,'Cache-Control','no-cache')
@@ -23,8 +23,8 @@ export async function publication(event:H3Event, robotsOnly = false) {
       if (indexRule(path,store.seo_robots_directive,seo).includes('noindex') ||
           (seo?.canonical_path && seo.canonical_path !== path)) return
       const changed = [row?.updatedAt,seo?.updatedAt].filter(Boolean).sort().pop()
-      const image = seo?.og_image || row?.photo_url
-      entries.push({url:origin + path,title:seo?.title || title,summary,
+      const image = path.startsWith('/products/') ? row?.photo_url || row?.gallery_urls?.[0] : seo?.og_image || row?.photo_url
+      entries.push({url:origin + path,title:summary && seo?.title && seo.title!==title ? title+' · '+seo.title : seo?.title || title,summary,
         lastmod:changed && new Date(changed).toISOString(),image:image && imageUrl(image,api,origin)})
     }
     if (!robotsOnly && config.public.maintenance.enabled) throw new Error('Pemeliharaan')
@@ -33,16 +33,24 @@ export async function publication(event:H3Event, robotsOnly = false) {
       for (const category of await get('/categories')) {
         if (category.product_count > 0) add(categoryPath(category),category.name,category.seo,category)
       }
+      if (skipProducts) return {entries,store,origin}
       let page = 1
       for (;;) {
         const batch = await get('/products?active=true&limit=100&page=' + page)
         if (!Array.isArray(batch.rows) || !Number.isFinite(batch.total)) throw new Error('Katalog tidak lengkap')
         for (const item of batch.rows) {
           if (!item.is_active || !item.slug) continue
-          const price = initialPrice({...item,category:item.category?.name, price:Number(item.price)})
-          const status = item.stock < 1 ? 'Stok habis' : item.type === 'preorder' ? 'Pre-order' : 'Tersedia'
-          add('/products/' + encodeURIComponent(item.slug),item.name,item.seo,item,
-            'Rp' + price.toLocaleString('id-ID') + ' · ' + status + ' · ' + (item.description || ''))
+          const product={...item,category:item.category?.name,price:Number(item.price)}
+          const price=initialPrice(product)
+          const first=selectedSize(product)
+          const status=item.stock<1?'Stok habis':item.type==='preorder'?'Pre-order '+item.preorder_duration+' hari':'Tersedia'
+          const options=optionsFor(product)
+          const sizes=options.sizes.map(s=>s.name+' Rp'+(product.price+s.price).toLocaleString('id-ID')+(s.stock===0?' (habis)':''))
+          const extras=options.addons.map(a=>a.name+' +Rp'+a.price.toLocaleString('id-ID')).join(', ')
+          const colors=options.wrappings.map(w=>w.name).join(', ')
+          const description=/^(sadasd|test)$/i.test(item.description?.trim())?'':item.description
+          add('/products/' + encodeURIComponent(item.slug),item.name,item.seo,{...item,photo_url:first?.image||item.photo_url},
+            [product.category,'Rp'+price.toLocaleString('id-ID'),status,sizes.join(', '),colors && 'Pembungkus '+colors,extras && 'Pelengkap '+extras,description||item.seo?.description].filter(Boolean).join(' · '))
         }
         if (page * 100 >= batch.total) break
         page++
@@ -56,7 +64,7 @@ export async function publication(event:H3Event, robotsOnly = false) {
 }
 
 export async function llms(event:H3Event, full:boolean) {
-  const {entries,store,origin} = await publication(event)
+  const {entries,store,origin} = await publication(event,false,!full)
   setHeader(event,'Content-Type','text/markdown; charset=utf-8')
   if (!entries.length) return '# Publikasi dinonaktifkan\n'
   const profile = profileFrom(store.seo_profile)

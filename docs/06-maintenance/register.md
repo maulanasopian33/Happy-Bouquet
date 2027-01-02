@@ -5,12 +5,12 @@ Baca hanya bagian "Terbuka" saat memulai sesi. Pindahkan baris selesai ke "Seles
 Sumber: audit menyeluruh 2026-10-19 & 2026-10-30. Detail analisis: `docs/04-delivery/roadmap.md`.
 
 ## Terbuka
-- CR-0016 — Harga awal di ponsel, galeri dan teks alternatif, stok dan URL ukuran, kategori tersedia, label paket, pengiriman dan satu peristiwa tambah keranjang.
 - CR-0013 — Verifikasi CI, migrasi dan persistensi upload pada hosting. Checkout, pelunasan dan jurnal sudah diuji lokal lewat CR-0014.
 
 ## Selesai
 | ID | Tanggal | Ringkasan | Versi | Commit/PR |
 |---|---|---|---|---|
+| CR-0016 | 2027-01-02 | Editor, stok per ukuran, aksesibilitas, integrasi SEO dan publikasi produk. | 0.3.0-dev | — |
 | CR-0014 | 2026-12-31 | Checkout tamu dua langkah, bukti, katalog SSR, publikasi SEO per target, GEO, JSON-LD, sitemap dan LLM. | 0.3.0-dev | — |
 | CR-0015 | 2026-12-31 | Invoice privat order publik/manual dengan lifecycle pembayaran dan pelacakan order manual memakai verifikasi email. | 0.3.0 | — |
 | CR-0012 | 2026-12-25 | Redesign seluruh storefront, dua kanal checkout tamu, pelacakan, perbaikan hidrasi, 35 pengujian dan build lulus. | 0.3.0 | 05dad75–a66a343 |

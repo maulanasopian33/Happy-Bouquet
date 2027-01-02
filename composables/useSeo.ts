@@ -11,17 +11,8 @@ export interface SeoOptions {
   url?: string
   type?: 'website' | 'article' | 'product'
   robots?: string
-  product?: {
-    name: string
-    price: number
-    image?: string
-    description?: string
-    sku?: string
-    category?: string
-    availability?: 'InStock' | 'PreOrder' | 'OutOfStock'
-    rating?: number
-    reviewCount?: number
-  }
+  listing?: import('../utils/productMarkup').Listing
+  imageAlt?: string
   breadcrumbs?: Array<{ name: string; path: string }>
   faqs?: Array<{ q: string; a: string }>
 }
@@ -35,7 +26,7 @@ export const useSeo = (options: SeoOptions = {}) => {
   const entry = computed(() => options.entry || settings.value.page_seo?.[pageKey(route.path)])
   const page = computed(() => route.path === '/products' || route.path.startsWith('/category/')
     ? Math.max(1, Math.floor(Number(route.query.page)) || 1) : 1)
-  const currentUrl = computed(() => baseUrl.value + (entry.value?.canonical_path || (route.path === '/tracking' ? '/lacak-pesanan' : route.path))
+  const currentUrl = computed(() => baseUrl.value + ((!options.listing && entry.value?.canonical_path) || (route.path === '/tracking' ? '/lacak-pesanan' : route.path))
     + (page.value > 1 ? '?page=' + page.value : ''))
   const pageTitle = computed(() => {
     const s = settings.value
@@ -74,13 +65,14 @@ export const useSeo = (options: SeoOptions = {}) => {
       { property: 'og:url', content: currentUrl },
       { property: 'og:type', content: options.type || 'website' },
       { property: 'og:image', content: pageImage },
-      { property: 'og:image:alt', content: entry.value?.image_alt || pageTitle.value },
+      { property: 'og:image:alt', content: entry.value?.image_alt || options.imageAlt || pageTitle.value },
       { property: 'og:locale', content: 'id_ID' },
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: socialTitle },
       { name: 'twitter:description', content: socialDescription },
       { name: 'twitter:image', content: pageImage },
+      { name: 'twitter:image:alt', content: entry.value?.image_alt || options.imageAlt || pageTitle.value },
       // Search Console Verifications
       ...(settings.value.seo_google_verification
         ? [{ name: 'google-site-verification', content: settings.value.seo_google_verification }]
@@ -127,51 +119,7 @@ export const useSeo = (options: SeoOptions = {}) => {
     })
 
     // 2. Schema Product (Halaman Detail Produk)
-    if (options.product) {
-      const prod = options.product
-      schemas.push({
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        '@id': baseUrl.value + '/#product-' + prod.sku,
-        name: prod.name,
-        image: prod.image && prod.image !== '/default.png' ? imageUrl(prod.image, config.public.apiUrl, baseUrl.value) : undefined,
-        description: prod.description || pageDescription.value,
-        sku: prod.sku || `HB-${prod.name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()}`,
-        brand: {
-          '@type': 'Brand',
-          name: settings.value.brand_name || 'HappyBouquet',
-        },
-        category: prod.category,
-        offers: {
-          '@type': 'Offer',
-          url: currentUrl.value,
-          priceCurrency: 'IDR',
-          price: prod.price,
-          itemCondition: 'https://schema.org/NewCondition',
-          availability:
-            prod.availability === 'OutOfStock'
-              ? 'https://schema.org/OutOfStock'
-              : prod.availability === 'PreOrder'
-                ? 'https://schema.org/PreOrder'
-                : 'https://schema.org/InStock',
-          seller: {
-            '@id': baseUrl.value + '/#organization',
-            '@type': 'Florist',
-            name: settings.value.brand_name || 'HappyBouquet',
-          },
-        },
-        aggregateRating:
-          prod.reviewCount && prod.rating
-            ? {
-                '@type': 'AggregateRating',
-                ratingValue: prod.rating.toString(),
-                reviewCount: prod.reviewCount.toString(),
-                bestRating: '5',
-                worstRating: '1',
-              }
-            : undefined,
-      })
-    }
+    if (options.listing) schemas.push(productMarkup(options.listing))
 
     // 3. Schema Breadcrumbs
     if (options.breadcrumbs && options.breadcrumbs.length > 0) {
