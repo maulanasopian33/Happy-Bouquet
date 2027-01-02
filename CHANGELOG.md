@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Rujuk ID: `docs/06-main
 ## [Unreleased] - 0.3.0
 
 ### Added
+- CR-0023 — Periksa akses saat tab belanja kembali aktif, validasi kontak pengumuman dan dokumentasikan langkah peresmian.
 - CR-0023 — Tampilkan pilihan produk, nominal per konfigurasi, spesifikasi, dan tautan kanal aktif di halaman produk dan tautan toko.
 - CR-0023 — Hubungkan status dari panel ke navigasi dan SSR, perbarui pengumuman otomatis dan izinkan gunting pita hanya lewat panel.
 - CR-0023 — Rancang halaman status publik, peresmian admin dan opsi produk.

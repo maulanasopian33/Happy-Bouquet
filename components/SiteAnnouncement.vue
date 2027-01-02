@@ -2,7 +2,8 @@
 import { statusPage, type SiteStatus } from '~/utils/siteStatus'
 
 const state = useState<SiteStatus>('site-status', () => useRequestEvent()?.context.siteStatus)
-const { settings, waHref, error } = useStoreSettings()
+const { settings, error } = useStoreSettings()
+const contact = computed(() => whatsAppLink(settings.value.whatsapp_number))
 const launch = computed(() => state.value.mode === 'prelaunch')
 const schedule = computed(() => state.value.expectedAt && new Date(state.value.expectedAt).toLocaleString('id-ID', {
   dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta',
@@ -55,7 +56,7 @@ onBeforeUnmount(() => {
         <button class="btn btn-gold" :disabled="busy" @click="check(true)">
           <Icon name="ph:arrows-clockwise" /> Periksa status
         </button>
-        <a v-if="!error && waHref()" class="btn btn-outline" :href="waHref()">
+        <a v-if="!error && contact" class="btn btn-outline" :href="contact">
           <Icon name="ph:whatsapp-logo" /> Hubungi toko
         </a>
       </div>
