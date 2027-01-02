@@ -15,6 +15,7 @@ const links = [
       :class="{
         chosen:
           $route.path === href ||
+          (href === '/faq' && isHelpPage($route.path)) ||
           (href === '/tracking' && $route.path === '/lacak-pesanan') ||
           (href === '/products' && /^\/(products|category)\//.test($route.path)),
       }"

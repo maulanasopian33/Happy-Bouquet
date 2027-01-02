@@ -17,6 +17,7 @@ const links = [
 ]
 const active = (href: string) =>
   route.path === href ||
+  (href === '/faq' && isHelpPage(route.path)) ||
   (href === '/products' && /^\/(products|category)\//.test(route.path)) ||
   (href === '/tracking' && route.path === '/lacak-pesanan')
 function openSearch() {

@@ -214,3 +214,5 @@ Checklist per tahap (jalankan berurutan, centang di sini atau di register):
 - [x] CR-0016 — Identitas dan harga produk dari data terbit, kebijakan opsional, URL per SKU, gambar dagang di sitemap bertahap dan rincian pilihan di llms-full.txt.
 
 - [x] CR-0018 — Rancang navigasi lima halaman bantuan dan kebijakan toko.
+
+- [x] CR-0018 — Tampilkan lima topik bantuan, isi terurut dari panel, tanggal berlaku dan tindakan sesuai halaman pada layar ponsel dan desktop.

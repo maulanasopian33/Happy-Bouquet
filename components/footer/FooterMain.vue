@@ -5,6 +5,9 @@ const services = [
   ['Bespoke Floral Consultation', '/contact'],
   ['Lacak Status Pengiriman', '/tracking'],
   ['Pertanyaan Umum (FAQ)', '/faq'],
+  ['Pengiriman', '/shipping'],
+  ['Pengembalian dan Penggantian', '/returns'],
+  ['Ketentuan Layanan', '/terms'],
   ['Kebijakan Privasi & Syarat', '/privacy'],
   ['Pengiriman Korporasi', '/contact'],
 ]

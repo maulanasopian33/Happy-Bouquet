@@ -1,14 +1,10 @@
 <script setup lang="ts">
 const { faqs } = useStoreSettings()
-defineProps<{ limit?: number }>()
+const props = defineProps<{ limit?: number }>()
+const items = computed(() => faqs.value.slice(0, props.limit).map(({ q, a }) => ({ title: q, content: a })))
 </script>
+
 <template>
-  <div class="card px-5 sm:px-7">
-    <details v-for="faq in faqs.slice(0, limit)" :key="faq.q" class="group border-b border-line last:border-0">
-      <summary class="between py-5 font-bold">
-        {{ faq.q }}<Icon name="ph:plus-bold" class="shrink-0 text-bronze group-open:rotate-45" />
-      </summary>
-      <p class="pb-6 text-muted">{{ faq.a }}</p>
-    </details>
-  </div>
+  <HelpSections v-if="items.length" :items="items" />
+  <p v-else class="text-muted" role="status">Belum ada pertanyaan umum saat ini.</p>
 </template>

@@ -1,5 +1,6 @@
 // Data toko tunggal untuk seluruh storefront.
 // Terintegrasi dengan GET /api/settings dan Panel Admin (CR-0006 & CR-0007).
+import { resolveFaqs, type FaqItem } from '../utils/storeContent'
 
 export interface ShippingOption {
   pickup?: boolean
@@ -43,11 +44,6 @@ export interface TestimonialItem {
   initials: string
   tag: string
   text: string
-}
-
-export interface FaqItem {
-  q: string
-  a: string
 }
 
 export interface BrandStory {
@@ -170,20 +166,7 @@ export const useStoreSettings = () => {
       .map((b) => b.bank_name)
   )
   const faqs = computed(() => {
-    const items = list<FaqItem>(settings.value.store_faqs).filter(
-      (f) => f.q && f.a && !/same day|kirim hari ini/i.test(f.a)
-    )
-    return [
-      {
-        q: 'Kapan pesanan saya bisa dikirim?',
-        a: 'Pilih jadwal mulai besok. Untuk produk pre-order, waktu persiapan mengikuti keterangan produk. Admin akan mengonfirmasi slot melalui WhatsApp.',
-      },
-      {
-        q: 'Apakah saya boleh menambahkan kartu ucapan?',
-        a: 'Ya. Tulis pesan di halaman produk. Kartu ucapan dan segel emas sudah termasuk dalam pesanan.',
-      },
-      ...items,
-    ]
+    return resolveFaqs(settings.value.store_faqs)
   })
   const brandStory = computed<BrandStory | null>(() => {
     const story = safeJsonParse(settings.value.about_brand_story)

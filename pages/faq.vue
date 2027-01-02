@@ -8,24 +8,12 @@ useSeo({
 })
 </script>
 <template>
-  <div class="wrap page flow !gap-6">
-    <h1 class="display">Bantuan &amp; pertanyaan umum</h1>
-    <nav class="row" aria-label="Topik bantuan">
-      <NuxtLink
-        v-for="[path, title] in [
-          ['/about', 'Tentang kami'],
-          ['/tracking', 'Lacak pesanan'],
-          ['/shipping', 'Pengiriman'],
-          ['/returns', 'Pengembalian'],
-          ['/contact', 'Kontak'],
-        ]"
-        :key="path"
-        class="chip"
-        :to="path"
-        >{{ title }}</NuxtLink
-      >
-    </nav>
+  <HelpPage title="Pertanyaan umum">
     <FaqList />
+    <nav class="row" aria-label="Tautan praktis">
+      <NuxtLink class="chip" to="/tracking"><Icon name="ph:package" />Lacak pesanan</NuxtLink>
+      <NuxtLink class="chip" to="/about">Tentang kami</NuxtLink>
+    </nav>
     <StoreInfo />
-  </div>
+  </HelpPage>
 </template>

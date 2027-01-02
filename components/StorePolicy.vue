@@ -1,38 +1,24 @@
 <script setup lang="ts">
-const props = defineProps<{ title: string; content?: string; sections?: { title: string; content: string }[] }>()
+import { resolvePolicySections, type PolicySection } from '~/utils/storeContent'
+
+const props = defineProps<{
+  title: string
+  content?: string
+  sections?: PolicySection[]
+  contact?: string
+  question?: string
+}>()
 const route = useRoute()
-const {settings} = useStoreSettings()
-const effective = computed(()=>profileFrom(settings.value.policy_dates)[pageKey(route.path)])
-const blocks = computed(() => {
-  const value = safeJsonParse(props.content)
-  if (Array.isArray(value) && value.length) return value.filter((v) => v?.content)
-  if (typeof value === 'string' && value.trim()) return [{ title: '', content: value }]
-  return props.sections || []
-})
+const { settings } = useStoreSettings()
+const effective = computed(() => profileFrom(settings.value.policy_dates)[pageKey(route.path.replace(/\/$/, ''))])
+const blocks = computed(() => resolvePolicySections(props.content, props.sections))
 </script>
+
 <template>
-  <div class="wrap !max-w-4xl page flow !gap-6">
-    <h1 class="display">{{ title }}</h1>
-    <p v-if="effective">Berlaku sejak <time :datetime="effective">{{ new Date(effective).toLocaleDateString('id-ID',{dateStyle:'long',timeZone:'Asia/Jakarta'}) }}</time></p>
-    <section v-for="(block, i) in blocks" :key="i" class="panel flow">
-      <h2 v-if="block.title" class="!text-xl">{{ block.title }}</h2>
-      <p class="whitespace-pre-line text-muted">{{ block.content }}</p>
-    </section>
+  <HelpPage :title="title" :effective="effective" :contact="contact" :question="question">
+    <p v-if="blocks.length === 1 && !blocks[0]?.title.trim()" class="panel whitespace-pre-line leading-7">{{ blocks[0]?.content }}</p>
+    <HelpSections v-else-if="blocks.length" :items="blocks" open-first />
+    <p v-else class="notice" role="status">Belum ada keterangan untuk topik ini. Hubungi tim kami untuk informasi lebih lanjut.</p>
     <slot />
-    <nav class="row border-t border-line" aria-label="Informasi lainnya">
-      <NuxtLink
-        v-for="[url, label] in [
-          ['/privacy', 'Privasi'],
-          ['/terms', 'Syarat layanan'],
-          ['/shipping', 'Pengiriman'],
-          ['/returns', 'Pengembalian'],
-          ['/contact', 'Hubungi kami'],
-        ]"
-        :key="url"
-        class="link"
-        :to="url"
-        >{{ label }}</NuxtLink
-      >
-    </nav>
-  </div>
+  </HelpPage>
 </template>
